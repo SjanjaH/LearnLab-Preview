@@ -1,0 +1,30 @@
+/* learnlab.digital · простий текстовий формат для статей блогу (спільний для сайту й адмінки)
+   ## Заголовок   ### Підзаголовок   - пункт списку   1. нумерований пункт   > цитата
+   **жирний**  *курсив*  [текст](https://посилання)  ![підпис](uploads/фото.jpg)
+   рядок, що містить лише посилання на YouTube чи Vimeo, стає вбудованим відео */
+window.LLmd=(function(){
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okImg=p=>/^uploads\/[a-f0-9]{16}\.(jpg|png|webp)$/.test(p);
+function vid(u){let m=u.match(/^https:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})\S*$/);
+  if(m)return`https://www.youtube-nocookie.com/embed/${m[1]}`;m=u.match(/^https:\/\/(?:www\.)?vimeo\.com\/(\d+)\S*$/);return m?`https://player.vimeo.com/video/${m[1]}`:""}
+function inline(t){t=esc(t);
+  t=t.replace(/\[([^\]]+)\]\(((?:https:\/\/|mailto:|#)[^\s)]+)\)/g,(_,a,u)=>`<a href="${u}"${u.startsWith("https")?' target="_blank" rel="noopener"':""}>${a}</a>`);
+  t=t.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>");
+  return t}
+function render(src,imgBase){const L=String(src||"").replace(/\r/g,"").split("\n"),o=[];let i=0;
+  while(i<L.length){const l=L[i],t=l.trim();
+    if(!t){i++;continue}
+    let m;
+    if((m=t.match(/^(#{2,3})\s+(.+)$/))){o.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`);i++;continue}
+    if((m=t.match(/^!\[([^\]]*)\]\((uploads\/[a-f0-9]{16}\.(?:jpg|png|webp))\)$/))&&okImg(m[2])){
+      o.push(`<figure><img src="${imgBase+m[2]}" alt="${esc(m[1])}" loading="lazy">${m[1]?`<figcaption>${esc(m[1])}</figcaption>`:""}</figure>`);i++;continue}
+    if(vid(t)){o.push(`<div class="video"><iframe src="${vid(t)}" title="Відео" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`);i++;continue}
+    if(/^[-•]\s+/.test(t)){const it=[];while(i<L.length&&/^[-•]\s+/.test(L[i].trim())){it.push(L[i].trim().replace(/^[-•]\s+/,""));i++}o.push(`<ul>${it.map(x=>`<li>${inline(x)}</li>`).join("")}</ul>`);continue}
+    if(/^\d+[.)]\s+/.test(t)){const it=[];while(i<L.length&&/^\d+[.)]\s+/.test(L[i].trim())){it.push(L[i].trim().replace(/^\d+[.)]\s+/,""));i++}o.push(`<ol>${it.map(x=>`<li>${inline(x)}</li>`).join("")}</ol>`);continue}
+    if(/^>\s?/.test(t)){const it=[];while(i<L.length&&/^>\s?/.test(L[i].trim())){it.push(L[i].trim().replace(/^>\s?/,""));i++}o.push(`<blockquote>${it.map(inline).join("<br>")}</blockquote>`);continue}
+    const p=[];while(i<L.length&&L[i].trim()&&!/^(#{2,3}\s|[-•]\s|\d+[.)]\s|>|!\[)/.test(L[i].trim())&&!vid(L[i].trim())){p.push(L[i].trim());i++}
+    if(!p.length){p.push(t);i++}
+    o.push(`<p>${p.map(inline).join("<br>")}</p>`)}
+  return o.join("\n")}
+function plain(src){return String(src||"").replace(/!\[[^\]]*\]\([^)]*\)/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[#*>]/g,"").replace(/^\s*[-•]\s+/gm,"").replace(/\s+/g," ").trim()}
+return{render,plain,esc}})();

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Адмінка · learnlab.digital</title>
+<meta name="theme-color" content="#10676E">
+<link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="admin.css">
+<meta name="robots" content="noindex,nofollow">
+<script src="../api/public-state.js"></script>
+<script src="../assets/preview.js"></script>
+<link rel="icon" type="image/webp" href="../assets/img/rubik.webp">
+</head>
+<body>
+<header class="abar grad g-teal">
+  <a class="logo" href="#profil"><b>learnlab<i>.digital</i></b><small>адмінка сайту</small></a>
+  <nav class="sites"><a href="../" target="_blank" rel="noopener">Головна ↗</a><a href="../blog/" target="_blank" rel="noopener">Блог ↗</a><a href="https://nekorporatyv.learnlab.digital/" target="_blank" rel="noopener">(НЕ)КОРПОРАТИВ ↗</a><a href="https://cyfrobox.learnlab.digital/" target="_blank" rel="noopener">Цифробокс ↗</a><button id="logout" class="lo" hidden>Вийти</button></nav>
+</header>
+<div id="demo" class="demo" hidden>Демонстраційний режим: зміни не зберігаються. На сайті learnlab.digital/admin усе працює по-справжньому.</div>
+
+<div id="login" class="loginwrap" hidden></div>
+
+<div id="app" class="app" hidden>
+  <aside class="tabs" id="tabs">
+    <a href="#profil" data-t="profil">Профіль</a>
+    <a href="#katalog" data-t="katalog">Каталог<small>ігри, колоди, рішення</small></a>
+    <a href="#cyfrobox" data-t="cyfrobox">Цифробокс<small>цифрові рішення</small></a>
+    <a href="#posluhy" data-t="posluhy">Послуги<small>на головній</small></a>
+    <a href="#vidhuky" data-t="vidhuky">Відгуки<small>про роботу</small></a>
+    <a href="#blog" data-t="blog">Блог<small>статті й матеріали</small></a>
+    <a href="#halereya" data-t="halereya">Галерея<small>фото з проєктів</small></a>
+    <a href="#kopiya" data-t="kopiya">Резервна копія</a>
+  </aside>
+  <main class="panel" id="panel"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/md.js"></script>
+<script src="../assets/taxonomy.js?v=5"></script>
+<script src="admin.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* Ігротека GamEduHacking · каталог і сторінка гри (основа: brand.css + main.css) */
+[data-view]{display:none}[data-view].on{display:block}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ihero{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+.ihero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;position:relative}
+.ihero .lab{color:#ffd2a6}
+.ihero h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase;margin:14px 0 0}
+.ihero .sub{font:700 clamp(18px,2vw,24px)/1.3 var(--fd);margin:12px 0 22px;color:#fff;max-width:24em}
+.stats{display:flex;gap:clamp(18px,3vw,36px);flex-wrap:wrap}
+.stats div{font:800 40px/1 var(--fd)}.stats small{display:block;font:500 13px var(--fm);color:rgba(255,255,255,.88);margin-top:6px;text-shadow:none}
+.ichrome{position:relative;aspect-ratio:1;max-width:320px;width:100%;justify-self:center}
+.ichrome img{position:absolute;filter:drop-shadow(0 16px 22px rgba(0,0,0,.35));animation:float 7s ease-in-out infinite}
+.ichrome .a{width:58%;left:6%;top:30%}.ichrome .b{width:42%;right:0;top:0;animation-delay:-2s}.ichrome .c{width:22%;right:14%;bottom:6%;animation-delay:-4s}
+@media(max-width:760px){.ihero .wrap{grid-template-columns:1fr}.ichrome{display:none}}
+
+.filters{display:grid;gap:12px;padding:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.filters input[type=search]{font:16px var(--ft);padding:12px 16px;border:1px solid var(--line);background:#fff;min-height:50px;width:100%}
+.filters input:focus,.filters select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(5,191,212,.25)}
+.frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.flab{font:600 11px var(--fm);text-transform:uppercase;letter-spacing:.05em;color:var(--teal);min-width:84px}
+.frow.sel label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.frow select{font:15px var(--ft);padding:10px 12px;border:1px solid var(--line);background:#fff;min-height:44px;max-width:260px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.status{color:var(--mute);font-size:14px;margin:16px 0}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gcard{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .25s}
+.gcard:hover{transform:translateY(-4px)}
+.gpic{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.gpic img{width:100%;height:100%;object-fit:cover}.gpic img.ch{width:36%;height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));transition:transform .4s}
+.gcard:hover .gpic img.ch{transform:rotate(-8deg) scale(1.06)}
+.gpic .badge{position:absolute;top:12px;left:16px;font:600 11px var(--fm);text-transform:uppercase;padding:4px 10px;background:#fff;color:var(--rust)}
+.gpic .vid{position:absolute;top:12px;right:14px;font:600 11px var(--fm);padding:4px 10px;background:rgba(0,0,0,.55);color:#fff}
+.gbd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gtype{font:600 11px var(--fm);text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+.gbd b{font:800 21px/1.1 var(--fd);text-transform:uppercase}
+.gbd p{margin:0;color:var(--mute);font-size:15px}
+.gtags{display:flex;flex-wrap:wrap;gap:6px}.gtags span{font:500 12px var(--fm);color:var(--rust);background:rgba(216,99,16,.1);padding:3px 8px}
+.gmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 13px var(--fm);color:var(--tealD);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+@media(max-width:1000px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.ggrid{grid-template-columns:1fr}.flab{min-width:0;width:100%}}
+
+/* сторінка гри */
+.ghead{padding:clamp(32px,4vw,60px) max(5vw,16px)}
+.ghead .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center;position:relative}
+.ghead .crumbs a,.ghead .crumbs{color:rgba(255,255,255,.85)}
+.ghead .lab{color:#ffd2a6}
+.ghead h1{font-size:clamp(34px,5vw,64px);text-transform:uppercase;margin:12px 0 14px}
+.ghead .lead2{font:700 clamp(17px,1.8vw,21px)/1.4 var(--fd);margin:0 0 20px;color:#fff;max-width:34em}
+.ghead .gimg{aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35)}
+.ghead .gimg img{width:100%;height:100%;object-fit:cover}.ghead .gimg img.ch{width:48%;height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4));animation:float 7s ease-in-out infinite}
+.gbody{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.gbody h2{font:600 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+.gbody h2:first-child{margin-top:0}
+.gbody h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbody .txt p{margin:0 0 14px;font-size:17px;max-width:64ch}
+.goalbox{padding:18px 20px;border-left:4px solid var(--or);background:#fff;font-size:17px}
+.facts2{padding:24px;position:sticky;top:90px;display:grid;gap:16px}
+.facts2 dt{font:600 11px var(--fm);text-transform:uppercase;letter-spacing:.05em;color:var(--teal)}
+.facts2 dd{margin:4px 0 0;font:600 16px var(--ft)}
+.facts2 .btn{justify-content:center}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.photos button{border:0;padding:0;aspect-ratio:16/9;overflow:hidden;background:var(--bg2);cursor:zoom-in}
+.photos .fr{height:100%}.photos button:hover .fm{transform:scale(1.04)}
+.video{position:relative;aspect-ratio:16/9;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.related{margin-top:56px}
+@media(max-width:860px){.ghead .wrap,.gbody{grid-template-columns:1fr}.facts2{position:static}}
+#lb{max-width:min(1100px,96vw);width:auto;border:0;background:var(--ink);color:#fff;padding:0}
+#lb::backdrop{background:rgba(20,18,14,.88)}
+#lb img{display:block;max-width:100%;max-height:80vh;margin:0 auto}
+#lb .lbb{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;flex-wrap:wrap}#lb .lbb span{flex:1;text-align:center;color:rgba(255,255,255,.8)}
+
+/* відгуки */
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.rev{margin:0;padding:22px 22px 20px;display:flex;flex-direction:column;gap:16px;position:relative}
+.rev::before{content:"“";position:absolute;top:-6px;right:16px;font:800 84px/1 var(--fd);color:var(--or);opacity:.35}
+.rev blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
+.rev figcaption{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.rev figcaption img,.rev .ava{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.rev .ava{display:grid;place-items:center;background:var(--teal);color:#fff;font:800 20px var(--fd)}
+.rev b{display:block;font:700 15px var(--fd)}.rev small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+
+/* LearnLab 5 – compact filters and accessible motion */
+.chip{transition:background .18s,color .18s,border-color .18s;white-space:normal;text-align:left}
+.chip:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.morefilters{margin-left:0;min-height:44px}.morefilters summary{cursor:pointer;padding:10px 4px;color:var(--ink);font-weight:600}
+.morefilters label{padding:6px 0}.filter-extra{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px}
+.filter-extra label{display:flex;align-items:center;gap:8px}.filter-extra select{font:inherit;padding:9px 12px;background:white;border:1px solid var(--line);min-height:44px;max-width:100%}
+@keyframes llCardIn{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#grid>.gcard,#grid>.card{animation:llCardIn .2s ease-out}
+@media(max-width:580px){.filters{padding:14px;gap:10px;clip-path:none}.frow.sel label,.filter-extra label{max-width:100%;width:100%}.frow select{max-width:100%;flex:1}.chips{gap:6px}.chip{padding:8px 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#grid>*{animation:none!important}}
+
+.ihero .wrap{padding-top:34px;padding-bottom:34px}.ichrome{max-width:240px}#katalog.band{padding-top:36px}

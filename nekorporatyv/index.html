@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(НЕ)КОРПОРАТИВ · Experience Compass</title>
+<meta name="theme-color" content="#10676E">
+<link rel="preload" href="../assets/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/NeueMachina-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fixel Display";src:url(../assets/fonts/FixelDisplay-Bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Fixel Display";src:url(../assets/fonts/FixelDisplay-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Neue Machina";src:url(../assets/fonts/NeueMachina-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Neue Machina";src:url(../assets/fonts/NeueMachina-Medium.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Neue Machina";src:url(../assets/fonts/NeueMachina-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Neue Machina";src:url(../assets/fonts/NeueMachina-Ultrabold.woff2) format("woff2");font-weight:800;font-display:swap}
+</style>
+<style>
+/* VOICE: жвавий, ігровий, але професійний: навігаційний пульт пригоди
+   IDEA: компас вражень: команда обирає мету, а компас показує напрям і формат
+   PICTURE: великий інтерактивний компас із 8 причинами зібратися
+   COLOUR and TYPE: брендові кольори learnlab.digital (#05BFD4, #D86310, #1A3B3A, #10676E); Fixel Display + Neue Machina
+   LAYOUT: окремі сторінки: головна, формати, напрями, формат, ігротека, гра, співпраця, контакт, редактор */
+:root{color-scheme:dark;--bg:#152f2e;--bg2:#1A3B3A;--panel:#1d4442;--line:#2c5c59;--ink:#F4EFE8;--mute:#b2c8c5;--cy:#05BFD4;--or:#D86310;--or2:#DB5206}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Neue Machina",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;background-image:linear-gradient(rgba(5,191,212,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(5,191,212,.04) 1px,transparent 1px);background-size:44px 44px}
+main{flex:1}
+h1,h2,h3,h4{font-family:"Fixel Display",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--cy)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lab{font:700 13px "Fixel Display",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+[data-view]{display:none}[data-view].on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<script src="../api/public-state.js"></script>
+<script src="../assets/preview.js"></script>
+<link rel="icon" type="image/webp" href="../assets/img/rubik.webp">
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:rgba(21,47,46,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 18px "Fixel Display";color:var(--ink);text-decoration:none;margin-right:auto}.logo b{color:var(--or)}
+nav.top .links{display:flex;gap:4px;flex-wrap:wrap}
+nav.top .links a{color:var(--mute);text-decoration:none;padding:10px;font-weight:600;font-size:15px;border-radius:6px;border-bottom:2px solid transparent}
+nav.top .links a:hover{color:var(--ink);background:var(--panel)}
+nav.top .links a.on{color:var(--ink);border-bottom-color:var(--or);border-radius:6px 6px 0 0}
+nav.top .links a.ed{color:var(--or)}
+nav.top .links a.home{color:var(--or);border:1px solid rgba(216,99,16,.6);margin-left:6px}
+@media(max-width:760px){nav.top .links{width:100%;overflow-x:auto;flex-wrap:nowrap}nav.top .links a{flex:none}}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:18px}.crumbs a{color:var(--mute)}.crumbs a:hover{color:var(--cy)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:block;max-width:48%;text-decoration:none;color:var(--ink);padding:12px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.pager a:hover{border-color:var(--cy)}.pager small{display:block;color:var(--mute);font-size:13px}.pager a:last-child{text-align:right;margin-left:auto}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;min-height:48px;border-radius:4px;background:var(--or);color:#fff;font:700 16px "Fixel Display";text-decoration:none;border:0}
+.cta.ghost{background:transparent;color:var(--cy);border:1px solid var(--cy)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:600 12px "Neue Machina";padding:4px 9px;border-radius:30px;border:1px solid rgba(5,191,212,.45);color:var(--cy);white-space:nowrap}
+.pill.o{border-color:rgba(216,99,16,.5);color:var(--or)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:40px;font-weight:600;font-size:14px;min-height:40px}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff}
+.h2{font-size:clamp(30px,4vw,46px)}
+</style>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#holovna"><b>(НЕ)</b>КОРПОРАТИВ</a>
+  <div class="links" id="links">
+    <a href="#holovna" data-n="holovna">Головна</a><a href="#formaty" data-n="formaty">Формати</a><a href="#ihroteka" data-n="ihroteka">Ігротека</a><a href="#sposoby" data-n="sposoby">Співпраця</a><a href="#kontakt" data-n="kontakt">Контакт</a><a href="https://learnlab.digital/" class="home">learnlab.digital ↗</a>
+  </div>
+</div></nav>
+
+<main>
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 110%,rgba(216,99,16,.28),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(5,191,212,.18),transparent 50%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;text-shadow:0 0 28px rgba(216,99,16,.35);margin-top:14px}
+.hero h1 span{display:block;font-size:.42em;font-weight:700;color:var(--cy);text-shadow:none;margin-top:14px}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:22px 0 26px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:clamp(14px,2.4vw,32px);margin-bottom:28px}@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{font:800 40px/1 "Fixel Display";color:var(--or)}.stats small{display:block;font:500 13px/1.3 "Neue Machina";color:var(--ink);margin-top:6px;max-width:10.5em}
+.corner{position:absolute;width:56px;height:56px;border:2px solid var(--cy);pointer-events:none}
+.c1{top:18px;left:18px;border-right:0;border-bottom:0}.c2{bottom:18px;right:18px;border-left:0;border-top:0;border-color:var(--or)}
+.compass{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
+.compass svg{width:100%;height:100%;display:block}
+.compass .pt{cursor:pointer}.compass .pt circle{transition:fill .2s}
+.compass .pt:hover circle,.compass .pt:focus circle{fill:var(--or)}.compass .pt:hover text.en{fill:var(--or)}
+#needle{transform-origin:250px 250px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-8deg}50%{rotate:8deg}}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin-top:6px}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.goal{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;color:var(--ink);position:relative;transition:border-color .2s,transform .2s}
+.goal:hover{border-color:var(--or);transform:translateY(-2px)}
+.goal .en{font:700 12px "Fixel Display";letter-spacing:.16em;color:var(--cy)}.goal .n{position:absolute;top:14px;right:16px;font:800 22px "Fixel Display";color:var(--line)}
+.goal h3{font-size:22px;margin:6px 0 4px}.goal p{margin:0;color:var(--mute);font-size:15px}
+.goal .cnt{display:block;margin-top:10px;font:600 13px "Neue Machina";color:var(--or)}
+.q{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.q p{color:var(--mute);max-width:32em;margin:0}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.compass{max-width:440px}}
+@media(max-width:900px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.goals{grid-template-columns:1fr}}
+</style>
+<section data-view="holovna">
+<header class="hero band">
+  <i class="corner c1"></i><i class="corner c2"></i>
+  <div class="wrap">
+    <div>
+      <div class="lab">GamEduHacking · Experience Compass</div>
+      <h1>(НЕ)КОРПОРАТИВ<span>Куди вирушить ваша команда цього разу?</span></h1>
+      <p class="lead">Іноді команді потрібно відпочити. Іноді познайомитися ближче, відсвяткувати досягнення, навчитися нового або разом створити щось важливе. Почніть з мети, а формат ми підберемо.</p>
+      <div class="stats">
+        <div>8<small>причин зібратися</small></div>
+        <div>7<small>напрямів вражень</small></div>
+        <div>26<small>форматів подій</small></div>
+        <div>3<small>способи створити свою подію</small></div>
+      </div>
+      <div class="ctas"><a class="cta" href="#formaty">Дивитися формати</a><a class="cta ghost" href="#ihroteka">Мої ігри</a></div>
+    </div>
+    <div>
+      <div class="compass" id="compass" aria-label="Компас цілей"></div>
+      <p class="hint">Натисніть на мету, щоб побачити відповідні формати</p>
+    </div>
+  </div>
+</header>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="lab">Крок 1 · Мета</div>
+  <div class="q" style="margin-top:10px"><h2 class="h2">Для чого ми хочемо зібратися разом?</h2><p>Оберіть основну мету. Решту можна поєднати з нею.</p></div>
+  <div class="goals" id="goals"></div>
+</div></div>
+</section>
+
+<style>
+.fbar{display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin:18px 0 6px;border-bottom:1px solid var(--line)}
+.status{color:var(--mute);font-size:14px;margin:8px 0 0}
+.dirs{display:grid;gap:14px;margin-top:20px}
+.drow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;position:relative;overflow:hidden}
+.drow.hide{display:none}
+.drow .big{position:absolute;right:14px;bottom:-24px;font:800 120px/1 "Fixel Display";color:transparent;-webkit-text-stroke:1px rgba(216,99,16,.22);pointer-events:none}
+.drow h3{font-size:clamp(22px,2.6vw,28px);text-transform:uppercase;margin:6px 0 8px}
+.drow h3 a{color:var(--ink);text-decoration:none}.drow h3 a:hover{color:var(--or)}
+.drow .tag{color:var(--or);font-weight:600;margin:0 0 12px}
+.flist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative}
+.fmini{display:block;text-decoration:none;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);transition:border-color .2s,opacity .2s}
+.fmini:hover{border-color:var(--cy)}.fmini.dim{opacity:.25}
+.fmini b{font:700 17px "Fixel Display";display:block}.fmini span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.drow{grid-template-columns:1fr}}
+@media(max-width:520px){.flist{grid-template-columns:1fr}}
+</style>
+<section data-view="formaty" class="band"><div class="wrap">
+  <div class="lab">Крок 2 · Напрям і формат</div>
+  <div class="q" style="margin-top:10px"><h2 class="h2">7 напрямів вражень</h2><p>Оберіть мету, і залишаться лише відповідні формати. Натисніть на назву напряму або формату, щоб відкрити його сторінку.</p></div>
+  <div class="fbar" id="fbar" role="toolbar" aria-label="Фільтр за метою"></div>
+  <p class="status" id="fstatus"></p>
+  <div class="dirs" id="dirs"></div>
+</div></section>
+
+<style>
+.dhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;position:relative;margin-bottom:28px}
+.dhead .big{position:absolute;top:-40px;left:-10px;font:800 150px/1 "Fixel Display";color:transparent;-webkit-text-stroke:1px rgba(216,99,16,.22);pointer-events:none}
+.dhead h1{font-size:clamp(34px,5vw,58px);text-transform:uppercase;margin:10px 0 12px;position:relative;text-shadow:0 0 24px rgba(216,99,16,.3)}
+.dhead .tag{color:var(--or);font-weight:600;font-size:19px;margin:0 0 8px}.dhead p{color:var(--mute);margin:0}
+.want{border:1px solid rgba(216,99,16,.35);background:rgba(216,99,16,.06);padding:16px 18px;border-radius:4px}
+.want b{display:block;font:700 12px "Fixel Display";letter-spacing:.16em;color:var(--or);margin-bottom:4px}
+.ask{margin-top:24px;padding:14px 18px;border-left:3px solid var(--or);background:linear-gradient(90deg,rgba(216,99,16,.22),transparent);font:700 18px "Fixel Display"}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px;color:var(--ink);transition:border-color .2s}
+.card:hover{border-color:var(--cy)}
+.card h3{font-size:22px}.card h3 a{color:inherit;text-decoration:none}.card p{margin:0;color:var(--mute);font-size:15px}
+.prm{font-size:13px;color:var(--mute);font-weight:600}
+.gl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.glink{background:rgba(216,99,16,.18);color:#f3a36b;padding:5px 10px;border-radius:4px;font-weight:600;font-size:13px;text-decoration:none}
+.glink:hover{background:var(--or);color:#fff}
+.more{margin-top:auto;color:var(--cy);font:700 15px "Fixel Display";padding:8px 0;text-decoration:none}
+@media(max-width:860px){.dhead{grid-template-columns:1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+</style>
+<section data-view="napriam" class="band"><div class="wrap" id="napriam"></div></section>
+
+<style>
+.fpage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.fpage h1{font-size:clamp(34px,5vw,56px);margin:10px 0 14px}
+.fpage .short{color:var(--or);font-weight:600;font-size:20px;margin:0 0 8px}
+.fpage h2{font:700 13px "Fixel Display";letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin:28px 0 8px}
+.fpage p{margin:0;font-size:17px;max-width:62ch}
+.side{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--or);border-radius:6px;padding:22px;position:sticky;top:84px}
+.side h2:first-child{margin-top:0}
+.gitem{display:block;text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:1px dashed var(--line)}
+.gitem:hover b{color:var(--or)}.gitem b{font:700 16px "Fixel Display";display:block}.gitem small{color:var(--mute)}
+@media(max-width:860px){.fpage{grid-template-columns:1fr}.side{position:static}}
+</style>
+<section data-view="format" class="band"><div class="wrap" id="format"></div></section>
+
+<style>
+.gtools{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0;align-items:center}
+.gtools .sp{flex:1}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.game{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cy);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.game.dev{border-top-color:var(--mute)}.game.case{border-top-color:var(--or)}.game.hid{opacity:.45;border-style:dashed}
+.kind{font:700 12px "Fixel Display";letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.game h3{font-size:22px}.game h3 a{color:inherit;text-decoration:none}.game h3 a:hover{color:var(--or)}
+.game p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.flink{border:1px solid var(--line);color:var(--ink);padding:5px 10px;border-radius:4px;font-size:13px;font-weight:600;text-decoration:none}
+.flink:hover{border-color:var(--cy);color:var(--cy)}
+.note{font-size:13px;color:var(--mute)}
+.edrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.eb{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:4px;font-size:13px;font-weight:600;min-height:36px}
+.eb:hover{border-color:var(--or);color:var(--or)}.eb.warn{border-color:#DB5206;color:#f39a6a}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:6px;color:var(--mute);text-align:center;grid-column:1/-1}
+@media(max-width:1000px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.games{grid-template-columns:1fr}}
+</style>
+<section data-view="ihroteka" class="band"><div class="wrap">
+  <div class="lab">Ігротека та розробки</div>
+  <div class="q" style="margin-top:10px"><h2 class="h2">Мої ігри, інструменти та реалізовані події</h2><p>Одна гра може працювати в кількох форматах. Натисніть на гру, щоб відкрити її сторінку.</p></div>
+  <div class="gtools"><div id="gfilters" style="display:flex;gap:8px;flex-wrap:wrap"></div><span class="sp"></span><span id="admin"></span></div>
+  <div class="games" id="games"></div>
+</div></section>
+
+<section data-view="hra" class="band"><div class="wrap" id="hra"></div></section>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.way{background:var(--panel);border:1px solid var(--line);padding:26px 22px;border-radius:6px}
+.way .no{font:800 48px/1 "Fixel Display";color:var(--or)}.way .en{font:700 13px "Fixel Display";letter-spacing:.18em;color:var(--cy);margin:10px 0 4px}
+.way h3{font-size:26px;text-transform:uppercase;margin-bottom:10px}.way p{color:var(--mute);margin:0 0 12px;font-size:15px}
+.steps{list-style:none;padding:0;margin:0 0 12px;font-size:14px;counter-reset:s}
+.steps li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:rgba(5,191,212,.15);color:var(--cy);font:700 12px/20px "Fixel Display";text-align:center}
+.way .t{font:600 14px "Neue Machina";color:var(--or)}
+.way .ex{margin-top:14px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.ways{grid-template-columns:1fr}}
+</style>
+<section data-view="sposoby" class="band"><div class="wrap">
+  <div class="lab">Крок 3 · Формат співпраці</div>
+  <h2 class="h2" style="margin-top:10px">Три способи створити свою подію</h2>
+  <div class="ways" id="ways"></div>
+</div></section>
+
+<style>
+.contact{background:radial-gradient(ellipse at 90% 30%,rgba(216,99,16,.28),transparent 55%)}
+.kgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.contact h2{font-size:clamp(34px,5vw,58px);text-transform:uppercase;margin:12px 0}
+.contact .kgrid>div>p{color:var(--mute);font-size:18px}
+.who{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.who .ph{position:relative;min-height:320px;background:var(--bg2)}
+.who .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.who .ph::after{content:"";position:absolute;inset:10px;border:1px solid rgba(5,191,212,.5);pointer-events:none}
+.who .tx{padding:22px}
+.who h3{font-size:24px}.who .role{font:700 12px "Fixel Display";letter-spacing:.12em;color:var(--cy);margin:6px 0 14px;text-transform:uppercase;line-height:1.5}
+.who .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.copy{border:1px solid var(--line);background:transparent;color:var(--mute);padding:6px 10px;border-radius:4px;font-size:13px;min-height:36px}
+.copy:hover{color:var(--cy);border-color:var(--cy)}
+.socs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.soc{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.soc:hover{border-color:var(--or);color:var(--or)}.soc svg{width:20px;height:20px;fill:currentColor}
+.about{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px)}
+.agrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.about h2{font-size:clamp(30px,4vw,44px);text-transform:none;margin:10px 0 18px}
+.bio p{font-size:17px;color:var(--ink);margin:0 0 14px;max-width:64ch}
+.facts{display:grid;gap:10px;align-content:start}
+.fact{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:6px;padding:14px 16px}
+.fact b{font:800 26px/1.1 "Fixel Display";color:var(--or);display:block}.fact span{color:var(--mute);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:18px}
+.ph-i{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.ph-i button.op{border:0;padding:0;background:#0d1414;aspect-ratio:16/9;display:block;overflow:hidden}
+.ph-i img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .4s}
+.ph-i button.op:hover img{transform:scale(1.04)}
+.ph-i .cap{padding:10px 12px;font-size:14px;color:var(--mute)}.ph-i .cap a{font-weight:600}
+.ph-i .ed{padding:10px;display:grid;gap:6px;border-top:1px dashed var(--line)}
+.ph-i .ed input,.ph-i .ed select{font:14px "Neue Machina";background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}
+.upl{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;min-height:180px;border:2px dashed var(--line);border-radius:6px;color:var(--mute);cursor:pointer;text-align:center;padding:14px;font-weight:600}
+.upl:hover{border-color:var(--or);color:var(--or)}.upl input{position:absolute;opacity:0;width:1px;height:1px}
+.pform{margin-top:28px;padding:22px;border:1px solid var(--or);border-radius:8px;background:var(--panel)}
+#lb{max-width:min(1100px,96vw);width:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0;border-radius:8px}
+#lb::backdrop{background:rgba(10,24,23,.85)}
+#lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+#lb .lbb{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;flex-wrap:wrap}
+#lb .lbb p{margin:0;color:var(--mute);flex:1}
+@media(max-width:980px){.kgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.who{grid-template-columns:1fr}.who .ph{min-height:0;aspect-ratio:4/5}}
+@media(max-width:820px){.agrid{grid-template-columns:1fr}}
+</style>
+<section data-view="kontakt" class="band contact"><div class="wrap">
+  <div class="kgrid">
+  <div>
+    <div class="lab">Ваш (НЕ)КОРПОРАТИВ</div>
+    <h2>Яким буде ваш (НЕ)КОРПОРАТИВ?</h2>
+    <p>Зацікавилися кількома форматами? Хочете чогось незвичайного, але поки не знаєте, чого саме? Розкажіть про свою команду, і підберемо формат разом.</p>
+    <div class="ctas"><a class="cta" href="mailto:Ksenia.yemshyna@gmail.com?subject=(НЕ)КОРПОРАТИВ">Написати листа</a><a class="cta ghost" id="abtgl" href="#pro-mene">Детальніше про мене ↓</a></div>
+  </div>
+  <div class="who">
+    <div class="ph"><img id="kphoto" src="../assets/img/ksenia.webp" alt="Ксенія Ємшина-Гоцко"></div>
+    <div class="tx">
+      <h3>Ксенія Ємшина-Гоцко</h3>
+      <div class="role">Дизайнерка вражень · фасилітаторка · авторка та ведуча ігор</div>
+      <div class="row">+380 67 671 20 20 <button class="copy" data-c="+380676712020">Копіювати</button></div>
+      <div class="row">Ksenia.yemshyna@gmail.com <button class="copy" data-c="Ksenia.yemshyna@gmail.com">Копіювати</button></div>
+      <div class="socs" id="socs"></div>
+      <div id="kown" style="margin-top:12px"></div>
+    </div>
+  </div>
+  </div>
+  <div id="profEdit"></div>
+  <div class="about" id="about" hidden></div>
+</div></section>
+<dialog id="lb"><img id="lbimg" alt=""><div class="lbb"><button class="eb" data-lb="-1">← Попереднє</button><p id="lbcap"></p><button class="eb" data-lb="1">Наступне →</button><button class="eb" data-lbx>Закрити</button></div></dialog>
+
+<style>
+.form{display:grid;gap:18px;max-width:860px}
+.form label{display:grid;gap:6px;font-weight:600}
+.form label small{font-weight:400;color:var(--mute)}
+.form input[type=text],.form input[type=number],.form textarea,.form select{font:16px "Neue Machina";background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:46px}
+.form textarea{min-height:130px;resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--cy);outline:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+fieldset{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0}
+legend{font:700 13px "Fixel Display";letter-spacing:.14em;text-transform:uppercase;color:var(--cy);padding:0 6px}
+.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px}
+.ck{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;font-weight:500!important;min-height:36px}
+.ck input{width:20px;height:20px;accent-color:var(--or)}
+.dgrp{font:700 12px "Fixel Display";color:var(--or);letter-spacing:.1em;text-transform:uppercase;grid-column:1/-1;margin-top:8px}
+.msg{min-height:22px;font-weight:600;color:var(--or)}
+.exp textarea{width:100%;min-height:160px;font:13px/1.4 monospace;background:var(--bg2);color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:10px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+</style>
+<section data-view="vkhid" class="band"><div class="wrap" style="max-width:560px"><div id="vkhid" style="background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--or);border-radius:8px;padding:28px"></div></div></section>
+<section data-view="redaktor" class="band"><div class="wrap" id="redaktor"></div></section>
+</main>
+
+<style>
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+#bird{background:none;border:0;padding:6px;opacity:.28;transition:opacity .3s,transform .3s}#bird:hover{opacity:1;transform:translateY(-3px) rotate(-8deg)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--or);color:#fff;padding:12px 18px;border-radius:6px;font-weight:700;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+</style>
+<footer>
+  <span>© Ксенія Ємшина-Гоцко · GamEduHacking · <a href="https://learnlab.digital/" style="color:var(--cy)">learnlab.digital</a> · <a href="https://learnlab.digital/igroteka/" style="color:var(--cy)">Ігротека</a> · <a href="https://learnlab.digital/blog/" style="color:var(--cy)">Блог</a> · <a href="https://cyfrobox.learnlab.digital/" style="color:var(--cy)">Цифробокс</a></span>
+  <button id="bird" aria-label="Пташка"><svg width="34" height="26" viewBox="0 0 34 26"><path d="M3 16c5-1 8-5 12-6 5-1 9 1 12-3l4 1-3 3c0 8-7 13-15 13-4 0-8-2-10-5l5-1c-2-1-4-1-5-2z" fill="#05BFD4"/><path d="M12 13c3-6 6-9 10-10-1 5-4 9-10 10z" fill="#D86310"/><circle cx="27" cy="9" r="1.2" fill="#152f2e"/></svg></button>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const GOALS=[
+ {id:"connect",en:"CONNECT",ua:"Познайомитися",d:"Нові контакти та інтеграція новачків."},
+ {id:"unite",en:"UNITE",ua:"Об’єднатися",d:"Співпраця та відчуття приналежності."},
+ {id:"recharge",en:"RECHARGE",ua:"Відновитися",d:"Відпочинок і зміна звичного ритму."},
+ {id:"celebrate",en:"CELEBRATE",ua:"Відсвяткувати",d:"Досягнення, визнання та вдячність."},
+ {id:"explore",en:"EXPLORE",ua:"Дослідити",d:"Новизна, експерименти, відкриття."},
+ {id:"grow",en:"GROW",ua:"Розвинутися",d:"Знання, навички та нові можливості."},
+ {id:"reflect",en:"REFLECT",ua:"Осмислити",d:"Підсумки, досвід та висновки."},
+ {id:"cocreate",en:"CO-CREATE",ua:"Співтворити",d:"Ідеї, рішення та спільні домовленості."}];
+const G=Object.fromEntries(GOALS.map(g=>[g.id,g]));
+
+const DIRS=[
+ {en:"Play & Fun",ua:"Інтелектуально-розважальні",tag:"Азарт, цікавість і задоволення від спільної гри.",d:"Загадки, нестандартні відповіді, можливість відкрити таланти колег.",want:"Весело провести час, переключитися від роботи або відсвяткувати подію.",ask:"А що, як створити гру саме про вашу команду?",f:["quiz","casino","gameteka","show"]},
+ {en:"Quest & Adventure",ua:"Сюжетно-пригодницькі",tag:"Одна легенда. Безліч відкриттів. Спільна пригода.",d:"Учасники стають героями історії, виконують місії, розкривають таємниці та впливають на події.",want:"Здивувати команду, зануритися в незвичайну атмосферу та пережити спільну пригоду.",ask:"Якою буде легенда вашої команди?",f:["detective","quest","legend","immersive"]},
+ {en:"Team & Connection",ua:"Командно-інтеграційні",tag:"Різні люди. Спільний виклик. Одна команда.",d:"Учасники знайомляться, відкривають сильні сторони колег, домовляються та досягають спільного результату.",want:"Інтегрувати новачків, познайомити підрозділи, відновити зв’язки та попрактикувати співпрацю.",ask:"Який спільний виклик об’єднає ваших людей?",f:["coop","onb","net"]},
+ {en:"Simulate & Learn",ua:"Симуляційно-навчальні",tag:"Граємо. Експериментуємо. Навчаємося.",d:"Ігрові ситуації дозволяють випробувати стратегії, ухвалювати рішення та осмислювати їхні наслідки.",want:"Поєднати цікаве дозвілля з професійним розвитком і випробувати нові способи дій.",ask:"Яку навичку ваша команда хотіла б випробувати у грі?",f:["biz","sim","strategic","trainer"]},
+ {en:"Create & Express",ua:"Творчо-експериментальні",tag:"Дати волю уяві та створити щось унікальне.",d:"Експерименти з матеріалами, образами, історіями й технологіями. Власні або спільні витвори.",want:"Змінити звичний ритм, спробувати нове та створити особливий спогад про подію.",ask:"Що ваша команда могла б створити разом?",f:["workshop","story","art"]},
+ {en:"Reflect & Celebrate",ua:"Рефлексивно-святкові",tag:"Помітити пройдений шлях. Відзначити важливе.",d:"Спільні історії, осмислення досвіду, визнання досягнень і внеску людей.",want:"Підбити підсумки року, відсвяткувати річницю, завершити проєкт або подякувати команді.",ask:"Яку історію вашої команди варто розповісти?",f:["retro","thanks","chronicle","capsule"]},
+ {en:"Design & Co-create",ua:"Фасилітаційно-проєктні",tag:"Спільні ідеї. Спільні рішення. Спільне майбутнє.",d:"Команда досліджує виклики, генерує ідеї, створює рішення та формує домовленості.",want:"Залучити людей до змін, знайти рішення, сформувати бачення або домовитися про подальші дії.",ask:"Який виклик перетворимо на простір для співтворення?",f:["strat","lab","hack","session"]}];
+
+const F={
+quiz:{n:"Квіз / вікторина",s:"Командне змагання на кмітливість, ерудицію і вміння швидко домовлятися.",w:"Кілька раундів запитань різного типу: логічні, візуальні, музичні, на асоціації, про саму компанію. Команди по 4–8 людей радяться, записують відповіді на бланках або в онлайн-формі, ведуча тримає темп і веде рахунок. Між раундами проміжні результати та бонусні завдання. Запитання можна побудувати на історії вашої компанії, внутрішніх жартах чи «вгадай колегу за дитячим фото».",g:"Легкий старт, який розворушує залу й перемішує відділи. На квізі часто проявляються люди, яких рідко чути на нарадах, а гумор і змагальність знімають напругу.",p:"1,5–2 год · 15–150 учасників · офлайн або онлайн",t:["celebrate","connect","recharge"]},
+casino:{n:"Інтелектуальне казино",s:"Атмосфера казино, де ставки роблять на власний розум.",w:"Святковий вечір зі столами, фішками й круп’є, але за кожним столом інтелектуальна чи логічна гра. Команди отримують стартовий капітал, ставлять фішки на свої відповіді, ризикують, блефують і примножують виграш. У фіналі аукціон, де фішки обмінюють на призи, або нагородження найуспішніших гравців.",g:"Азарт, дрес-код і святкову атмосферу без жодних справжніх грошових ставок. Формат добре працює як головна частина новорічного чи святкового вечора.",p:"2–3 год · 20–100 учасників · офлайн",t:["celebrate","recharge"]},
+gameteka:{n:"Тематична ігротека",s:"Простір із кількома ігровими столами, де кожен знаходить гру до душі.",w:"Добірка настільних ігор під тему і настрій події: кооперативні, на швидкість, на домовленості, вечірні, стратегічні. Ігротехніки за кілька хвилин пояснюють правила й допомагають розіграти першу партію, а учасники вільно переходять між столами. Тема може бути будь-якою: «Подорож», «Українське», «Стратегія», «Зимовий вечір».",g:"Неформальне спілкування в малих групах без сцени й мікрофона. Формат комфортний для інтровертів і добре поєднується з фуршетом чи вечерею.",p:"2–4 год · 10–80 учасників · офлайн",t:["recharge","connect"]},
+show:{n:"Ігрове шоу",s:"Сценічна гра за мотивами телешоу, де зірки вечора ваші колеги.",w:"Ведуча, раунди, суперігра, яскраві завдання для команд і окремих гравців: на швидкість, вгадування, імпровізацію, перевтілення. Глядачі в залі теж грають і підтримують своїх. Сценарій збирається під формат вечора і може стати його кульмінацією.",g:"Спільний сміх, видовище і відчуття свята, яке творять самі учасники.",p:"1–2 год · 20–200 учасників · офлайн або гібрид",t:["celebrate","recharge"]},
+detective:{n:"Детективна гра",s:"Команда розслідує загадкову справу і шукає, хто, як і навіщо.",w:"Учасники отримують матеріали справи: докази, свідчення, документи, підказки. Вони допитують свідків (ведучих або акторів у ролях), обмінюються інформацією між групами, висувають і відкидають версії. Сюжет може розгортатися в іншій епосі, у вигаданому місті або в офісі, дуже схожому на ваш.",g:"Логіку, увагу до деталей і досвід, як інформація ходить (або губиться) між людьми. Після гри легко поговорити про те, хто бачить дрібниці, а хто складає загальну картину.",p:"2–3 год · 8–60 учасників · офлайн або онлайн",t:["explore","unite"]},
+quest:{n:"Квест",s:"Маршрут станцій і завдань, які команда проходить разом до фіналу.",w:"Команди рухаються від локації до локації: розшифровують, шукають, збирають, виконують завдання на кмітливість, спритність і взаємодію. Квест можна провести в приміщенні, на вулицях міста, в парку, на території офісу або онлайн.",g:"Рух, азарт, розподіл ролей у дії. Хороший спосіб вивести людей з-за столів і подивитися, як команда діє в умовах обмеженого часу.",p:"1,5–3 год · 10–100 учасників · офлайн або онлайн",t:["explore","unite"]},
+legend:{n:"Гра-легенда",s:"Велика гра, у якій уся команда живе в одній історії.",w:"Учасники потрапляють у вигаданий світ: королівство, експедицію, космічну станцію, зачарований замок. Кожна група має свою місію і місце в спільному сюжеті, рішення груп впливають на перебіг подій, а фінал залежить від того, як вони взаємодіяли. Легенда тримає всю подію: від запрошення до останнього слова ведучої.",g:"Спільну історію, яку згадують роками, і метафору, через яку легко говорити про реальну командну роботу.",p:"3–6 год або цілий день · 20–150 учасників · офлайн",t:["explore","unite","celebrate"]},
+immersive:{n:"Імерсивна пригода",s:"Повне занурення у світ, де учасники діють від імені своїх персонажів.",w:"Простір, світло, звук, костюми, персонажі й артефакти створюють атмосферу, у якій межа між грою і реальністю стирається. Ведучі та актори взаємодіють з учасниками прямо в сюжеті, кожен отримує роль і власні цілі.",g:"Сильні емоції, яскраві спогади і досвід побачити колег поза посадами та звичними ролями.",p:"2–4 год · 10–60 учасників · офлайн",t:["explore","celebrate"]},
+coop:{n:"Кооперативна гра",s:"Гра, у якій команда виграє або програє разом.",w:"Спільна мета, обмежені ресурси й час, у кожного учасника частина інформації або власна унікальна можливість. Перемогти можна, тільки якщо всі діють узгоджено. Це може бути настільна гра, велике ігрове поле на підлозі або серія фізичних командних викликів.",g:"Досвід спільної відповідальності за результат і видимі патерни комунікації: хто веде, хто мовчить, де губиться інформація. Після гри є живий матеріал для розмови про те, як ми працюємо разом.",p:"1,5–3 год · 8–60 учасників · офлайн або онлайн",t:["unite","connect"]},
+onb:{n:"Ігровий онбординг",s:"Знайомство новачків з організацією через гру.",w:"Історія компанії, цінності, структура, ключові люди, правила й неписані традиції перетворюються на місії, картки й маршрути. Новачки проходять гру разом із досвідченими колегами, які стають провідниками. Можна провести як окрему подію або створити набір ігрових інструментів, які HR використовує щоразу, коли приходять нові люди.",g:"Новачки швидше орієнтуються, запам’ятовують головне і знають, до кого звертатися. Досвідчені колеги заново проговорюють культуру організації.",p:"2–4 год · 5–40 учасників · офлайн або онлайн",t:["connect","unite"]},
+net:{n:"Структурований нетворкінг",s:"Знайомство з чіткою структурою, після якого залишаються реальні зв’язки.",w:"Замість стихійної кави-брейку: ротації пар і малих груп, картки-запитання, ігрові завдання на пошук спільного, «біржа» запитів і пропозицій. Кожен встигає поговорити з багатьма людьми і йде з конкретними контактами та домовленостями.",g:"Зв’язки між підрозділами, філіями, новими й давніми працівниками. Розуміння, хто що вміє і з ким варто працювати.",p:"1–2 год · 20–200 учасників · офлайн або онлайн",t:["connect","unite"]},
+biz:{n:"Бізнес-гра",s:"Модель реальної діяльності, у якій рішення мають наслідки.",w:"Команди керують компаніями, проєктами чи ресурсами, ухвалюють рішення, домовляються, торгуються і отримують наслідки в ігровому часі. Між раундами аналіз: що спрацювало, що ні і чому.",g:"Досвід, якого не дасть лекція, безпечне місце для помилок і розмову про процеси, ролі та комунікацію на прикладі щойно прожитої ситуації.",p:"3–4 год · 12–40 учасників · офлайн",t:["grow","explore"]},
+sim:{n:"Управлінська симуляція",s:"Реалістичні управлінські ситуації, у яких можна потренуватися без ризику.",w:"Учасники отримують управлінські ролі й стикаються з типовими викликами: конфлікт у команді, криза, нестача ресурсів, зміни, складні переговори. Ведучі вносять нові вступні, ситуація розвивається, кожне рішення тягне за собою наслідки.",g:"Тренування рішень під тиском, зворотний зв’язок від колег і краще розуміння власного стилю керування.",p:"3–6 год · 10–30 учасників · офлайн",t:["grow","reflect"]},
+strategic:{n:"Стратегічна гра",s:"Гра з довгим горизонтом, де видно, як сьогоднішні рішення впливають на завтра.",w:"Команди планують, розподіляють ресурси, будують альянси, реагують на зміни зовнішнього середовища. Гра триває кілька ходів чи «років», тож наслідки рішень проявляються поступово.",g:"Системне мислення, вміння бачити наслідки і привід поговорити про стратегію організації мовою гри.",p:"3–4 год · 12–50 учасників · офлайн або онлайн",t:["grow","explore"]},
+trainer:{n:"Ігровий тренажер-практикум",s:"Короткі ігрові вправи для відпрацювання конкретної навички.",w:"Обираємо одну навичку: зворотний зв’язок, делегування, пріоритизацію, комунікацію, роботу з клієнтом, роботу зі штучним інтелектом. Далі серія ігрових завдань і кейсів у ритмі «спроба, рефлексія, нова спроба».",g:"Навичку, натреновану на практиці, і прийоми, які можна застосувати вже наступного робочого дня.",p:"1,5–3 год · 8–30 учасників · офлайн або онлайн",t:["grow"]},
+workshop:{n:"Творча чи культурна майстерня",s:"Команда створює щось власноруч або разом занурюється в культуру.",w:"Майстерня з досвідченою майстринею чи митцем: кераміка, писанкарство, ліногравюра, колаж, кулінарія, робота з текстом, музикою, архівами міста, мистецька прогулянка. Майстерня може мати й професійну рамку, наприклад цифрові технології крізь призму літератури. Фасилітація пов’язує процес із командою: що ми помітили одне в одному, що забираємо з собою.",g:"Зміну ритму, переключення з цифр і задач на матеріал та образи, річ на пам’ять і несподівані таланти колег.",p:"2–3 год · 8–40 учасників · офлайн (окремі формати онлайн)",t:["recharge","explore","cocreate"]},
+story:{n:"Сторітелінгова гра",s:"Гра, у якій команда разом складає і розповідає історії.",w:"Історії народжуються з карток, образів, предметів чи власного досвіду учасників. Вони можуть бути вигаданими (майбутнє компанії, пригоди героїв) або справжніми (найкращий день у команді, випадок, яким ми пишаємося). Ігрові правила допомагають почати, підхопити чужу думку й довести історію до кінця.",g:"Спільну мову і смисли, досвід бути почутими і матеріал для внутрішніх комунікацій та бренду роботодавця.",p:"1,5–2,5 год · 8–40 учасників · офлайн або онлайн",t:["cocreate","reflect","explore"]},
+art:{n:"Командний артпроєкт",s:"Велика спільна робота, до якої кожен додає свою частину.",w:"Мурал, інсталяція, мозаїка, короткий фільм, подкаст, зін, плейлист, книга рецептів команди. Кожна група відповідає за свій фрагмент, а у фіналі все складається в одне ціле. Результат залишається в офісі або живе в цифровому форматі.",g:"Видимий результат спільної праці, символ події і гордість «це зробили ми».",p:"2–5 год · 10–100 учасників · офлайн або гібрид",t:["cocreate","unite","recharge"]},
+retro:{n:"Ігрова ретроспектива",s:"Підсумки року чи проєкту в ігровій формі, без нудної наради.",w:"Команда проходить свій шлях знову: карта подорожі, метафорична гра, рефлексивні картки, стрічка часу. Згадуємо ключові події, розбираємо, що допомагало і що заважало, і формулюємо висновки на наступний період.",g:"Спільне бачення пройденого, визнання зусиль, уроки і конкретні домовленості на майбутнє.",p:"2–3 год · 6–40 учасників · офлайн або онлайн",t:["reflect","celebrate"]},
+thanks:{n:"Подія вдячності",s:"Вечір, головні герої якого люди та їхній внесок.",w:"Подяки колегам, номінації, які придумує сама команда, листи, відеопривітання, ритуали визнання. Можна поєднати з вечерею або святковою програмою; важливо, щоб кожен почув щось особисте.",g:"Відчуття, що внесок кожного бачать і цінують, довіру і бажання працювати далі разом.",p:"1,5–3 год · 10–150 учасників · офлайн або гібрид",t:["celebrate","unite"]},
+chronicle:{n:"Командна хроніка",s:"Команда разом відтворює власну історію.",w:"Стрічка часу, перші проєкти, переломні моменти, кумедні випадки, фото й артефакти. Учасники доповнюють спогади одне одного, і з цього складається виставка, книга, стіна в офісі або цифровий альбом.",g:"Спільну память, відчуття приналежності і готовий матеріал для онбордингу новачків. Особливо доречно на річницю організації чи команди.",p:"2–3 год + підготовка · 10–100 учасників · офлайн або гібрид",t:["reflect","celebrate","unite"]},
+capsule:{n:"Капсула часу",s:"Послання команди самій собі в майбутнє.",w:"Учасники пишуть листи собі й команді, роблять прогнози, загадують мрії, збирають артефакти сьогодення. Капсулу запечатують і домовляються, коли її відкрити: через рік, три чи п’ять.",g:"Сильний ритуал, зафіксовані очікування і зв’язок між теперішнім та майбутнім. Відкриття капсули саме стає наступною подією.",p:"1–2 год · 5–100 учасників · офлайн або онлайн",t:["reflect","celebrate"]},
+strat:{n:"Ігрова стратегічна сесія",s:"Стратегічна робота, у якій ігрові механіки замінюють багатогодинні дискусії.",w:"Карта місцевості, експедиція, сценарії майбутнього, ролі стейкхолдерів. Команда аналізує контекст, визначає пріоритети, напрями і кроки, перевіряє їх на міцність. Можна працювати з новою стратегією або з уже наявною, яку треба оживити.",g:"Стратегію чи її частини, створені самою командою, а тому й підтримані нею. Залучення всіх, а не лише керівників.",p:"4–8 год або 2 дні · 8–40 учасників · офлайн",t:["cocreate","reflect"]},
+lab:{n:"Лабораторія ідей",s:"Простір, де з виклику народжуються нові рішення.",w:"Дослідження проблеми, погляд з різних перспектив, генерація ідей, фільтри цінності й реалістичності, швидке прототипування. Методи дизайн-мислення, ігрові картки, метафори.",g:"Банк ідей і кілька опрацьованих концепцій, інструменти творчого мислення, свіжий погляд на звичні процеси.",p:"2–4 год · 10–60 учасників · офлайн або онлайн",t:["cocreate","explore"]},
+hack:{n:"Хакатон",s:"Інтенсив, за який команди створюють і презентують рішення реального виклику.",w:"Міжфункціональні команди за обмежений час розробляють продукт, сервіс, процес або проєкт для громади. Між етапами короткі експертні консультації, у фіналі пітчі, журі чи голосування.",g:"Готові прототипи, нових лідерів, співпрацю між відділами та енергію швидкого результату.",p:"1–2 дні · 20–100 учасників · офлайн або гібрид",t:["cocreate","grow"]},
+session:{n:"Командна сесія",s:"Фасилітована зустріч, після якої в команди є домовленості.",w:"Робота над конкретним питанням: ролі й відповідальність, правила взаємодії, цінності, план дій, вихід із напруги. Ігрові інструменти допомагають говорити відверто й чути одне одного.",g:"Чіткі домовленості, сформульовані самою командою, і план, за який відповідають конкретні люди.",p:"3–4 год · 5–25 учасників · офлайн або онлайн",t:["cocreate","reflect"]}};
+
+const WAYS={R:"Ready to Play",T:"Tailor Made",D:"Experience Design"};
+const GAMES=[];
+const BASE=Object.fromEntries(GAMES.map(g=>[g.id,g]));
+const FIDS=Object.keys(F);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const dirOf=fid=>DIRS.findIndex(d=>d.f.includes(fid));
+const ST={ready:"Готова гра",case:"Реалізований кейс",dev:"У розробці"};
+let goal=null,way="all",dbGames={},db=null,canEdit=false,editing=null,showHidden=false;
+
+/* merged game list: built-in defaults + saved changes */
+/* дані зі спільного сховища learnlab.digital/api (редагуються в адмінці learnlab.digital/admin) */
+const ONLINE=/learnlab\.digital$/i.test(location.hostname);
+const API_STATE=ONLINE?"https://learnlab.digital/api/api.php?a=state":"../api/api.php?a=state";
+const IMG_BASE=ONLINE?"https://learnlab.digital/api/":"../api/";
+let apiItems=null;
+function allGames(includeHidden){
+  if(apiItems){return Object.entries(apiItems).map(([id,o])=>({...clean(o),id})).filter(g=>g.n&&(g.f||[]).length&&(includeHidden||!g.hidden)).sort((a,b)=>(a.o??999)-(b.o??999))}
+  const out={};
+  for(const g of GAMES){const o=dbGames[g.id];out[g.id]=o?{...g,...clean(o),id:g.id,base:true}:g}
+  for(const[id,o]of Object.entries(dbGames))if(!BASE[id]&&o&&o.n)out[id]={...clean(o),id,base:false};
+  return Object.values(out).filter(g=>includeHidden||!g.hidden).sort((a,b)=>(a.o??999)-(b.o??999));
+}
+function clean(o){const r={...o};
+  if(r.f)r.f=(Array.isArray(r.f)?r.f:[]).filter(x=>F[x]);
+  if(r.w)r.w=(Array.isArray(r.w)?r.w:[]).filter(x=>WAYS[x]);
+  if(r.st&&!ST[r.st])r.st="ready";return r}
+const gamesFor=fid=>allGames().filter(g=>(g.f||[]).includes(fid));
+const gameById=id=>allGames(true).find(g=>g.id===id);
+
+/* profile, socials, about, gallery */
+let profile={},gallery=[],assets=null,aboutOpen=false,profEditing=false,lbList=[],lbI=0,pending=false;
+const DEF_BIO=`Я дизайнерка вражень, тренерка, фасилітаторка й методологиня з понад 30-річним досвідом. Створюю ігри, симуляції та навчальні події, у яких команди проживають досвід, осмислюють його і переносять у свою роботу.
+
+Працюю під брендами GamEduHacking і learnlab.digital, лабораторія досвіду. Розробляю авторські ігри та колоди карток, адаптую відомі ігрові моделі до українського контексту, супроводжую організації в стратегічних і командних процесах.
+
+Викладаю цифрові інструменти, генеративний ШІ та автоматизацію магістрантам Українського католицького університету, консультую з організаційного розвитку. Живу у Львові, проводжу події по всій Україні та онлайн.`;
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||"").trim())?String(u).trim():"";
+const blob=x=>{x=String(x||"");if(/^uploads\/[a-f0-9]{16}\.(jpg|png|webp)$/.test(x))return IMG_BASE+x;if(/^[A-Za-z0-9_-]{8,64}$/.test(x))return "/_blob/"+x;return ""};
+const SOC=[["fb","Facebook",'<path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21z"/>'],["ig","Instagram",'<path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 3.6c-2.3 0-2.6 0-3.5.1-3 .1-4.6 1.7-4.7 4.7-.1.9-.1 1.2-.1 3.6s0 2.7.1 3.6c.1 3 1.7 4.6 4.7 4.7.9.1 1.2.1 3.5.1s2.7 0 3.6-.1c3-.1 4.6-1.7 4.7-4.7.1-.9.1-1.2.1-3.6s0-2.7-.1-3.6c-.1-3-1.7-4.6-4.7-4.7-.9-.1-1.2-.1-3.6-.1zm0 1.6c2.3 0 2.5 0 3.5.1 2.2.1 3.2 1.1 3.3 3.3.1.9.1 1.2.1 3.4s0 2.5-.1 3.4c-.1 2.2-1.1 3.2-3.3 3.3-.9.1-1.2.1-3.5.1s-2.5 0-3.4-.1c-2.2-.1-3.2-1.1-3.3-3.3-.1-.9-.1-1.2-.1-3.4s0-2.5.1-3.4c.1-2.2 1.1-3.2 3.3-3.3.9-.1 1.2-.1 3.4-.1z"/>'],["li","LinkedIn",'<path d="M6.9 8.6H3.8V20h3.1zM5.3 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.2 13.5c0-3-1.6-5.1-4.6-5.1-1.5 0-2.5.8-2.9 1.6V8.6H9.8V20h3v-6c0-1.6.6-2.8 2.1-2.8s1.9 1.3 1.9 2.9V20h3.1z"/>']];
+function renderKontakt(){
+  const ph=blob(profile.photo);$("kphoto").src=ph||"../assets/img/ksenia.webp";
+  const s=SOC.map(([k,l,p])=>{const u=safeUrl(profile[k]);return u?`<a class="soc" href="${esc(u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}</a>`:""}).join("");
+  $("socs").innerHTML=s||(canEdit?`<span class="note">Посилання на соцмережі ще не додано</span>`:"");
+  $("kown").innerHTML=canEdit?`<button class="eb" data-prof>Змінити фото, соцмережі й біо</button>`:"";
+  $("abtgl").textContent=aboutOpen?"Згорнути ↑":"Детальніше про мене ↓";$("abtgl").href=aboutOpen?"#kontakt":"#pro-mene";
+  $("about").hidden=!aboutOpen;if(aboutOpen)renderAbout();
+}
+function renderAbout(){
+  const bio=String(profile.bio||DEF_BIO).split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join("");
+  const gs=allGames(),opts=g=>`<option value="">Без гри</option>`+gs.map(x=>`<option value="${esc(x.id)}"${g===x.id?" selected":""}>${esc(x.n)}</option>`).join("");
+  const items=gallery.map((p,i)=>{const gg=p.g&&gameById(p.g);return`<figure class="ph-i" style="margin:0"><button class="op" data-ph="${i}" aria-label="Відкрити фото"><img src="${blob(p.img)}" alt="${esc(p.cap||"Фото з події")}" loading="lazy"></button>${p.cap||gg?`<figcaption class="cap">${esc(p.cap||"")}${gg?`${p.cap?" · ":""}<a href="#g-${esc(gg.id)}">${esc(gg.n)}</a>`:""}</figcaption>`:""}${canEdit?`<div class="ed"><input type="text" placeholder="Підпис до фото" value="${esc(p.cap||"")}" data-cap="${esc(p.id)}" maxlength="200"><select data-pg="${esc(p.id)}">${opts(p.g)}</select><button class="eb warn" data-phdel="${esc(p.id)}">Видалити фото</button></div>`:""}</figure>`}).join("");
+  const up=canEdit&&assets?`<label class="upl" style="position:relative">＋ Додати фото з проєктів<small style="font-weight:400">Можна кілька одразу: JPG, PNG, WebP</small><input type="file" id="phup" accept="image/jpeg,image/png,image/webp" multiple></label>`:"";
+  $("about").innerHTML=`<div class="agrid"><div><div class="lab">Про мене</div><h2>Ксенія Ємшина-Гоцко</h2><div class="bio">${bio}</div></div>
+  <div class="facts"><div class="fact"><b>30+</b><span>років у навчанні, фасилітації та роботі з командами</span></div><div class="fact"><b>${allGames().length}</b><span>ігор, інструментів і реалізованих подій в ігротеці</span></div><div class="fact"><b>УКУ</b><span>викладаю цифрові інструменти, ШІ та автоматизацію</span></div><div class="fact"><b>Львів</b><span>події по всій Україні та онлайн</span></div></div></div>
+  <div class="lab" style="margin-top:36px">Фото з проєктів та ігор</div>
+  <div class="gal">${up}${items||(up?"":`<div class="empty">Фото з проєктів незабаром з’являться тут.</div>`)}</div>`;
+}
+function renderProfEdit(){
+  if(!profEditing||!canEdit){$("profEdit").innerHTML="";return}
+  $("profEdit").innerHTML=`<form class="form pform" id="pform" novalidate><h3 style="font-size:24px">Фото, соцмережі та біографія</h3>
+  ${assets?`<label>Нове фото для контактів <small>Портретне фото, JPG, PNG або WebP. Залиште порожнім, щоб не змінювати.</small><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>`:`<p class="note">Завантаження фото недоступне в цьому перегляді.</p>`}
+  ${profile.photo?`<label class="ck"><input type="checkbox" name="resetPhoto"> Повернути початкове фото</label>`:""}
+  <div class="two"><label>Facebook <small>Повне посилання, https://…</small><input type="text" name="fb" value="${esc(profile.fb||"")}" placeholder="https://facebook.com/…"></label>
+  <label>Instagram<small>https://instagram.com/…</small><input type="text" name="ig" value="${esc(profile.ig||"")}" placeholder="https://instagram.com/…"></label></div>
+  <label>LinkedIn <small>https://linkedin.com/in/…</small><input type="text" name="li" value="${esc(profile.li||"")}" placeholder="https://www.linkedin.com/in/…"></label>
+  <label>Біографія для розгортки «Про мене» <small>Абзаци розділяйте порожнім рядком</small><textarea name="bio" style="min-height:220px">${esc(profile.bio||DEF_BIO)}</textarea></label>
+  <div class="msg" id="pmsg" role="status"></div>
+  <div class="ctas"><button class="cta" type="submit">Зберегти</button><button class="cta ghost" type="button" data-profx>Скасувати</button></div></form>`;
+}
+async function shrink(file,max=1800){
+  try{const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    if(k===1&&file.size<2.5e6)return file;
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.86))}catch(e){return file}
+}
+const upErr=e=>({bad_image:"Файл не схожий на зображення",auth:"Сеанс завершився, увійдіть знову",csrf:"Сеанс завершився, оновіть сторінку",too_large:"Файл завеликий",unsupported_type:"Цей формат не підтримується",quota_or_state:"Сховище заповнене",rate_limited:"Забагато завантажень, зачекайте хвилинку"}[e&&e.code]||"Не вдалося завантажити");
+async function saveProfile(form){
+  const fd=new FormData(form),msg=$("pmsg"),bad=[];
+  const data={bio:fd.get("bio").trim()};
+  for(const k of["fb","ig","li"]){const v=String(fd.get(k)||"").trim();if(v&&!safeUrl(v))bad.push(k);data[k]=safeUrl(v)}
+  if(bad.length){msg.textContent="Посилання мають починатися з https://";return}
+  data.photo=fd.get("resetPhoto")?"":(profile.photo||"");
+  const f=fd.get("photo");
+  let stage="db";
+  try{
+    if(f&&f.size){stage="up";msg.textContent="Завантажую фото…";const b=await shrink(f,1400);data.photo=await S().upload(b);stage="db"}
+    msg.textContent="Зберігаю…";await S().saveProfile(data);profEditing=false;renderProfEdit();toast("Профіль оновлено")
+  }catch(e){msg.textContent=stage==="up"?upErr(e):"Не вдалося зберегти. Спробуйте ще раз."}
+}
+async function uploadPhotos(files){
+  const list=[...files].filter(f=>/^image\//.test(f.type));let n=0;
+  for(const f of list){n++;toast(`Завантажую фото ${n} з ${list.length}…`);
+    try{const b=await shrink(f);const ref=await S().upload(b);
+      await S().addPhoto({img:ref,cap:"",g:"",o:Date.now()})}catch(e){toast(upErr(e)+": "+f.name);return}}
+  toast("Фото додано");
+}
+let phArmed=null;
+async function delPhoto(id,btn){
+  if(phArmed!==btn){phArmed=btn;btn.textContent="Точно? Ще раз";setTimeout(()=>{if(phArmed===btn){phArmed=null;btn.textContent="Видалити фото"}},3500);return}
+  phArmed=null;const p=gallery.find(x=>x.id===id);
+  try{await S().deletePhoto(id);toast("Фото видалено")}catch(e){toast("Не вдалося видалити")}
+}
+function openLb(list,i){lbList=list;lbI=i;showLb();const d=$("lb");if(!d.open)d.showModal()}
+function showLb(){const p=lbList[lbI];if(!p)return;$("lbimg").src=blob(p.img);const gg=p.g&&gameById(p.g);$("lbcap").textContent=[p.cap,gg&&gg.n].filter(Boolean).join(" · ");document.querySelectorAll("[data-lb]").forEach(b=>b.hidden=lbList.length<2)}
+const gamePhotos=id=>gallery.filter(p=>p.g===id);
+
+/* ---------- сховище: хостинг (api.php) або Claude ---------- */
+let mode="none",needsSetup=false;
+function apply(st){dbGames=st.games||{};profile=st.profile||{};
+  gallery=Object.entries(st.gallery||{}).map(([id,p])=>({...p,id})).filter(p=>p&&p.img).sort((a,b)=>(b.o||0)-(a.o||0));rerender()}
+const Php={csrf:"",
+  async call(a,body){const r=await fetch("api.php?a="+a,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF":Php.csrf},body:JSON.stringify(body||{})});
+    const j=await r.json().catch(()=>({ok:false,error:"bad_response"}));if(!j.ok)throw Object.assign(new Error(j.error||"error"),{code:j.error});if(j.state)Php.take(j.state);return j},
+  take(st){canEdit=!!st.auth;assets=canEdit;needsSetup=!!st.needsSetup;Php.csrf=st.csrf||"";apply(st);navAdmin()},
+  async load(){const r=await fetch("api.php?a=state",{credentials:"same-origin",cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.ok)throw 0;mode="php";Php.take(j.state)},
+  saveGame:(id,d)=>Php.call("saveGame",{id,data:d}),patchGame:(id,p)=>Php.call("patchGame",{id,data:p}),deleteGame:id=>Php.call("deleteGame",{id}),
+  saveProfile:d=>Php.call("saveProfile",{data:d}),addPhoto:d=>Php.call("addPhoto",{data:d}),patchPhoto:(id,p)=>Php.call("patchPhoto",{id,data:p}),deletePhoto:id=>Php.call("deletePhoto",{id}),
+  async upload(b){const fd=new FormData();fd.append("file",b,"photo."+((b.type||"image/jpeg").split("/")[1]));
+    const r=await fetch("api.php?a=upload",{method:"POST",credentials:"same-origin",headers:{"X-CSRF":Php.csrf},body:fd});const j=await r.json().catch(()=>({ok:false}));if(!j.ok)throw Object.assign(new Error(j.error),{code:j.error});return j.path},
+  login:p=>Php.call("login",{password:p}),logout:()=>Php.call("logout"),setup:p=>Php.call("setup",{password:p})};
+const Cl={a:null,st:{games:{},profile:{},gallery:{}},
+  async load(){const c=window.claude,user=await c.use("user"),ask=async f=>{try{return !!(await f())}catch(e){return false}};
+    if(user)canEdit=(await ask(()=>user.isOwner()))||(await ask(()=>user.canEdit()));
+    db=await c.use("db");if(!db){canEdit=false;return}mode="claude";
+    if(canEdit){try{Cl.a=await c.use("assets")}catch(e){}}assets=!!Cl.a;navAdmin();
+    const push=()=>apply(Cl.st);
+    db.collection("games").onSnapshot(q=>{const m={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")m[d.id]=x});Cl.st.games=m;push()},()=>{});
+    db.doc("site/profile").onSnapshot(q=>{const x=q.exists&&q.data();Cl.st.profile=x&&typeof x==="object"?x:{};push()},()=>{});
+    db.collection("gallery").onSnapshot(q=>{const m={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==="object")m[d.id]=x});Cl.st.gallery=m;push()},()=>{})},
+  saveGame:(id,d)=>db.collection("games").doc(id).set(d),
+  patchGame:async(id,p)=>{const r=db.collection("games").doc(id);if(Cl.st.games[id])await r.update(p);else await r.set(p)},
+  deleteGame:id=>db.collection("games").doc(id).delete(),saveProfile:d=>db.doc("site/profile").set(d),
+  addPhoto:d=>db.collection("gallery").add(d),patchPhoto:(id,p)=>db.collection("gallery").doc(id).update(p),
+  deletePhoto:async id=>{const p=Cl.st.gallery[id];await db.collection("gallery").doc(id).delete();if(p&&p.img&&Cl.a)Cl.a.delete(p.img).catch(()=>{})},
+  async upload(b){const r=await Cl.a.upload(b,{type:b.type||"image/jpeg"});return r.id}};
+const S=()=>mode==="php"?Php:Cl;
+function navAdmin(){const L=$("links");L.querySelectorAll(".ed").forEach(a=>a.remove());if(!canEdit)return;
+  const a=document.createElement("a");a.href="#redaktor";a.dataset.n="redaktor";a.className="ed";a.textContent="Редактор";a.setAttribute("data-new","");L.append(a);
+  if(mode==="php"){const b=document.createElement("a");b.href="#holovna";b.className="ed";b.setAttribute("data-logout","");b.textContent="Вийти";L.append(b)}}
+function renderVkhid(){const box=$("vkhid");
+  if(mode!=="php"){box.innerHTML=`<h2 class="h2">Редагування сайту</h2><p style="color:var(--mute)">Ігри, біографія, фото й соцмережі редагуються в спільній адмінці learnlab.digital.</p><div class="ctas"><a class="cta" href="https://learnlab.digital/admin/">Відкрити адмінку</a></div>`;return}
+  if(canEdit){box.innerHTML=`<h2 class="h2">Ви увійшли</h2><p style="color:var(--mute)">Кнопки редагування з’явилися в Ігротеці, у Контакті та в меню «Редактор».</p><div class="ctas"><a class="cta" href="#ihroteka">До ігротеки</a><button class="cta ghost" data-logout>Вийти</button></div>`.replace("з’яв","з’яв");return}
+  box.innerHTML=`<form class="form" id="lform" novalidate><h2 class="h2">${needsSetup?"Перше налаштування":"Вхід для редагування"}</h2>
+  ${needsSetup?`<p style="color:var(--mute)">Придумайте пароль адмінки (щонайменше 10 символів). Змінити його можна, видаливши файл data/config.php.</p>`:""}
+  <label>Пароль <input type="password" name="pw" autocomplete="${needsSetup?"new-password":"current-password"}"></label>
+  ${needsSetup?`<label>Повторіть пароль <input type="password" name="pw2" autocomplete="new-password"></label>`:""}
+  <div class="msg" id="lmsg" role="status"></div><div class="ctas"><button class="cta" type="submit">${needsSetup?"Зберегти пароль":"Увійти"}</button></div></form>`}
+async function doLogin(form){const m=$("lmsg"),pw=form.elements.pw.value;
+  try{if(needsSetup){if(pw.length<10){m.textContent="Пароль має містити щонайменше 10 символів.";return}if(pw!==form.elements.pw2.value){m.textContent="Паролі не збігаються.";return}await Php.setup(pw)}else await Php.login(pw);
+    toast("Вхід виконано");location.hash="ihroteka"}
+  catch(e){m.textContent={bad_password:"Невірний пароль.",locked:"Забагато спроб. Спробуйте за 15 хвилин.",already_setup:"Пароль уже задано.",weak_password:"Пароль надто короткий."}[e.code]||"Не вдалося увійти."}}
+async function importGames(){const m=$("imsg");let arr;
+  try{arr=JSON.parse($("impt").value);if(!Array.isArray(arr))throw 0}catch(e){m.textContent="Це не схоже на JSON з експорту.";return}
+  const K=["n","k","st","d","p","o","w","f","hidden"],cur=Object.fromEntries(allGames(true).map(g=>[g.id,g]));let n=0;
+  for(const x of arr){if(!x||typeof x.id!=="string"||!/^[a-z0-9_-]{1,40}$/i.test(x.id)||!x.n)continue;const c=cur[x.id];
+    if(c&&K.every(k=>JSON.stringify(c[k]??null)===JSON.stringify(x[k]??null)))continue;
+    const d={};K.forEach(k=>{if(x[k]!==undefined)d[k]=x[k]});m.textContent=`Імпортую… ${++n}`;
+    try{await S().saveGame(x.id,{...d,updated:Date.now()});if(x.hidden)await S().patchGame(x.id,{hidden:true})}catch(e){m.textContent=upErr(e);return}}
+  m.textContent=n?`Готово: оновлено або додано ${n}.`:"Нічого нового: усі ігри вже збігаються."}
+
+/* compass + goals (static) */
+const cx=250,cy=250,R=178;
+$("compass").innerHTML=`<svg viewBox="0 0 500 500" role="img"><defs><radialGradient id="cg"><stop offset="0" stop-color="#1f4a48"/><stop offset="1" stop-color="#152f2e"/></radialGradient></defs>
+<circle cx="250" cy="250" r="232" fill="none" stroke="#2c5c59" stroke-dasharray="2 6"/>
+<circle cx="250" cy="250" r="${R}" fill="url(#cg)" stroke="#05BFD4" stroke-opacity=".5"/>
+<circle cx="250" cy="250" r="118" fill="none" stroke="#D86310" stroke-opacity=".35"/>
+${Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,r1=R-(i%9===0?16:7);return`<line x1="${cx+R*Math.sin(a)}" y1="${cy-R*Math.cos(a)}" x2="${cx+r1*Math.sin(a)}" y2="${cy-r1*Math.cos(a)}" stroke="#05BFD4" stroke-opacity=".5"/>`}).join("")}
+<g id="needle"><path d="M250 92 L264 250 L250 268 L236 250Z" fill="#D86310"/><path d="M250 408 L264 250 L250 232 L236 250Z" fill="#05BFD4" opacity=".7"/></g>
+<circle cx="250" cy="250" r="12" fill="#152f2e" stroke="#D86310" stroke-width="3"/>
+${GOALS.map((g,i)=>{const a=i*45*Math.PI/180,x=cx+(R+30)*Math.sin(a),y=cy-(R+30)*Math.cos(a),lx=cx+(R-48)*Math.sin(a),ly=cy-(R-48)*Math.cos(a);return`<g class="pt" data-goal="${g.id}" tabindex="0" role="button" aria-label="${g.ua}"><circle cx="${x}" cy="${y}" r="10" fill="#05BFD4"/><text class="en" x="${lx}" y="${ly-4}" text-anchor="middle" font-family="Fixel Display" font-weight="700" font-size="11" letter-spacing="1.5" fill="#05BFD4">${g.en}</text><text x="${lx}" y="${ly+13}" text-anchor="middle" font-family="Neue Machina" font-weight="600" font-size="14" fill="#F4EFE8">${g.ua}</text></g>`}).join("")}
+</svg>`;
+const cnt=gid=>FIDS.filter(f=>F[f].t.includes(gid)).length;
+$("goals").innerHTML=GOALS.map((g,i)=>`<button class="goal" data-goal="${g.id}"><span class="n">0${i+1}</span><span class="en">${g.en}</span><h3>${g.ua}</h3><p>${g.d}</p><span class="cnt">${cnt(g.id)} форматів →</span></button>`).join("");
+$("fbar").innerHTML=`<button class="chip" data-g="">Усі цілі</button>`+GOALS.map(g=>`<button class="chip" data-g="${g.id}">${g.ua}</button>`).join("");
+
+/* formats overview */
+function renderFormaty(){
+  $("dirs").innerHTML=DIRS.map((d,i)=>{const vis=!goal||d.f.some(f=>F[f].t.includes(goal));
+  return`<div class="drow${vis?"":" hide"}"><span class="big">0${i+1}</span><div><div class="lab">0${i+1} / ${d.en}</div><h3><a href="#napriam-${i+1}">${d.ua}</a></h3><p class="tag">${d.tag}</p><a class="more" href="#napriam-${i+1}">Сторінка напряму →</a></div>
+  <div class="flist">${d.f.map(fid=>{const f=F[fid],ok=!goal||f.t.includes(goal),n=gamesFor(fid).length;return`<a class="fmini${ok?"":" dim"}" href="#f-${fid}"><b>${f.n}</b><span>${f.t.map(t=>G[t].ua).join(" · ")}${n?` · ігор: ${n}`:""}</span></a>`}).join("")}</div></div>`}).join("");
+  const shown=FIDS.filter(f=>!goal||F[f].t.includes(goal)).length;
+  $("fstatus").textContent=goal?`Мета «${G[goal].ua}»: ${shown} форматів підсвічено.`:`Усі ${FIDS.length} форматів. Оберіть мету, щоб звузити вибір.`;
+  document.querySelectorAll("#fbar .chip").forEach(c=>c.classList.toggle("on",(c.dataset.g||null)===goal));
+}
+const gameLinks=fid=>{const gs=gamesFor(fid);return gs.length?`<div class="gl">Мої ігри: ${gs.map(g=>`<a class="glink" href="#g-${esc(g.id)}">${esc(g.n)}</a>`).join("")}</div>`:`<div class="gl">Створимо під вашу команду</div>`};
+
+function renderNapriam(i){const d=DIRS[i];
+  $("napriam").innerHTML=`<div class="crumbs"><a href="#formaty">Формати</a><span>/</span><span>Напрям ${i+1}</span></div>
+  <div class="dhead"><span class="big">0${i+1}</span><div><div class="lab">0${i+1} / ${d.en} · напрям ${i+1}/7</div><h1>${d.ua}</h1><p class="tag">${d.tag}</p><p>${d.d}</p></div><div class="want"><b>Обирайте, якщо хочеться</b>${d.want}<div class="meta" style="margin-top:12px">${[...new Set(d.f.flatMap(f=>F[f].t))].map(t=>`<span class="pill">${G[t].ua}</span>`).join("")}</div></div></div>
+  <div class="cards">${d.f.map(fid=>{const f=F[fid];return`<article class="card"><h3><a href="#f-${fid}">${f.n}</a></h3><p>${f.s}</p><div class="meta">${f.t.map(t=>`<span class="pill">${G[t].ua}</span>`).join("")}</div><div class="prm">${f.p}</div>${gameLinks(fid)}<a class="more" href="#f-${fid}">Детальніше →</a></article>`}).join("")}</div>
+  <div class="ask">${d.ask}</div>
+  <div class="pager">${i>0?`<a href="#napriam-${i}"><small>← Попередній напрям</small>${DIRS[i-1].ua}</a>`:""}${i<6?`<a href="#napriam-${i+2}"><small>Наступний напрям →</small>${DIRS[i+1].ua}</a>`:""}</div>`}
+
+function renderFormat(fid){const f=F[fid],di=dirOf(fid),d=DIRS[di],k=d.f.indexOf(fid),gs=gamesFor(fid);
+  const prev=d.f[k-1]||(DIRS[di-1]&&DIRS[di-1].f.at(-1)),next=d.f[k+1]||(DIRS[di+1]&&DIRS[di+1].f[0]);
+  $("format").innerHTML=`<div class="crumbs"><a href="#formaty">Формати</a><span>/</span><a href="#napriam-${di+1}">${d.ua}</a><span>/</span><span>${f.n}</span></div>
+  <div class="fpage"><div><div class="lab">0${di+1} / ${d.en}</div><h1>${f.n}</h1><p class="short">${f.s}</p>
+  <h2>Що це</h2><p>${f.w}</p><h2>Що отримує команда</h2><p>${f.g}</p><h2>Мета</h2><div class="meta">${f.t.map(t=>`<span class="pill">${G[t].ua}</span>`).join("")}</div>
+  <div class="ctas" style="margin-top:28px"><a class="cta" href="#kontakt">Обговорити цей формат</a><a class="cta ghost" href="#sposoby">Як ми працюємо</a></div></div>
+  <aside class="side"><h2>Орієнтовно</h2><p style="font-size:16px">${f.p}</p><h2>Ігри та розробки</h2>${gs.length?gs.map(g=>`<a class="gitem" href="#g-${esc(g.id)}"><b>${esc(g.n)}</b><small>${esc(g.k)} · ${ST[g.st]||""}</small></a>`).join(""):`<p style="font-size:15px;color:var(--mute)">Готової гри в цьому форматі поки немає: створимо її під вашу команду (Experience Design).</p>`}</aside></div>
+  <div class="pager">${prev?`<a href="#f-${prev}"><small>← Попередній формат</small>${F[prev].n}</a>`:""}${next?`<a href="#f-${next}"><small>Наступний формат →</small>${F[next].n}</a>`:""}</div>`}
+
+/* games */
+$("gfilters").innerHTML=[["all","Усі"],["R","Ready to Play"],["T","Tailor Made"],["D","Experience Design"],["dev","У розробці"]].map(([k,l])=>`<button class="chip" data-way="${k}">${l}</button>`).join("");
+function gameCard(g){const ed=canEdit?`<div class="edrow"><button class="eb" data-edit="${esc(g.id)}">Редагувати</button>${g.hidden?`<button class="eb" data-unhide="${esc(g.id)}">Показати</button>`:`<button class="eb" data-hide="${esc(g.id)}">Приховати</button>`}${g.base?(dbGames[g.id]&&!dbGames[g.id].hidden?`<button class="eb" data-reset="${esc(g.id)}">Скинути зміни</button>`:""):`<button class="eb warn" data-del="${esc(g.id)}">Видалити</button>`}</div>`:"";
+  return`<article class="game ${ST[g.st]?g.st:"ready"}${g.hidden?" hid":""}"><div class="kind">${esc(g.k)} · ${ST[g.st]||ST.ready}${g.hidden?" · приховано":""}</div><h3><a href="#g-${esc(g.id)}">${esc(g.n)}</a></h3><p>${esc(g.d)}</p><div class="meta">${(g.w||[]).map(w=>`<span class="pill o">${WAYS[w]}</span>`).join("")}${g.p?`<span class="pill">${esc(g.p)}</span>`:""}</div><div class="note">Формати:</div><div class="fl">${(g.f||[]).map(fid=>`<a class="flink" href="#f-${fid}">${F[fid].n}</a>`).join("")||"<span class='note'>не вказано</span>"}</div>${ed}</article>`}
+function renderIhroteka(){
+  document.querySelectorAll("[data-way]").forEach(b=>b.classList.toggle("on",b.dataset.way===way));
+  const list=allGames(canEdit&&showHidden).filter(g=>way==="all"||(way==="dev"?g.st==="dev":(g.w||[]).includes(way)&&g.st!=="dev"));
+  $("games").innerHTML=list.length?list.map(gameCard).join(""):`<div class="empty">У цій категорії поки немає ігор.</div>`;
+  $("admin").innerHTML=canEdit?`<label class="ck" style="font-size:14px"><input type="checkbox" id="shh"${showHidden?" checked":""}> Показати приховані</label> <a class="cta" href="#redaktor" data-new>+ Додати гру</a>`:"";
+}
+function renderHra(id){const g=gameById(id);
+  if(!g||(g.hidden&&!canEdit)){$("hra").innerHTML=`<div class="empty">Цієї гри немає в ігротеці. <a href="#ihroteka">Повернутися до ігротеки</a></div>`;return}
+  const list=allGames(),k=list.findIndex(x=>x.id===id),prev=list[k-1],next=list[k+1];
+  $("hra").innerHTML=`<div class="crumbs"><a href="#ihroteka">Ігротека</a><span>/</span><span>${esc(g.n)}</span></div>
+  <div class="fpage"><div><div class="lab">${esc(g.k)} · ${ST[g.st]||ST.ready}</div><h1>${esc(g.n)}</h1><p style="white-space:pre-line">${esc(g.d)}</p>${gamePhotos(g.id).length?`<h2>Фото з гри</h2><div class="gal">${gamePhotos(g.id).map((p,i)=>`<figure class="ph-i" style="margin:0"><button class="op" data-gph="${i}" data-gid="${esc(g.id)}" aria-label="Відкрити фото"><img src="${blob(p.img)}" alt="${esc(p.cap||g.n)}" loading="lazy"></button>${p.cap?`<figcaption class="cap">${esc(p.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:""}
+  <h2>Спосіб співпраці</h2><div class="meta">${(g.w||[]).map(w=>`<span class="pill o">${WAYS[w]}</span>`).join("")}</div>
+  <div class="ctas" style="margin-top:28px"><a class="cta" href="#kontakt">Замовити гру</a><a class="cta ghost" href="https://learnlab.digital/igroteka/#g-${encodeURIComponent(g.id)}">Мета, аудиторія, фото ↗</a>${canEdit?`<button class="cta ghost" data-edit="${esc(g.id)}">Редагувати</button>`:""}</div></div>
+  <aside class="side"><h2>Формат</h2><p style="font-size:16px">${esc(g.p)||"Узгоджуємо під команду"}</p><h2>Підходить для форматів</h2>${(g.f||[]).map(fid=>`<a class="gitem" href="#f-${fid}"><b>${F[fid].n}</b><small>${DIRS[dirOf(fid)].ua}</small></a>`).join("")||"<p class='note'>Не вказано</p>"}</aside></div>
+  <div class="pager">${prev?`<a href="#g-${esc(prev.id)}"><small>← Попередня</small>${esc(prev.n)}</a>`:""}${next?`<a href="#g-${esc(next.id)}"><small>Наступна →</small>${esc(next.n)}</a>`:""}</div>`}
+
+/* editor */
+function renderRedaktor(){
+  if(!canEdit){$("redaktor").innerHTML=`<div class="empty">Ігротека редагується в спільній адмінці. <a href="https://learnlab.digital/admin/#katalog">Відкрити адмінку</a></div>`;return}
+  const g=editing?gameById(editing):null,v=g||{n:"",k:"Гра",st:"ready",w:["R"],d:"",p:"",f:[],o:(allGames(true).reduce((m,x)=>Math.max(m,x.o||0),0)+10)};
+  $("redaktor").innerHTML=`<div class="crumbs"><a href="#ihroteka">Ігротека</a><span>/</span><span>${g?"Редагування":"Нова гра"}</span></div>
+  <h2 class="h2" style="margin-bottom:22px">${g?"Редагувати: "+esc(g.n):"Додати гру або розробку"}</h2>
+  <form class="form" id="gform" novalidate>
+   <label>Назва <input type="text" name="n" required maxlength="120" value="${esc(v.n)}" placeholder="«Назва гри»"></label>
+   <div class="two"><label>Тип <small>Наприклад: Бізнес-гра, Колода карток, Воркшоп</small><input type="text" name="k" maxlength="80" value="${esc(v.k)}"></label>
+   <label>Статус<select name="st">${Object.entries(ST).map(([k,l])=>`<option value="${k}"${v.st===k?" selected":""}>${l}</option>`).join("")}</select></label></div>
+   <label>Опис <small>2–4 речення: що це і що отримує команда</small><textarea name="d" maxlength="2000">${esc(v.d)}</textarea></label>
+   <div class="two"><label>Тривалість і формат <small>Наприклад: 3 год · 10–30 учасників · офлайн</small><input type="text" name="p" maxlength="140" value="${esc(v.p)}"></label>
+   <label>Порядок у списку <small>Менше число стоїть вище</small><input type="number" name="o" value="${esc(v.o)}"></label></div>
+   <fieldset><legend>Спосіб співпраці</legend><div class="cks">${Object.entries(WAYS).map(([k,l])=>`<label class="ck"><input type="checkbox" name="w" value="${k}"${(v.w||[]).includes(k)?" checked":""}> ${l}</label>`).join("")}</div></fieldset>
+   <fieldset><legend>Формати, до яких належить гра</legend><div class="cks">${DIRS.map((d,i)=>`<div class="dgrp">${i+1} · ${d.ua}</div>`+d.f.map(fid=>`<label class="ck"><input type="checkbox" name="f" value="${fid}"${(v.f||[]).includes(fid)?" checked":""}> ${F[fid].n}</label>`).join("")).join("")}</div></fieldset>
+   <div class="msg" id="fmsg" role="status"></div>
+   <div class="ctas"><button class="cta" type="submit">Зберегти</button><a class="cta ghost" href="${g?"#g-"+esc(g.id):"#ihroteka"}">Скасувати</a></div>
+  </form>
+  <details class="exp" style="margin-top:40px"><summary style="cursor:pointer;font-weight:600">Експорт ігротеки (JSON для перенесення на інший сайт)</summary><p class="note">Повний перелік ігор у форматі JSON.</p><textarea readonly id="expt"></textarea><button class="copy" data-c-from="expt">Копіювати</button></details>
+  <details class="exp" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Імпорт ігор з JSON (перенесення з іншої версії сайту)</summary><p class="note">Вставте JSON з «Експорту». Зміниться лише те, що відрізняється від поточних даних.</p><textarea id="impt"></textarea><div class="ctas" style="margin-top:8px"><button class="cta" type="button" data-import>Імпортувати</button></div><div class="msg" id="imsg"></div></details>`;
+  $("expt").value=JSON.stringify(allGames(true).map(({base,...g})=>g),null,1);
+}
+async function saveGame(form){
+  const fd=new FormData(form),msg=$("fmsg");
+  const data={n:fd.get("n").trim(),k:fd.get("k").trim()||"Гра",st:fd.get("st"),d:fd.get("d").trim(),p:fd.get("p").trim(),o:Number(fd.get("o"))||999,w:fd.getAll("w"),f:fd.getAll("f"),hidden:false,updated:Date.now()};
+  if(!data.n){msg.textContent="Вкажіть назву гри.";form.elements.n.focus();return}
+  if(!data.f.length){msg.textContent="Позначте хоча б один формат.";return}
+  const id=editing||("u"+Date.now().toString(36));
+  msg.textContent="Зберігаю…";
+  try{await S().saveGame(id,data);editing=null;toast("Збережено");location.hash="g-"+id}
+  catch(e){msg.textContent=e&&e.code==="quota_exceeded"?"Сховище заповнене: видаліть кілька ігор.":(e&&(e.code==="auth"||e.code==="csrf")?"Сеанс завершився, увійдіть знову.":"Не вдалося зберегти. Спробуйте ще раз.")}
+}
+async function setHidden(id,h){
+  try{await S().patchGame(id,{hidden:h});toast(h?"Гру приховано":"Гру знову видно")}catch(e){toast("Не вдалося змінити")}
+}
+let armed=null;
+async function del(id,btn,kind){
+  if(armed!==btn){armed=btn;btn.textContent="Точно? Натисніть ще раз";setTimeout(()=>{if(armed===btn){armed=null;btn.textContent=kind==="reset"?"Скинути зміни":"Видалити"}},3500);return}
+  armed=null;try{await S().deleteGame(id);toast(kind==="reset"?"Повернено початковий опис":"Гру видалено");if(location.hash==="#g-"+id)location.hash="ihroteka"}catch(e){toast("Не вдалося видалити")}
+}
+
+/* ways */
+const WAYD=[
+ {n:"01",k:"R",en:"Ready to Play",ua:"Обирайте",d:"Готова гра або програма. Сценарій, матеріали та професійне проведення.",s:["Коротка розмова про команду і мету","Вибір гри з ігротеки","Узгодження дати, місця, кількості учасників","Проведення"],t:"Підготовка: від 1–2 тижнів"},
+ {n:"02",k:"T",en:"Tailor Made",ua:"Персоналізуйте",d:"Адаптуємо наявний формат до ваших цілей, тематики, культури та особливостей учасників і учасниць.",s:["Бриф","Пропозиція адаптації: теми, кейси, завдання, оформлення","Підготовка матеріалів","Проведення і короткий підсумок"],t:"Підготовка: від 2–4 тижнів"},
+ {n:"03",k:"D",en:"Experience Design",ua:"Створюйте",d:"Авторська концепція спеціально для вас: від ідеї та легенди до механік, матеріалів і сценарію.",s:["Дослідження запиту: бриф, інтерв’ю","Концепція і легенда","Механіки, матеріали, сценарій","Тестовий прогін","Проведення, підсумки й рекомендації"],t:"Підготовка: від 4–8 тижнів"}];
+function renderSposoby(){$("ways").innerHTML=WAYD.map(w=>{const ex=allGames().filter(g=>(g.w||[]).includes(w.k)&&g.st!=="dev").slice(0,4);return`<div class="way"><div class="no">${w.n}</div><div class="en">${w.en.toUpperCase()}</div><h3>${w.ua}</h3><p>${w.d}</p><ol class="steps">${w.s.map(s=>`<li>${s}</li>`).join("")}</ol><div class="t">${w.t}</div>${ex.length?`<div class="ex">Приклади: ${ex.map(g=>`<a href="#g-${esc(g.id)}">${esc(g.n)}</a>`).join(", ")}</div>`:""}</div>`}).join("")}
+
+/* router */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||"holovna";let v=h,arg=null;
+  if(/^napriam-[1-7]$/.test(h)){v="napriam";arg=+h.split("-")[1]-1}
+  else if(h.startsWith("f-")&&F[h.slice(2)]){v="format";arg=h.slice(2)}
+  else if(h.startsWith("g-")){v="hra";arg=h.slice(2)}
+  else if(h==="pro-mene"){v="kontakt";aboutOpen=true}
+  else if(!document.querySelector(`[data-view="${h}"]`))v="holovna";
+  if(v!=="redaktor"&&editing&&!h.startsWith("g-"))editing=null;
+  document.querySelectorAll("[data-view]").forEach(s=>s.classList.toggle("on",s.dataset.view===v));
+  const nav={napriam:"formaty",format:"formaty",hra:"ihroteka",redaktor:"redaktor",vkhid:"holovna"}[v]||v;
+  document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("on",a.dataset.n===nav));
+  if(h==="kontakt")aboutOpen=false;
+  render(v,arg);if(h==="pro-mene"&&cur[0]==="kontakt"&&prevView==="kontakt")$("about").scrollIntoView({behavior:"smooth"});else window.scrollTo(0,0);prevView=v;
+}
+let cur=["holovna",null],prevView=null;
+function render(v=cur[0],arg=cur[1]){cur=[v,arg];
+  if(v==="formaty")renderFormaty();if(v==="napriam")renderNapriam(arg);if(v==="format")renderFormat(arg);
+  if(v==="ihroteka")renderIhroteka();if(v==="hra")renderHra(arg);if(v==="sposoby")renderSposoby();if(v==="redaktor")renderRedaktor();if(v==="kontakt")renderKontakt();if(v==="vkhid")renderVkhid();}
+function rerender(){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest("[data-view].on")){pending=true;return}pending=false;if(cur[0]!=="redaktor")render()}
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pending)rerender()},50));
+window.addEventListener("hashchange",route);
+
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2600)};
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-goal],[data-g],[data-way],[data-edit],[data-hide],[data-unhide],[data-del],[data-reset],[data-new],[data-prof],[data-profx],[data-phdel],[data-ph],[data-gph],[data-lb],[data-lbx],[data-logout],[data-import],.copy,#bird");if(!t)return;
+  if(t.hasAttribute("data-logout")){e.preventDefault();Php.logout().then(()=>{toast("Ви вийшли");location.hash="holovna"},()=>{});return}
+  if(t.hasAttribute("data-import")){importGames();return}
+  if(t.hasAttribute("data-prof")){profEditing=true;renderProfEdit();$("profEdit").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(t.hasAttribute("data-profx")){profEditing=false;renderProfEdit();return}
+  if(t.dataset.phdel){delPhoto(t.dataset.phdel,t);return}
+  if(t.dataset.ph!==undefined){openLb(gallery,+t.dataset.ph);return}
+  if(t.dataset.gph!==undefined){openLb(gamePhotos(t.dataset.gid),+t.dataset.gph);return}
+  if(t.dataset.lb){lbI=(lbI+ +t.dataset.lb+lbList.length)%lbList.length;showLb();return}
+  if(t.hasAttribute("data-lbx")){$("lb").close();return}
+  if(t.dataset.goal){goal=t.dataset.goal;location.hash="formaty";if(cur[0]==="formaty")renderFormaty();return}
+  if(t.dataset.g!==undefined){const g=t.dataset.g||null;goal=goal===g?null:g;renderFormaty();return}
+  if(t.dataset.way){way=t.dataset.way;renderIhroteka();return}
+  if(t.dataset.edit){editing=t.dataset.edit;if(location.hash==="#redaktor")renderRedaktor();else location.hash="redaktor";return}
+  if(t.hasAttribute("data-new")){editing=null;if(location.hash==="#redaktor"){e.preventDefault();renderRedaktor()}return}
+  if(t.dataset.hide){setHidden(t.dataset.hide,true);return}
+  if(t.dataset.unhide){setHidden(t.dataset.unhide,false);return}
+  if(t.dataset.del){del(t.dataset.del,t,"del");return}
+  if(t.dataset.reset){del(t.dataset.reset,t,"reset");return}
+  if(t.classList.contains("copy")){const v=t.dataset.cFrom?$(t.dataset.cFrom).value:t.dataset.c;navigator.clipboard.writeText(v).then(()=>toast("Скопійовано"),()=>toast("Не вдалося скопіювати"));return}
+  if(t.id==="bird")toast("Ви знайшли пташку! Цікавість: найкращий початок будь-якої гри.");
+});
+document.addEventListener("change",e=>{const x=e.target;
+  if(x.id==="shh"){showHidden=x.checked;renderIhroteka();return}
+  if(x.id==="phup"){if(x.files.length)uploadPhotos(x.files);x.value="";return}
+  if(x.dataset.cap){const p=gallery.find(q=>q.id===x.dataset.cap);if(p&&p.cap!==x.value.trim())S().patchPhoto(p.id,{cap:x.value.trim().slice(0,200)}).then(()=>toast("Підпис збережено"),()=>toast("Не вдалося зберегти"));return}
+  if(x.dataset.pg){S().patchPhoto(x.dataset.pg,{g:x.value}).then(()=>toast("Збережено"),()=>toast("Не вдалося зберегти"))}});
+$("lb").addEventListener("keydown",e=>{if(lbList.length<2)return;if(e.key==="ArrowRight"){lbI=(lbI+1)%lbList.length;showLb()}if(e.key==="ArrowLeft"){lbI=(lbI-1+lbList.length)%lbList.length;showLb()}});
+$("lb").addEventListener("click",e=>{if(e.target.id==="lb")$("lb").close()});
+document.addEventListener("submit",e=>{if(e.target.id==="gform"){e.preventDefault();saveGame(e.target)}if(e.target.id==="pform"){e.preventDefault();saveProfile(e.target)}if(e.target.id==="lform"){e.preventDefault();doLogin(e.target)}});
+$("compass").addEventListener("keydown",e=>{const p=e.target.closest(".pt");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();p.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+
+route();
+
+/* Static snapshot, no backend calls */
+const st=window.LEARNLAB_PREVIEW_STATE||{};
+apiItems=st.items||{};profile=st.profile||{};
+gallery=Object.entries(st.gallery||{}).map(([id,p])=>({...p,id})).filter(p=>p&&p.img).sort((a,b)=>(b.o||0)-(a.o||0));
+render();
+}
+</script>
+</body>
+</html>

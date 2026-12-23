@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>learnlab.digital · Ксенія Ємшина-Гоцко</title>
+<meta name="theme-color" content="#10676E">
+<link rel="manifest" href="site.webmanifest">
+<meta name="description" content="Лабораторія досвіду Ксенії Ємшиної-Гоцко: тренінги, освітні ігри та симуляції, фасилітація, цифрові інструменти й ШІ, організаційний розвиток.">
+<link rel="preload" href="assets/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/NeueMachina-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/main.css">
+<meta name="robots" content="noindex,nofollow">
+<script src="api/public-state.js"></script>
+<script src="assets/preview.js"></script>
+<link rel="icon" type="image/webp" href="assets/img/rubik.webp">
+</head>
+<body>
+<div style="padding:7px 16px;background:#1A3B3A;color:#fff;text-align:center;font:500 13px/1.5 system-ui;letter-spacing:.025em">LearnLab · Попередній перегляд оновлення 5 · <a style="color:#eee" href="admin/">Демо-адмінка</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="circ" viewBox="0 0 1200 70" preserveAspectRatio="none">
+    <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4"><path d="M0 14H380l40 34H760l36-34H1200"/><path d="M0 30H300l34 30H820l30-30H1200"/></g>
+    <circle cx="4" cy="14" r="4" fill="#fff"/><circle cx="1196" cy="30" r="4" fill="#fff"/>
+    <g fill="#fff" fill-opacity=".85"><path d="M1040 50h22l-8 12h-22z"/><path d="M1068 50h22l-8 12h-22z"/><path d="M1096 50h22l-8 12h-22z"/><path d="M1124 50h22l-8 12h-22z"/></g>
+  </symbol>
+</defs></svg>
+
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#top"><b>learnlab<i>.digital</i></b><small>лабораторія досвіду</small></a>
+  <div class="links" id="links">
+    <a href="#pro-mene">Про мене</a><a href="#posluhy">Послуги</a><a href="igroteka/">Ігротека</a><a href="blog/">Блог</a><a href="https://nekorporatyv.learnlab.digital/" class="ext">(НЕ)КОРПОРАТИВ ↗</a><a href="https://cyfrobox.learnlab.digital/" class="ext">Цифробокс ↗</a><a href="#kontakt">Контакт</a>
+  </div>
+</div></nav>
+
+<main id="top">
+<header class="hero grad g-teal">
+  <svg class="circuit t"><use href="#circ"/></svg><svg class="circuit b"><use href="#circ"/></svg>
+  <div class="wrap">
+    <div class="htxt">
+      <div class="lab">Ксенія Ємшина-Гоцко · GamEduHacking</div>
+      <h1 class="neon">Лабораторія досвіду</h1>
+      <p class="sub">Навчання, ігри та фасилітація для команд, організацій і громад</p>
+      <p class="lead">Проєктую навчальні події, освітні ігри та стратегічні сесії, у яких люди проживають досвід, осмислюють його і переносять у свою роботу.</p>
+      <div class="btns"><a class="btn" href="#posluhy">Послуги</a><a class="btn ghost" href="#kontakt">Обговорити запит</a></div>
+    </div>
+    <div class="hpic">
+      <div class="photo">
+        <img id="hphoto" src="assets/img/ksenia.webp" alt="Ксенія Ємшина-Гоцко" width="900" height="1350">
+        <svg viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M8 122 C6 80 5 50 9 34 C14 10 34 3 51 3 C70 3 88 12 92 34 C96 54 94 90 93 122" fill="none" stroke="#fff" vector-effect="non-scaling-stroke" style="stroke-width:2px"/><path d="M3 124 C2 84 1 46 6 30 C12 7 33 -1 52 0 C74 1 93 12 97 33 C100 56 98 92 97 124" fill="none" stroke="#fff" stroke-opacity=".7" vector-effect="non-scaling-stroke" style="stroke-width:1.5px"/></svg>
+      </div>
+      <img class="chrome f1" src="assets/img/rubik.webp" alt="">
+      <img class="chrome f2" src="assets/img/sparkles.webp" alt="">
+      <img class="chrome f3" src="assets/img/dice.webp" alt="">
+    </div>
+  </div>
+</header>
+
+<section class="band" id="pro-mene"><div class="wrap about">
+  <div>
+    <div class="lab">Про мене</div>
+    <h2 class="h2">Ксенія Ємшина-Гоцко</h2>
+    <div class="roles"><span>дизайнерка вражень</span><span>тренерка</span><span>фасилітаторка</span><span>методологиня</span><span>гейміфікаційна дизайнерка</span></div>
+    <div class="bio" id="bio"></div>
+    <div class="bio more" id="bioMore" hidden></div>
+    <button class="btn ghost" id="bioBtn" type="button" aria-expanded="false" aria-controls="bioMore" hidden>Розгорнути</button>
+  </div>
+  <aside class="hud brands">
+    <div class="lab">Мої бренди</div>
+    <h3>learnlab.digital</h3><p>Лабораторія досвіду: навчальні програми, консультування й супровід організацій.</p>
+    <h3>GamEduHacking</h3><p>Ігри, симуляції та ігрові інструменти для навчання і змін.</p>
+    <img class="chrome" src="assets/img/star-orbit.webp" alt="" style="right:-10px;bottom:-14px;width:110px">
+  </aside>
+</div></section>
+
+<section class="band services-band" id="posluhy"><div class="wrap">
+  <div class="lab">Послуги</div>
+  <div class="qrow"><h2 class="h2">Чим я можу бути корисною</h2><p>Кожну подію проєктую під мету і людей: можна обрати готовий формат, адаптувати його або створити свій з нуля.</p></div>
+  <div class="services" id="services"></div>
+</div></section>
+
+<section class="band" id="instrumenty"><div class="wrap">
+  <div class="lab">Ігротека GamEduHacking</div>
+  <div class="qrow"><h2 class="h2">Ігри, колоди та рішення</h2><p>Авторські ігри, колоди й інструменти, які я створила, адаптувала або проводжу. У кожного є сторінка з метою, аудиторією, форматом, фото й відео.</p></div>
+  <div class="feat" id="tools"></div>
+  <p style="margin-top:26px"><a class="btn" id="allGames" href="igroteka/">Уся ігротека</a></p>
+</div></section>
+
+<section class="band revband" id="vidhuky" hidden><div class="wrap">
+  <div class="lab">Відгуки</div>
+  <div class="qrow"><h2 class="h2">Що кажуть учасники й замовники</h2><p>Враження людей, з якими ми разом грали, навчалися й шукали рішення.</p></div>
+  <div class="revs" id="revs"></div>
+</div></section>
+
+<section class="band" id="blog" hidden><div class="wrap">
+  <div class="lab">Блог</div>
+  <div class="qrow"><h2 class="h2">Свіже в блозі</h2><p>Статті, нотатки й корисні матеріали про навчання, ігри, команди та цифрові інструменти.</p></div>
+  <div class="feat" id="posts"></div>
+  <p style="margin-top:26px"><a class="btn" href="blog/">Усі статті</a></p>
+</div></section>
+
+<section class="band whom"><div class="wrap">
+  <div class="lab">З ким я працюю</div>
+  <div class="chips" id="whom"></div>
+</div></section>
+
+<section class="band" id="kontakt"><div class="wrap">
+  <div class="contact grad g-or">
+    <svg class="circuit t" style="opacity:.5"><use href="#circ"/></svg>
+    <div>
+      <div class="lab" style="color:#fff">Контакт</div>
+      <h2 class="neon">Розкажіть про свій запит</h2>
+      <p>Опишіть команду, мету і терміни, а я запропоную формат: від короткої сесії до програми на кілька місяців.</p>
+      <div class="btns"><a class="btn light" href="mailto:Ksenia.yemshyna@gmail.com">Написати листа</a></div>
+    </div>
+    <div class="cbox">
+      <div class="row"><span>+380 67 671 20 20</span><button class="copy" data-c="+380676712020">Копіювати</button></div>
+      <div class="row"><span>Ksenia.yemshyna@gmail.com</span><button class="copy" data-c="Ksenia.yemshyna@gmail.com">Копіювати</button></div>
+      <div class="socs" id="socs"></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="grad g-teal">
+  <span>© Ксенія Ємшина-Гоцко · learnlab.digital · GamEduHacking</span>
+  <span class="flinks"><a href="igroteka/">Ігротека</a> · <a href="blog/">Блог</a> · <a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ ↗</a> · <a href="https://cyfrobox.learnlab.digital/">Цифробокс ↗</a></span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/main.js"></script>
+</body>
+</html>

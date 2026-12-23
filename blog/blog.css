@@ -1,0 +1,40 @@
+/* Блог learnlab.digital (основа: brand.css + main.css + igroteka.css) */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .25s}
+.pcard:hover{transform:translateY(-4px)}
+.pcard .ppic{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.pcard .ppic img.ch{width:30%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.pcard .pin{position:absolute;top:12px;left:16px;font:600 11px var(--fm);text-transform:uppercase;padding:4px 10px;background:#fff;color:var(--rust)}
+.pbd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pdate{font:500 12px var(--fm);color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
+.pbd b{font:800 22px/1.1 var(--fd);text-transform:uppercase}
+.pbd p{margin:0;color:var(--mute);font-size:15px}
+.pgo{margin-top:auto;font:600 14px var(--fm);color:var(--or)}
+.pgrid .pcard:first-child.wide{grid-column:1/-1;flex-direction:row}
+.pgrid .pcard:first-child.wide .ppic{flex:0 0 58%}
+.pgrid .pcard:first-child.wide .pbd{justify-content:center;padding:28px}
+.pgrid .pcard:first-child.wide b{font-size:clamp(24px,2.6vw,34px)}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pgrid{grid-template-columns:1fr}.pgrid .pcard:first-child.wide{flex-direction:column}}
+
+.phead{padding:clamp(32px,4vw,60px) max(5vw,16px) clamp(28px,3vw,44px)}
+.phead .wrap{max-width:860px}
+.phead .crumbs,.phead .crumbs a{color:rgba(255,255,255,.85)}
+.phead h1{font-size:clamp(30px,4.4vw,56px);text-transform:uppercase;margin:14px 0 12px}
+.phead .pdate{color:#ffd2a6}
+.phead .lead2{font:700 clamp(17px,1.8vw,21px)/1.4 var(--fd);margin:0;color:#fff}
+.article{max-width:860px;margin:0 auto}
+.article .cover{margin:0 0 30px}
+.prose{font-size:18px;line-height:1.7}
+.prose p{margin:0 0 18px}
+.prose h2{font-size:clamp(24px,2.6vw,32px);text-transform:uppercase;color:var(--or);margin:38px 0 14px}
+.prose h3{font-size:22px;color:var(--teal);margin:28px 0 10px}
+.prose ul,.prose ol{margin:0 0 18px;padding-left:1.3em}.prose li{margin:4px 0}
+.prose ul li::marker{color:var(--or)}
+.prose blockquote{margin:24px 0;padding:16px 22px;border-left:4px solid var(--or);background:#fff;font:700 19px/1.5 var(--fd)}
+.prose figure{margin:26px 0}.prose figure img{display:block;width:100%;height:auto}
+.prose figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.prose .video{position:relative;aspect-ratio:16/9;background:#000;margin:26px 0}.prose .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prose a{color:var(--teal);text-underline-offset:3px}
+.pfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.pfoot .gtags{margin-right:auto}

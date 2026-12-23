@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цифробокс · learnlab.digital</title>
+<meta name="theme-color" content="#10676E">
+<meta name="description" content="Цифробокс: цифрові рішення для навчання, фасилітації та командної роботи від learnlab.digital. Відкривайте й користуйтеся.">
+<link rel="preload" href="../assets/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/NeueMachina-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="assets/cyfro.css?v=5">
+<meta name="robots" content="noindex,nofollow">
+<script src="../api/public-state.js"></script>
+<script src="../assets/preview.js"></script>
+<link rel="icon" type="image/webp" href="../assets/img/rubik.webp">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="circ" viewBox="0 0 1200 70" preserveAspectRatio="none">
+    <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4"><path d="M0 14H380l40 34H760l36-34H1200"/><path d="M0 30H300l34 30H820l30-30H1200"/></g>
+    <circle cx="4" cy="14" r="4" fill="#fff"/><circle cx="1196" cy="30" r="4" fill="#fff"/>
+    <g fill="#fff" fill-opacity=".85"><path d="M1040 50h22l-8 12h-22z"/><path d="M1068 50h22l-8 12h-22z"/><path d="M1096 50h22l-8 12h-22z"/><path d="M1124 50h22l-8 12h-22z"/></g>
+  </symbol>
+</defs></svg>
+
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#katalog"><b>Цифро<i>бокс</i></b><small>cyfrobox · learnlab.digital</small></a>
+  <div class="links"><a href="#katalog">Каталог</a><a href="#yak">Як користуватися</a><a href="https://learnlab.digital/">LearnLab</a><a href="https://learnlab.digital/igroteka/">Ігротека</a><a href="https://nekorporatyv.learnlab.digital/" class="ext">(НЕ)КОРПОРАТИВ ↗</a><a href="https://learnlab.digital/blog/">Блог</a><a href="#kontakt">Контакт</a></div>
+</div></nav>
+
+<main>
+<section data-view="home">
+  <header class="hero grad g-mix">
+    <svg class="circuit t"><use href="#circ"/></svg><svg class="circuit b"><use href="#circ"/></svg>
+    <div class="wrap">
+      <div>
+        <div class="lab">learnlab.digital · цифрові рішення</div>
+        <h1 class="neon">Цифробокс</h1>
+        <p class="sub">Цифрові рішення для навчання, фасилітації та командної роботи</p>
+        <p class="lead">Інструменти, шаблони й тренажери, які можна відкрити в браузері та одразу використати на занятті, зустрічі чи в щоденній роботі команди.</p>
+        <div class="stats neon" id="stats"></div>
+        <div class="btns"><a class="btn" href="#katalog">До каталогу</a><a class="btn ghost" href="#kontakt">Замовити рішення</a></div>
+      </div>
+      <div class="hpic" aria-hidden="true">
+        <div class="box"><img src="../assets/img/cube.webp" alt="" class="c1"><img src="../assets/img/controller.webp" alt="" class="c2"><img src="../assets/img/orbit.webp" alt="" class="c3"><img src="../assets/img/sparkles.webp" alt="" class="c4"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="band" id="katalog"><div class="wrap">
+    <div class="lab">Каталог</div>
+    <div class="qrow"><h2 class="h2">Усі рішення</h2><p>Оберіть завдання або знайдіть рішення за назвою чи тегом.</p></div>
+    <div class="ctools"><input type="search" id="q" placeholder="Пошук: таймер, самооцінювання, команда…" aria-label="Пошук"><div class="chips" id="cats" role="group" aria-label="Завдання"></div><div class="filter-extra"><label>Тип інструменту <select id="kind"></select></label><label><input id="available" type="checkbox"> Лише доступні</label><button class="eb" type="button" id="reset" hidden>Скинути фільтри</button></div></div>
+    <p class="status" id="status" role="status"></p>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section class="band how" id="yak"><div class="wrap">
+    <div class="lab">Як користуватися</div>
+    <h2 class="h2" style="margin:12px 0 26px">Три кроки</h2>
+    <div class="steps3">
+      <div class="hud"><b>01</b><h3>Оберіть рішення</h3><p>Перегляньте каталог, відкрийте сторінку рішення й прочитайте, для чого воно і як працює.</p></div>
+      <div class="hud"><b>02</b><h3>Відкрийте в браузері</h3><p>Більшість рішень працює онлайн без реєстрації: на компʼютері, проєкторі чи телефоні.</p></div>
+      <div class="hud"><b>03</b><h3>Потрібне своє?</h3><p>Якщо хочеться рішення під вашу команду, тему чи бренд, напишіть: створимо або адаптуємо.</p></div>
+    </div>
+  </div></section>
+</section>
+
+<section data-view="item" class="band"><div class="wrap" id="item"></div></section>
+
+<section class="band" id="kontakt"><div class="wrap">
+  <div class="contact grad g-teal">
+    <svg class="circuit t" style="opacity:.5"><use href="#circ"/></svg>
+    <div><div class="lab" style="color:#bdf3f8">Контакт</div><h2 class="neon">Потрібне рішення під ваш запит?</h2>
+      <p>Розкажіть, що має робити інструмент і для кого він, а я запропоную, як його зробити: від простого шаблону до інтерактивного тренажера.</p>
+      <div class="btns"><a class="btn" href="mailto:Ksenia.yemshyna@gmail.com?subject=Цифробокс">Написати листа</a></div></div>
+    <div class="cbox"><div class="row"><span>+380 67 671 20 20</span><button class="copy" data-c="+380676712020">Копіювати</button></div>
+      <div class="row"><span>Ksenia.yemshyna@gmail.com</span><button class="copy" data-c="Ksenia.yemshyna@gmail.com">Копіювати</button></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="grad g-teal"><span>© Ксенія Ємшина-Гоцко · Цифробокс · <a href="https://learnlab.digital/">learnlab.digital</a></span><span><a href="https://learnlab.digital/blog/">Блог ↗</a> · <a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ ↗</a></span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/taxonomy.js?v=5"></script>
+<script src="assets/cyfro.js?v=5"></script>
+</body>
+</html>
