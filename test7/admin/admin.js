@@ -103,8 +103,8 @@ zapyty(){const FM={offline:"Офлайн",online:"Онлайн",hybrid:"Гібр
   P(head("Запити","Заявки з форми «Обговорити проведення» в Ігротеці. Кожна заявка також приходить листом на ksenia.yemshyna@gmail.com та info@learnlab.digital. Перший лист перевірте в папці «Спам» і позначте «Не спам».")+
   `<div class="tools">${[["all","Усі"],["new","Нові"],["done","Опрацьовані"]].map(([k,l])=>`<button class="chip${filter===k?" on":""}" data-filter="${k}">${l}</button>`).join("")}</div>
   ${list.length?list.map(r=>`<div class="rqi hud${r.st==="done"?" done":""}"><div class="rqt"><b>${esc(r.name)}</b>${r.org?` · ${esc(r.org)}`:""}<span>${dt(r.ts)}</span></div>
-    <div class="rqc">${link(r.contact||"")}${r.st!=="done"?` <span class="badge o">новий</span>`:""}${r.nomail?` <span class="badge o">лист не відправився, лише тут</span>`:""}</div>
-    <dl>${[["Ігри",Object.values(r.games||{}).join(", ")],["Учасників",r.ppl],["Формат",FM[r.fmt]||""],["Дата",r.date],["Мета",r.goal],["Коментар",r.note]].filter(x=>x[1]).map(([t,v])=>`<div><dt>${t}</dt><dd>${esc(v).replace(/\n/g,"<br>")}</dd></div>`).join("")}</dl>
+    <div class="rqc">${[r.contact,r.email,r.phone].filter((c,i,a)=>c&&a.indexOf(c)===i).map(link).join(" · ")}${r.st!=="done"?` <span class="badge o">новий</span>`:""}${r.nomail?` <span class="badge o">лист не відправився, лише тут</span>`:""}</div>
+    <dl>${[["Ігри",Object.values(r.games||{}).join(", ")],["Учасників",r.ppl],["Формат",FM[r.fmt]||""],["Дата",r.date],["Запит / мета",r.goal],["Коментар",r.note]].filter(x=>x[1]).map(([t,v])=>`<div><dt>${t}</dt><dd>${esc(v).replace(/\n/g,"<br>")}</dd></div>`).join("")}</dl>
     <div class="btns"><button class="eb" data-rqst="${esc(r.id)}" data-v="${r.st==="done"?"new":"done"}">${r.st==="done"?"Повернути в нові":"Позначити опрацьованим"}</button><button class="eb del" data-rqdel="${esc(r.id)}">Видалити</button></div></div>`).join("")
     :`<div class="empty">${RQ.length?"У цьому фільтрі запитів немає.":"Запитів поки немає. Щойно хтось заповнить форму в Ігротеці, заявка з’явиться тут."}</div>`}`);
   document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;VIEWS.zapyty()});
