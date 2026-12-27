@@ -292,7 +292,7 @@ function fit(g){const why=[];let bad=0,unk=0;
   if(th.length)why.push(["ok",`Тема: ${th.map(thName).join(", ")}`]);
   if(us.length)why.push(["ok",`Підходить як ${us.map(u=>String(TAX.use[u]||"").toLowerCase()).join(", ")}`]);
   if(ag.length)why.push(["ok",`Для кого: ${ag.map(agName).join(", ")}`]);
-  const soft=th.length*3+us.length*2+ag.length*2,wantSoft=PK.th.length+PK.use.length+PK.ag.length>0,softOk=!wantSoft||soft>0;
+  const soft=th.reduce((a,t)=>a+((g.th||[]).indexOf(t)===0?4:1.5),0)+us.length*2+ag.length*1.5,wantSoft=PK.th.length+PK.use.length+PK.ag.length>0,softOk=!wantSoft||soft>0;
   if(wantSoft&&!soft)why.push(["bad","Інша тема чи аудиторія"]);
   const N=+PK.ppl;
   if(N){if(!g.pmin&&!g.pmax){unk++;why.push(["unk","Кількість учасників не вказана, уточнимо"])}
@@ -334,13 +334,14 @@ function renderPick(){const st=PK.step,head=miniHead("Підібрати гру"
   const full=R.filter(r=>!r.bad&&!r.unk&&r.softOk).sort(by),maybe=R.filter(r=>!r.bad&&r.unk&&r.softOk).sort((a,b)=>a.unk-b.unk||by(a,b));
   const alts=full.length+maybe.length>=3?[]:R.filter(r=>!full.includes(r)&&!maybe.includes(r)&&(r.bad+(r.softOk?0:1))<=1).sort((a,b)=>a.bad-b.bad||b.soft-a.soft||a.unk-b.unk).slice(0,4);
   const sum=pkSummary();
-  const grp=(t,sub,list)=>list.length?`<section class="rgrp"><h2>${t} <span>${list.length}</span></h2>${sub?`<p class="hint8">${sub}</p>`:""}<div class="rlist">${list.map(resCard).join("")}</div></section>`:"";
+  const grp=(t,sub,list,k)=>list.length?`<section class="rgrp"><h2>${t} <span>${list.length}</span></h2>${sub?`<p class="hint8">${sub}</p>`:""}<div class="rlist">${list.slice(0,3).map(resCard).join("")}</div>
+    ${list.length>3?`<button type="button" class="linkbtn rmore8" data-rmore="${k}">Показати ще ${list.length-3}</button><div class="rlist" id="rm-${k}" hidden>${list.slice(3).map(resCard).join("")}</div>`:""}</section>`:"";
   $("pick").innerHTML=head+`<section class="band"><div class="wrap">
     <div class="pksum"><div><span class="lab">Ваш запит</span><div class="tagl sm">${sum.length?sum.map(x=>`<span>${esc(x)}</span>`).join(""):"<span>без уточнень</span>"}</div></div>
       <div class="btns"><button type="button" class="btn ghost" data-pkgo="edit">Змінити відповіді</button><button type="button" class="linkbtn" data-pkgo="restart">Почати спочатку</button></div></div>
-    ${grp("Підходять",full.length&&sum.length?"Збігаються всі умови, які ви вказали.":"",full)}
-    ${grp("Можуть підійти","Частини даних про гру ще немає на сайті. Це варто уточнити в розмові.",maybe)}
-    ${grp(full.length+maybe.length?"Найближчі альтернативи":"Повного збігу немає. Найближчі варіанти","Одна з умов відрізняється. Часто гру можна адаптувати, тож варто запитати.",alts)}
+    ${grp("Найкраще підходять",full.length&&sum.length?"Збігаються всі умови, які ви вказали. Спершу ігри, для яких обрана тема головна.":"",full,"f")}
+    ${grp("Можуть підійти","Частини даних про гру ще немає на сайті. Це варто уточнити в розмові.",maybe,"m")}
+    ${grp(full.length+maybe.length?"Найближчі альтернативи":"Повного збігу немає. Найближчі варіанти","Одна з умов відрізняється. Часто гру можна адаптувати, тож варто запитати.",alts,"a")}
     ${!full.length&&!maybe.length&&!alts.length?`<div class="empty">Під ці умови я не знайшла ігор у каталозі. Опишіть подію у формі, і я підкажу, що можна зробити.<p class="emptybtns"><button type="button" class="btn" data-rq="">Описати подію</button></p></div>`:""}
     <div class="pkfoot hud"><p>Не знайшли потрібного або хочете порадитися? Опишіть подію, і я запропоную варіанти.</p><button type="button" class="btn" data-rq="">Описати подію</button></div>
   </div></section>`}
@@ -395,6 +396,7 @@ document.addEventListener("click",e=>{
     if(a==="edit")PK.step=0;if(a==="restart")PK={...PK0,th:[],use:[],ag:[]};
     pkKeep();vt(renderPick);window.scrollTo(0,$("pick").offsetTop);pkFocus();return}
 });
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rmore]");if(b){$("rm-"+b.dataset.rmore).hidden=false;b.remove()}});
 document.addEventListener("change",e=>{const c=e.target.closest("[data-cmp]");if(c){const id=c.dataset.cmp;c.checked?CMP.includes(id)||CMP.push(id):CMP=CMP.filter(x=>x!==id);cmpSync()}});
 document.addEventListener("input",e=>{if(e.target.id==="pkn"){const n=parseInt(e.target.value,10);PK.ppl=n>0?String(Math.min(n,5000)):"";pkKeep();
   document.querySelectorAll('[data-pkv="ppl"]').forEach(b=>{const on=b.dataset.v===PK.ppl;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}});

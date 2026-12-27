@@ -301,3 +301,4 @@ body:has(#favpill:not([hidden])) footer{padding-bottom:84px}
   .pknav [data-pkgo=next]{order:-2;justify-content:center}.pknav [data-pkgo=back]{order:-1;justify-content:center}.pknav .linkbtn{justify-self:center;min-height:40px}
   .favtools .btn{flex:1 1 100%;justify-content:center}}
 body:has(#favpill:not([hidden])) .toast8{bottom:84px}
+.rmore8{margin:12px 0 0;font:700 15px var(--fm)}#rm-f,#rm-m,#rm-a{margin-top:16px}

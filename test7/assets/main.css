@@ -166,3 +166,7 @@ footer a{color:#fff}
 @media(max-width:900px){.askopts{grid-template-columns:1fr}.arow{grid-template-columns:120px minmax(0,1fr)}.aact{grid-column:1/-1;grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.arow{grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}.abd b{font-size:16px}.afgrid{grid-template-columns:1fr}.mic{width:52px;height:52px}.askin textarea{min-height:120px}}
 @media(prefers-reduced-motion:reduce){.mic[aria-pressed="true"]::after{animation:none}.aopt{transition:none}}
+.asksub{max-width:46em;margin:-8px 0 18px;color:var(--mute);font-size:17px}.asksub a{color:var(--teal)}
+.atl{border:0!important;background:none!important;padding-left:0!important;color:var(--mute)}
+.amore{margin:12px 0 0;font:700 15px var(--fm);color:var(--teal);background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px 0}
+#amorel{margin-top:10px}.amorehints{border-style:dashed;color:var(--teal);font-weight:700}

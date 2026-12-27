@@ -18,7 +18,7 @@ const fmtName=Object.fromEntries(FMTS.flatMap(d=>d.f));
 const ERR={auth:"Сеанс завершився, увійдіть знову.",csrf:"Сеанс завершився, оновіть сторінку.",bad_image:"Такий файл не підходить: потрібні JPG, PNG, WebP або PDF.",too_large:"Файл завеликий (до 10 МБ).",required_n:"Вкажіть назву.",required_t:"Вкажіть назву послуги.",bad_password:"Невірний пароль.",locked:"Забагато спроб. Спробуйте за 15 хвилин.",weak_password:"Пароль має містити щонайменше 10 символів.",already_setup:"Пароль уже задано.",quota:"Забагато записів у розділі.",required_text:"Впишіть текст відгуку.",bad_zip:"Не вдалося розпакувати архів."};
 const errText=e=>ERR[e&&e.code]||"Не вдалося зберегти. Спробуйте ще раз.";
 
-let RQ=[];
+let RQ=[],HINTS=[];
 let D={profile:{},items:{},cyfro:{},services:{},gallery:{},reviews:{},posts:{}},csrf="",demo=false,tab="profil",newKind="article",draft=null,editing=null,q="",filter="all";
 
 /* ---------- data layer ---------- */
@@ -27,7 +27,7 @@ async function post(a,body){
   const r=await fetch(API+"?a="+a,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF":csrf},body:JSON.stringify(body||{})});
   const j=await r.json().catch(()=>({ok:false,error:"bad_response"}));
   if(!j.ok)throw Object.assign(new Error(j.error),{code:j.error});
-  if(j.data){D=norm(j.data);csrf=j.csrf||csrf}if(j.tax)TAX=j.tax;if(Array.isArray(j.requests)){RQ=j.requests;rqBadge()}return j}
+  if(j.data){D=norm(j.data);csrf=j.csrf||csrf}if(j.tax)TAX=j.tax;if(Array.isArray(j.requests)){RQ=j.requests;rqBadge()}if(Array.isArray(j.hints))HINTS=j.hints;return j}
 async function upload(file){
   const isPdf=file.type==="application/pdf",b=isPdf?file:await shrink(file);
   if(demo)return URL.createObjectURL(b);
@@ -41,6 +41,7 @@ function demoPost(a,{col,id,data}={}){
   if(a==="profile"){D.profile={...data};return{ok:true}}
   if(a==="restore"){D=norm(data);return{ok:true}}
   if(a==="rq_set"){RQ=RQ.map(r=>r.id===id?{...r,st:arguments[1].st}:r);rqBadge();return{ok:true}}
+  if(a==="hints"){HINTS=arguments[1].data;return{ok:true}}
   if(a==="rq_del"){RQ=RQ.filter(r=>r.id!==id);rqBadge();return{ok:true}}
   return{ok:true}}
 const norm=d=>{const o={profile:{},items:{},cyfro:{},services:{},gallery:{},reviews:{},posts:{}};for(const k in o)if(d&&d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))o[k]=d[k];return o};
@@ -66,7 +67,7 @@ const nextO=col=>Object.values(D[col]).reduce((m,r)=>Math.max(m,r.o||0),0)+10;
 /* ---------- start ---------- */
 async function start(){
   try{const r=await fetch(API+"?a=admin",{credentials:"same-origin",cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;
-    D=norm(j.data);if(j.tax)TAX=j.tax;RQ=Array.isArray(j.requests)?j.requests:[];csrf=j.csrf||"";if(j.auth)return showApp();showLogin(j.needsSetup)}
+    D=norm(j.data);if(j.tax)TAX=j.tax;RQ=Array.isArray(j.requests)?j.requests:[];HINTS=Array.isArray(j.hints)?j.hints:[];csrf=j.csrf||"";if(j.auth)return showApp();showLogin(j.needsSetup)}
   catch(e){demo=true;$("demo").hidden=false;
     for(const u of["../api/state-admin.json","defaults.json"]){try{const r=await fetch(u);if(r.ok){const x=await r.json();D=norm(x);if(x.tax)TAX=x.tax;break}}catch(e){}}
     showApp()}}
@@ -96,6 +97,21 @@ function listTools(placeholder,filters){return`<div class="tools"><input type="s
 
 const VIEWS={
 kategorii(){taxView()},
+pidkazky(){let H=HINTS.map(h=>({t:h.t,g:[...(h.g||[])]}));
+  const games=Object.entries(D.items).filter(([,r])=>r.n&&r.type!=="case").sort((a,b)=>(a[1].o??999)-(b[1].o??999));
+  const draw=()=>{P(head("Підказки на головній","Фрази «З чим до мене приходять» у блоці запиту на головній сторінці. До кожної фрази позначте ігри, які вона пропонує: саме вони з’являться першими, коли людина обере підказку або напише щось схоже. Перші 8 підказок видно одразу, решта ховається під «Ще підказки».",`<button class="btn" id="hsave">Зберегти</button>`)+
+    `<div class="hlist">${H.map((h,i)=>`<div class="hrow hud"><div class="hhead"><span class="hnum">${i+1}</span><input type="text" maxlength="90" value="${esc(h.t)}" data-ht="${i}" aria-label="Текст підказки ${i+1}">
+      <button class="eb" data-hup="${i}" ${i?"":"disabled"} aria-label="Вище">↑</button><button class="eb" data-hdn="${i}" ${i<H.length-1?"":"disabled"} aria-label="Нижче">↓</button><button class="eb del" data-hdel="${i}">Видалити</button></div>
+      <details${h.g.length?"":" open"}><summary>Ігри: ${h.g.map(id=>D.items[id]&&D.items[id].n).filter(Boolean).map(esc).join(", ")||"<i>не вибрано</i>"}</summary><div class="hgames">${games.map(([id,r])=>`<label class="${r.hidden?"hid":""}"><input type="checkbox" data-hg="${i}" value="${esc(id)}"${h.g.includes(id)?" checked":""}${!h.g.includes(id)&&h.g.length>=6?" disabled":""}> ${esc(r.n)}${r.hidden?" <small>(прихована)</small>":""}</label>`).join("")}</div></details></div>`).join("")}</div>
+    ${H.length<16?`<button class="btn ghost" id="hadd">+ Додати підказку</button>`:""}<p class="hint">До 16 підказок, у кожній до 6 ігор. Якщо видалити всі, на сайті з’являться стандартні.</p>`);
+    document.querySelectorAll("[data-ht]").forEach(x=>x.oninput=()=>{H[+x.dataset.ht].t=x.value});
+    document.querySelectorAll("[data-hg]").forEach(x=>x.onchange=()=>{const h=H[+x.dataset.hg];x.checked?h.g.push(x.value):h.g=h.g.filter(v=>v!==x.value);draw();const d=document.querySelectorAll(".hrow details")[+x.dataset.hg];if(d)d.open=true});
+    document.querySelectorAll("[data-hup]").forEach(x=>x.onclick=()=>{const i=+x.dataset.hup;[H[i-1],H[i]]=[H[i],H[i-1]];draw()});
+    document.querySelectorAll("[data-hdn]").forEach(x=>x.onclick=()=>{const i=+x.dataset.hdn;[H[i+1],H[i]]=[H[i],H[i+1]];draw()});
+    document.querySelectorAll("[data-hdel]").forEach(x=>x.onclick=()=>{if(x.dataset.arm!=="1"){x.dataset.arm="1";x.textContent="Точно?";return}H.splice(+x.dataset.hdel,1);draw()});
+    const add=$("hadd");if(add)add.onclick=()=>{H.push({t:"",g:[]});draw();const ins=document.querySelectorAll("[data-ht]");ins[ins.length-1].focus()};
+    $("hsave").onclick=async()=>{try{await post("hints",{data:H.filter(h=>h.t.trim())});H=HINTS.map(h=>({t:h.t,g:[...(h.g||[])]}));draw();toast("Підказки збережено")}catch(e){toast(errText(e))}}};
+  draw()},
 zapyty(){const FM={offline:"Офлайн",online:"Онлайн",hybrid:"Гібрид",any:"Будь-який"},n=RQ.filter(r=>r.st!=="done").length;
   const dt=ts=>new Date(ts*1000).toLocaleString("uk-UA",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
   const link=c=>/@/.test(c)?`<a href="mailto:${esc(c)}">${esc(c)}</a>`:`<a href="tel:${esc(c.replace(/[^\d+]/g,""))}">${esc(c)}</a>`;
@@ -169,7 +185,7 @@ kopiya(){
   <div class="sep"></div><h2>Відновлення</h2><p class="hint">Виберіть файл копії або вставте JSON. Усі поточні дані буде замінено.</p><label class="btn ghost mdfile" style="margin-bottom:10px">Вибрати файл копії<input type="file" id="rf" accept="application/json,.json"></label>
   <textarea id="rj" style="width:100%;min-height:160px;font:13px/1.4 monospace;padding:10px;border:1px solid var(--line)"></textarea>
   <div class="btns" style="margin-top:10px"><button class="btn" id="rs">Відновити з копії</button></div><div class="msg" id="msg"></div></div>`);
-  const json=()=>JSON.stringify(D,null,1);
+  const json=()=>JSON.stringify({...D,tax:TAX,hints:HINTS},null,1);
   $("rf").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("rj").value=await f.text();$("msg").textContent=`Файл «${f.name}» вставлено. Натисніть «Відновити з копії».`};
   $("dl").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json()],{type:"application/json"}));a.download="learnlab-backup-"+new Date().toLocaleDateString("uk-UA").replace(/\./g,"-")+".json";document.body.append(a);a.click();a.remove()}catch(e){toast("Скористайтеся кнопкою «Копіювати JSON»")}};
   $("cp").onclick=()=>navigator.clipboard.writeText(json()).then(()=>toast("Скопійовано"),()=>toast("Не вдалося скопіювати"));

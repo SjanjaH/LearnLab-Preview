@@ -118,3 +118,11 @@ body{background:var(--bg)}
 .rqc{margin:6px 0 10px;font-size:15px}.rqi dl{display:grid;gap:6px;margin:0 0 12px}.rqi dl div{display:grid;grid-template-columns:110px 1fr;gap:10px}
 .rqi dt{font:700 12px var(--fm);text-transform:uppercase;color:var(--teal);padding-top:3px}.rqi dd{margin:0;font-size:15px;line-height:1.5}
 @media(max-width:600px){.rqi dl div{grid-template-columns:1fr;gap:2px}.rqt span{margin-left:0;width:100%}}
+/* підказки на головній (оновлення 9) */
+.hlist{display:grid;gap:10px;margin:0 0 16px}.hrow{padding:12px 14px;background:var(--card)}
+.hhead{display:flex;gap:8px;align-items:center}.hhead input{flex:1;min-width:0;padding:10px 12px;font-size:16px}
+.hnum{width:26px;text-align:center;font:700 14px var(--fm);color:var(--teal)}
+.hrow summary{cursor:pointer;margin:8px 0 0 34px;font-size:14px;color:var(--mute)}
+.hgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:8px 0 0 34px}
+.hgames label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px}.hgames label.hid{opacity:.6}
+@media(max-width:600px){.hhead{flex-wrap:wrap}.hhead input{flex-basis:100%;order:-1}.hrow summary,.hgames{margin-left:0}}

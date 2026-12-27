@@ -82,7 +82,7 @@ fetch(API+"?a=state",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if
   const all=Object.entries(st.items||{}).map(([id,x])=>({...x,id})).filter(x=>x.n&&!x.hidden&&x.type!=="case").sort((a,b)=>(a.o??999)-(b.o??999));
   const it=all.filter(x=>x.main);if(it.length)renderTools(it);
   if(all.length)$("allGames").textContent=`Уся ігротека (${all.length})`;
-  ALLG=all;TAXG=st.tax||{};askReady();
+  ALLG=all;TAXG=st.tax||{};askReady(st.hints);
   const revs=Object.values(st.reviews||{}).filter(r=>r.text&&!r.hidden).sort((a,b)=>(a.o??999)-(b.o??999)),fav=revs.filter(r=>r.main);
   renderReviews((fav.length?fav:revs).slice(0,6),all);
   renderPosts(Object.entries(st.posts||{}).map(([id,p])=>({...p,id})).filter(p=>p.t&&!p.hidden).sort((a,b)=>((!!b.pin)-(!!a.pin))||String(b.date).localeCompare(String(a.date))));
@@ -91,20 +91,31 @@ fetch(API+"?a=state",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if
 /* ---------- «Як обрати гру?»: опис запиту, голос, підказки, анкета (оновлення 9) ---------- */
 let ALLG=[],TAXG={};
 const RQ_API="api/__no_server__";
-const HINTS=[ /* тексти Ксенії з картки «Чого хочеться вашій команді?» */
-  ["Навчити команду так, щоб хотілося ще",{th:["ldes"],use:["training","program"]}],
-  ["Зіграти і побачити себе збоку",{th:["comm","team","self"]}],
-  ["Зібратися разом цікаво",{th:["team"],use:["event","teambuild"]}],
-  ["Домовитися про важливе",{th:["strat","team"],use:["strat","facil"]}],
-  ["Подружитися зі штучним інтелектом",{th:["dig"]}],
-  ["Навести лад у процесах",{th:["strat"]}],
-  ["Виростити власних тренерів",{th:["ldes"],use:["facil","edu"]}]];
-const SYN=[ /* слова з опису → теми каталогу */
-  [/перемов|переговор|продаж|клієнт|сервіс|покуп/,"cx"],[/комунік|зворотн|фідбек|конфлікт|спілкув|домовл|перемов/,"comm"],
-  [/команд|згурт|довір|корпорат|тімбілд|тимбілд|разом|колектив/,"team"],[/лідер|керівн|менедж|управлін|директор/,"lead"],
-  [/стратег|змін|рішен|процес|цінност|бачен|план/,"strat"],[/вигор|стрес|енерг|ресурс|час|ефективн|баланс|втом/,"self"],
+let HINTS=[ /* запасні; справжні приходять з адмінки, вкладка «Підказки» */
+  ["У команді напруга і непорозуміння",["aisberhy","x0a085eae5c","zamok"]],["Хочемо навчитися давати зворотний зв’язок",["zamok","orgzoo"]],
+  ["Після змін просіла довіра",["x0a085eae5c","xe26278dd5e"]],["Відділи тягнуть кожен у свій бік",["xe26278dd5e","aisberhy"]],
+  ["Керівникам потрібні нові лідерські інструменти",["x9c2c181758","xdfc3c13219","orgzoo"]],["Люди втомилися, бракує енергії",["energyme"]],
+  ["Шукаємо ідеї для продукту чи послуги",["x2d8f685c2d","x594d7ef9e7"]],["Хочемо, щоб клієнти поверталися",["x594d7ef9e7","x927488e8af"]],
+  ["Треба домовитися про спільні цінності",["cinnosti","kodeks"]],["Робимо навчання, яке захоплює",["xddd705670e"]],
+  ["Команді час освоїти цифрові інструменти й ШІ",["itlit"]],["Готуємо стратегію молодіжного центру",["youthverse"]],
+  ["Людина шукає свій кар’єрний шлях",["xc0cb110cf9"]],["Готуємо інформаційну кампанію",["vsiasil"]],["Організація стоїть перед змінами",["horyzont","xe26278dd5e"]]];
+const NB="(^|[^а-щьюяґєії])";
+const INTENTS=[ /* слова з опису → ігри, створені саме для цього */
+  [/напруг|непорозум|конфлікт|сварк|не чують|не розуміють/,["aisberhy","x0a085eae5c","zamok"]],[/зворотн|фідбек|feedback|критик/,["zamok","orgzoo"]],
+  [/довір/,["x0a085eae5c","xe26278dd5e"]],[/відділ|департамент|спільн\S* ціл|свій бік|кожен сам/,["xe26278dd5e","aisberhy"]],
+  [/лідер|керівник|керівниц|менеджер|управлін|делегув|мотивув/,["x9c2c181758","xdfc3c13219","orgzoo"]],
+  [/енерг|вигор|втом|стрес|ресурс|відновлен|добробут|виснаж/,["energyme"]],[/ідеї|ідей|продукт|послуг|бренд|wow|інновац|креатив/,["x2d8f685c2d","x594d7ef9e7"]],
+  [/клієнт|сервіс|продаж|перемов|покупц|лояльн/,["x927488e8af","x594d7ef9e7"]],[/цінност|етик|кодекс|поведін|культур/,["cinnosti","kodeks"]],
+  [/навчан|тренер|викладач|освітн|урок|курс|методист|вчител|педагог/,["xddd705670e"]],
+  [new RegExp(NB+"ші([^а-щьюяґєії]|$)|штучн|цифров|chatgpt|\\bai\\b|автоматиз"),["itlit"]],[/молодіж|молод|юнац|підліт/,["youthverse","vsiasil"]],
+  [/кар.?єр|професійн\S* шлях|профорієнт|резюме|покликан/,["xc0cb110cf9"]],[/кампані|інформаційн|просуван|соцмереж|адвокац/,["vsiasil"]],
+  [/змін|трансформ|розвит\S* організац|стратег/,["horyzont","xe26278dd5e","cinnosti"]],[/корпоратив|тімбілд|тимбілд|згурт|розважальн/,["x0a085eae5c","zamok","xe26278dd5e"]]];
+const SYN=[ /* слова з опису → теми каталогу (лише як додаткова ознака) */
+  [/перемов|продаж|клієнт|сервіс|покуп/,"cx"],[/комунік|зворотн|фідбек|конфлікт|спілкув|домовл/,"comm"],
+  [/команд|згурт|довір|корпорат|тімбілд|колектив/,"team"],[/лідер|керівн|менедж|управлін|директор/,"lead"],
+  [/стратег|змін|рішен|процес|цінност|бачен/,"strat"],[/вигор|стрес|енерг|ресурс|баланс|втом/,"self"],
   [/ідеї|ідей|креатив|інновац|творч|продукт/,"creat"],[/навчан|тренер|викладач|освіт|урок|курс|методи/,"ldes"],
-  [/(^|[^а-щьюяґєії])ші([^а-щьюяґєії]|$)|штучн|\bai\b|цифров|chatgpt|автоматиз|технолог/,"dig"],[/громад|молод|волонт|ветеран|ліце|школ|(^|[^а-щьюяґєії])учн/,"civic"]];
+  [new RegExp(NB+"ші([^а-щьюяґєії]|$)|штучн|\\bai\\b|цифров|chatgpt|автоматиз"),"dig"],[new RegExp("громад|молод|волонт|ветеран|ліце|школ|"+NB+"учн"),"civic"]];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const favGet=()=>{try{const v=JSON.parse(localStorage.getItem("ll-fav")||"[]");return Array.isArray(v)?v.filter(x=>typeof x==="string"):[]}catch(e){return[]}};
 const favSet=a=>{try{localStorage.setItem("ll-fav",JSON.stringify(a.slice(0,40)))}catch(e){}};
@@ -120,23 +131,22 @@ function parseAsk(t){const s=t.toLowerCase(),r={};
   else if(/пів\s*дня|півдня/.test(s))r.dur=240;else if(/цілий день|на день|один день|1 день/.test(s))r.dur=480;
   if(/онлайн|zoom|зум|дистанц|teams|meet/.test(s))r.fmt="online";else if(/офлайн|наживо|вживу|в залі|в офісі|на виїзд/.test(s))r.fmt="offline";
   r.th=new Set();SYN.forEach(([re,th])=>{if(re.test(s))r.th.add(th)});r.use=new Set();
-  HINTS.forEach(([h,x])=>{if(s.includes(h.toLowerCase())){(x.th||[]).forEach(v=>r.th.add(v));(x.use||[]).forEach(v=>r.use.add(v))}});
   if(/корпоратив|тімбілд|тимбілд|згурт/.test(s))r.use.add("teambuild");if(/стратсес|стратегічн\S* сесі/.test(s))r.use.add("strat");
   r.st=stems(t);return r}
-function scoreGame(g,q){const thN=id=>(TAXG.th||{})[id]||"",useN=id=>(TAXG.use||{})[id]||"";
-  const F=[[3,[g.n]],[2,[g.s,(g.comp||[]).join(" "),(g.th||[]).map(thN).join(" "),(g.uses||[]).map(u=>useN(u.u)).join(" ")]],[1,[g.d,(g.when||[]).join(" "),g.feat,(g.aud||[]).join(" "),g.k]]]
-    .map(([w,a])=>[w,tok(a.join(" "))]);
-  let sc=0;const hit=[];
-  q.st.forEach(st=>{let best=0;F.forEach(([w,ws])=>{if(w>best&&ws.some(x=>x.startsWith(st)))best=w});if(best){sc+=best;hit.push(st)}});
-  const why=[],thHit=(g.th||[]).filter(t=>q.th.has(t));
-  if(thHit.length){sc+=3*thHit.length;why.push(["ok","Тема: "+thHit.map(thN).filter(Boolean).join(", ")])}
-  const usHit=(g.uses||[]).filter(u=>q.use.has(u.u));if(usHit.length){sc+=2*usHit.length;why.push(["ok","Підходить як "+usHit.map(u=>useN(u.u).toLowerCase()).join(", ")])}
-  if(!sc)return null;
+function scoreGame(g,q,txt){const thN=id=>(TAXG.th||{})[id]||"";let sc=0;const why=[],low=txt.toLowerCase();
+  const hs=HINTS.filter(([h,ids])=>ids.includes(g.id)&&low.includes(h.toLowerCase()));
+  if(hs.length){sc+=12*hs.length;why.push(["ok","Створена саме для запиту «"+hs[0][0]+"»"])}
+  const ints=INTENTS.filter(([re,ids])=>ids.includes(g.id)&&re.test(low));if(ints.length)sc+=6*ints.length;
+  const F=[[2,tok(g.n)],[1.5,tok([g.s,(g.when||[]).join(" "),(g.comp||[]).join(" ")].join(" "))]];
+  let words=0;q.st.filter(x=>x.length>=5).forEach(st=>{let best=0;F.forEach(([w,ws])=>{if(w>best&&ws.some(x=>x.startsWith(st)))best=w});if(best){sc+=best;words++}});
+  const thHit=(g.th||[]).filter(t=>q.th.has(t));if(thHit.length)sc+=1;
+  if(!hs.length&&(ints.length||words)&&thHit.length)why.push(["ok","Тема: "+thHit.map(thN).filter(Boolean).join(", ")]);
+  if(!hs.length&&!ints.length&&words<2)return null;   /* лише збіг теми без змісту не рахуємо */
   if(q.ppl&&(g.pmin||g.pmax)){const lo=g.pmin||1,hi=g.pmax||Infinity;
     if(q.ppl>hi){sc-=1;why.push(["unk",`Розрахована до ${hi} учасників, тож для ${q.ppl} можна провести в кількох групах`])}
-    else if(q.ppl<lo){sc-=3;why.push(["bad",`Розрахована на групу від ${lo} учасників`])}
+    else if(q.ppl<lo){sc-=4;why.push(["bad",`Розрахована на групу від ${lo} учасників`])}
     else why.push(["ok",`Ваші ${q.ppl} учасників вміщаються`])}
-  if(q.fmt&&(g.fmt||[]).length){if(g.fmt.includes(q.fmt))why.push(["ok",q.fmt==="online"?"Можна онлайн":"Можна офлайн"]);else{sc-=4;why.push(["bad",q.fmt==="online"?"Проводиться лише офлайн":"Проводиться лише онлайн"])}}
+  if(q.fmt&&(g.fmt||[]).length){if(g.fmt.includes(q.fmt))why.push(["ok",q.fmt==="online"?"Можна онлайн":"Можна офлайн"]);else{sc-=5;why.push(["bad",q.fmt==="online"?"Проводиться лише офлайн":"Проводиться лише онлайн"])}}
   if(q.dur&&(g.dmin||g.dmax)){const lo=g.dmin||g.dmax;if(lo>q.dur){sc-=2;why.push(["unk",`Потрібно щонайменше ${lo<60?lo+" хв":hrsG(lo)+" год"}`])}}
   return{g,sc,why}}
 const WIc={ok:"✓",unk:"?",bad:"✕"};
@@ -148,16 +158,20 @@ function askRow(r){const g=r.g,h=hsh(g.id),fav=favGet().includes(g.id),meta=[dur
 function runAsk(){const t=$("askt").value.trim(),res=$("askres");
   if(t.length<3){$("asknote").textContent="Опишіть подію хоча б кількома словами.";$("askt").focus();return}
   if(!ALLG.length){res.innerHTML=`<p class="alead">Каталог ще завантажується. Спробуйте за кілька секунд або заповніть анкету нижче.</p>`;return}
-  const q=parseAsk(t),list=ALLG.map(g=>scoreGame(g,q)).filter(r=>r&&r.sc>0).sort((a,b)=>b.sc-a.sc||(a.g.o??999)-(b.g.o??999)).slice(0,4);
-  const tags=[q.ppl?`${q.ppl} учасників`:"",q.fmt==="online"?"онлайн":q.fmt==="offline"?"офлайн":"",q.dur?(q.dur<60?q.dur+" хв":hrsG(q.dur)+" год"):"",...[...q.th].map(x=>(TAXG.th||{})[x]).filter(Boolean)].filter(Boolean);
-  res.innerHTML=list.length?`<p class="alead">За вашим описом підходять такі ігри${tags.length?`:</p><div class="atags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:":</p>"}
-      <div class="alist">${list.map(askRow).join("")}</div><p class="afoot">Додайте ігри до анкети нижче або надішліть запит без вибору: я запропоную варіанти сама.</p>`
-    :`<p class="alead">Точного збігу в каталозі не знайшлося. Надішліть анкету нижче, і я запропоную формат під ваш запит.</p>`;
-  $("asknote").textContent="";res.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}
+  const q=parseAsk(t),all=ALLG.map(g=>scoreGame(g,q,t)).filter(r=>r&&r.sc>0).sort((a,b)=>b.sc-a.sc||(a.g.o??999)-(b.g.o??999));
+  const top=all.length?all[0].sc:0,good=all.filter(r=>r.sc>=Math.max(4,top*.45)),main=good.slice(0,3),more=good.slice(3,6);
+  const tags=[q.ppl?`${q.ppl} учасників`:"",q.fmt==="online"?"онлайн":q.fmt==="offline"?"офлайн":"",q.dur?(q.dur<60?q.dur+" хв":hrsG(q.dur)+" год"):""].filter(Boolean);
+  res.innerHTML=main.length?`<p class="alead">${main.length===1?"Під цей запит найкраще підходить":"Під цей запит найкраще підходять"}:</p>${tags.length?`<div class="atags"><span class="atl">Враховано:</span>${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+      <div class="alist">${main.map(askRow).join("")}</div>
+      ${more.length?`<button type="button" class="linkbtn amore" id="amore">Ще ${more.length} ${more.length===1?"варіант":"варіанти"}</button><div class="alist" id="amorel" hidden>${more.map(askRow).join("")}</div>`:""}
+      <p class="afoot">Додайте ігри до анкети нижче або надішліть запит без вибору, і я запропоную формат сама.</p>`
+    :`<p class="alead">Точного збігу в каталозі не знайшлося. Спробуйте описати інакше, оберіть підказку або надішліть анкету нижче: я запропоную формат під ваш запит.</p>`;
+  $("asknote").textContent="";const mb=$("amore");if(mb)mb.onclick=()=>{$("amorel").hidden=false;mb.remove()};
+  res.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}
 function afGames(){const ids=favGet().filter(id=>ALLG.some(g=>g.id===id)),box=$("afgames");
   box.innerHTML=ids.length?`<div class="afchips">${ids.map(id=>{const g=ALLG.find(x=>x.id===id);return`<span class="afchip">${esc(g.n)}<button type="button" data-afrm="${esc(id)}" aria-label="Прибрати ${esc(g.n)}">×</button></span>`}).join("")}</div>`
     :`<p class="afnone">Поки нічого. Можна залишити запит і без вибору гри.</p>`}
-function askReady(){afGames()}
+function askReady(hs){if(Array.isArray(hs)&&hs.length)HINTS=hs.filter(h=>h&&h.t).map(h=>[h.t,h.g||[]]);drawHints();afGames()}
 /* голос */
 let rec=null,recOn=false;
 if(SR){$("mic").hidden=false;$("asknote").textContent="Мікрофон вмикає диктування голосом."}
@@ -168,7 +182,10 @@ function micToggle(){if(recOn){rec&&rec.stop();return}
   rec.onend=()=>{recOn=false;$("mic").setAttribute("aria-pressed","false");$("mic").setAttribute("aria-label","Надиктувати голосом");$("asknote").textContent=ta.value.trim()?"Перевірте текст і натисніть «Підібрати ігри».":"Мікрофон вмикає диктування голосом."};
   rec.onerror=e=>{$("asknote").textContent=e.error==="not-allowed"||e.error==="service-not-allowed"?"Браузер не дав доступу до мікрофона. Дозвольте його в налаштуваннях сайту або напишіть текстом.":"Не вдалося розпізнати голос. Спробуйте ще раз або напишіть текстом."};
   try{rec.start()}catch(e){}}
-$("askhints").innerHTML=HINTS.map(([h])=>`<button type="button" class="ahint" data-hint="${esc(h)}">${esc(h)}</button>`).join("");
+function drawHints(){const ok=HINTS.filter(([h,ids])=>h&&(!ALLG.length||ids.some(id=>ALLG.some(g=>g.id===id))));
+  $("askhints").innerHTML=ok.map(([h],i)=>`<button type="button" class="ahint${i>=8?" xh":""}" data-hint="${esc(h)}"${i>=8?" hidden":""}>${esc(h)}</button>`).join("")+(ok.length>8?`<button type="button" class="ahint amorehints" id="morehints">Ще підказки</button>`:"");
+  const m=$("morehints");if(m)m.onclick=()=>{document.querySelectorAll(".ahint.xh").forEach(b=>b.hidden=false);m.remove()}}
+drawHints();
 $("mic").addEventListener("click",micToggle);
 $("askbtn").addEventListener("click",runAsk);
 $("askt").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))runAsk()});
@@ -198,7 +215,7 @@ $("askf").addEventListener("submit",async e=>{e.preventDefault();const f=e.targe
   finally{btn.disabled=false}});
 $("afagain").addEventListener("click",()=>{$("afok").hidden=true;$("askf").hidden=false;AF_T=Date.now();afGames()});
 document.addEventListener("click",e=>{
-  const h=e.target.closest("[data-hint]");if(h){const ta=$("askt"),t=h.dataset.hint;if(!ta.value.toLowerCase().includes(t.toLowerCase()))ta.value=(ta.value.trim()?ta.value.trim().replace(/[.,;]?$/,". "):"")+t;h.classList.add("on");ta.focus();return}
+  const h=e.target.closest("[data-hint]");if(h){const ta=$("askt"),t=h.dataset.hint;const cur=ta.value.trim(),isHint=!cur||HINTS.some(([x])=>x===cur);if(isHint){ta.value=t;document.querySelectorAll(".ahint.on").forEach(b=>b.classList.remove("on"))}else if(!cur.toLowerCase().includes(t.toLowerCase()))ta.value=cur.replace(/[.,;]?$/,". ")+t;h.classList.add("on");runAsk();return}
   const a=e.target.closest("[data-afav]");if(a){const id=a.dataset.afav,f=favGet(),i=f.indexOf(id);i>=0?f.splice(i,1):f.push(id);favSet(f);const on=i<0;
     document.querySelectorAll(`[data-afav="${CSS.escape(id)}"]`).forEach(b=>{b.setAttribute("aria-pressed",on);b.textContent=on?"✓ В анкеті":"+ До анкети"});afGames();toast(on?"Додано до анкети й обраного":"Прибрано з анкети");return}
   const rm=e.target.closest("[data-afrm]");if(rm){const id=rm.dataset.afrm;favSet(favGet().filter(x=>x!==id));afGames();document.querySelectorAll(`[data-afav="${CSS.escape(id)}"]`).forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="+ До анкети"});return}
