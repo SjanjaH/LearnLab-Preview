@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блог · learnlab.digital</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#10676E">
+<meta name="description" content="Блог Ксенії Ємшиної-Гоцко: статті й корисні матеріали про навчання дорослих, ігри, фасилітацію та цифрові інструменти.">
+<link rel="preload" href="../assets/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/NeueMachina-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/brand.css?v=6">
+<link rel="stylesheet" href="../assets/main.css?v=6">
+<link rel="stylesheet" href="../igroteka/igroteka.css?v=6">
+<link rel="stylesheet" href="blog.css?v=6">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="circ" viewBox="0 0 1200 70" preserveAspectRatio="none">
+    <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4"><path d="M0 14H380l40 34H760l36-34H1200"/><path d="M0 30H300l34 30H820l30-30H1200"/></g>
+    <circle cx="4" cy="14" r="4" fill="#fff"/><circle cx="1196" cy="30" r="4" fill="#fff"/>
+  </symbol>
+</defs></svg>
+
+<nav class="top" id="nav"><div class="wrap">
+  <a class="logo" href="../"><b>learnlab<i>.digital</i></b><small>Блог</small></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Меню"><span></span><span></span><span></span></button>
+  <div class="links" id="navlinks"><a href="../#posluhy">Послуги</a><a href="../igroteka/">Ігротека</a><a href="https://cyfrobox.learnlab.digital/">Цифробокс</a><a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ</a><a href="../blog/" aria-current="page">Блог</a><a href="../#pro-mene">Про мене</a><a class="cta" href="../#kontakt">Обговорити запит</a></div>
+</div></nav>
+<script>(()=>{const n=document.getElementById("nav"),b=n.querySelector(".burger");b.onclick=()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)};n.querySelector(".links").addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})()</script>
+
+<main>
+<section data-view="list">
+  <header class="ihero grad g-mix">
+    <div class="wrap">
+      <div>
+        <div class="lab">learnlab.digital · лабораторія досвіду</div>
+        <h1 class="neon">Блог</h1>
+        <p class="sub">Статті та короткі підказки для тих, хто навчає, фасилітує і проводить ігри</p>
+        <label class="srch bsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="q" placeholder="Таймер, Padlet, гейміфікація" aria-label="Пошук у блозі"></label>
+      </div>
+      <div class="ichrome" aria-hidden="true"><img src="../assets/img/sparkles.webp" alt="" class="a"><img src="../assets/img/orbit.webp" alt="" class="b"><img src="../assets/img/star-orbit.webp" alt="" class="c"></div>
+    </div>
+  </header>
+  <section class="band cat" id="statti"><div class="wrap">
+    <div id="taskbox" hidden><h2 class="ask">Що потрібно зробити?</h2><div class="tasks" id="tasks"></div></div>
+    <div class="bbar" id="bbar">
+      <div class="seg" id="kinds" role="group" aria-label="Вид матеріалу"></div>
+      <select id="tool" aria-label="Інструмент"></select>
+      <select id="tag" aria-label="Тема"></select>
+      <button class="chip" id="free" type="button" aria-pressed="false">Без оплати</button>
+      <button class="chip" id="mine" type="button" aria-pressed="false">Мій набір</button>
+    </div>
+    <p class="status bstat" id="status" role="status"></p>
+    <div class="pgrid" id="grid"></div>
+  </div></section>
+</section>
+<section data-view="post"><div id="post"></div></section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<footer class="grad g-teal">
+  <span>© Ксенія Ємшина-Гоцко · <a href="../">learnlab.digital</a> · GamEduHacking</span>
+  <span class="flinks"><a href="../igroteka/">Ігротека</a> · <a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ ↗</a> · <a href="https://cyfrobox.learnlab.digital/">Цифробокс ↗</a></span>
+</footer>
+<script src="../assets/md.js?v=6"></script>
+<script src="blog.js?v=6"></script>
+</body>
+</html>
