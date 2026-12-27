@@ -379,7 +379,7 @@ async function sendRq(e){e.preventDefault();const f=$("rqf"),m=$("rqmsg"),btn=f.
 /* ---------- події оновлення 8 ---------- */
 document.addEventListener("click",e=>{
   const fv=e.target.closest("[data-fav]");if(fv){e.preventDefault();toggleFav(fv.dataset.fav);return}
-  const rq=e.target.closest("[data-rq]");if(rq){openRq(rq.dataset.rq);return}
+  const rq=e.target.closest("[data-rq]");if(rq){e.preventDefault();openRq(rq.dataset.rq);return}
   const rm=e.target.closest("[data-rqrm]");if(rm){RQ_IDS=RQ_IDS.filter(x=>x!==rm.dataset.rqrm);rqGames();return}
   if(e.target.closest("[data-rqx]")){$("rq").close();return}
   const sv=e.target.closest("[data-savesh]");if(sv){const n0=FAV.length;sv.dataset.savesh.split(",").forEach(id=>{if(id&&!FAV.includes(id)&&ALL.some(g=>g.id===id))FAV.push(id)});favSave();favBar();toast8(FAV.length>n0?"Збережено в мою добірку":"Ці ігри вже є у вашій добірці");return}
@@ -401,6 +401,16 @@ document.addEventListener("change",e=>{const c=e.target.closest("[data-cmp]");if
 document.addEventListener("input",e=>{if(e.target.id==="pkn"){const n=parseInt(e.target.value,10);PK.ppl=n>0?String(Math.min(n,5000)):"";pkKeep();
   document.querySelectorAll('[data-pkv="ppl"]').forEach(b=>{const on=b.dataset.v===PK.ppl;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}});
 $("rqf").addEventListener("submit",sendRq);
+/* голос для поля «Мета заходу» (Chrome, Edge, Safari) */
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=$("rqmic");if(!SR||!btn)return;btn.hidden=false;let rec=null,on=false;
+  const stop=()=>{if(on&&rec)rec.stop()};$("rq").addEventListener("close",stop);
+  btn.addEventListener("click",()=>{if(on){stop();return}const ta=$("rqf").elements.goal,base=ta.value.trim();let fin="";
+    rec=new SR();rec.lang="uk-UA";rec.interimResults=true;rec.continuous=true;
+    rec.onresult=e=>{let tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];x.isFinal?fin+=x[0].transcript+" ":tmp+=x[0].transcript}ta.value=(base?base+" ":"")+fin+tmp};
+    rec.onstart=()=>{on=true;btn.setAttribute("aria-pressed","true");btn.setAttribute("aria-label","Зупинити диктування")};
+    rec.onend=()=>{on=false;btn.setAttribute("aria-pressed","false");btn.setAttribute("aria-label","Надиктувати голосом")};
+    rec.onerror=e=>{$("rqmsg").textContent=e.error==="not-allowed"||e.error==="service-not-allowed"?"Браузер не дав доступу до мікрофона. Дозвольте його або напишіть текстом.":"Не вдалося розпізнати голос. Спробуйте ще раз."};
+    try{rec.start()}catch(e){}})})();
 $("rqf").addEventListener("input",e=>{if(e.target.hasAttribute("aria-invalid")){e.target.removeAttribute("aria-invalid");$("rqmsg").textContent=""}});
 $("rq").addEventListener("click",e=>{if(e.target.id==="rq")$("rq").close()});
 

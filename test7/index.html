@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NeueMachina-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/brand.css">
-<link rel="stylesheet" href="assets/main.css?v=11">
+<link rel="stylesheet" href="assets/main.css?v=12">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -29,7 +29,7 @@
 <nav class="top" id="nav"><div class="wrap">
   <a class="logo" href="#top"><b>learnlab<i>.digital</i></b><small>лабораторія досвіду</small></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Меню"><span></span><span></span><span></span></button>
-  <div class="links" id="navlinks"><a href="#posluhy">Послуги</a><a href="igroteka/">Ігротека</a><a href="https://cyfrobox.learnlab.digital/">Цифробокс</a><a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ</a><a href="blog/">Блог</a><a href="#pro-mene">Про мене</a><a class="cta" href="#kontakt">Обговорити запит</a></div>
+  <div class="links" id="navlinks"><a href="#posluhy">Послуги</a><a href="igroteka/">Ігротека</a><a href="https://cyfrobox.learnlab.digital/">Цифробокс</a><a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ</a><a href="blog/">Блог</a><a href="#pro-mene">Про мене</a><a class="cta" href="#kontakt" data-svc="">Обговорити запит</a></div>
 </div></nav>
 <script>(()=>{const n=document.getElementById("nav"),b=n.querySelector(".burger");b.onclick=()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)};n.querySelector(".links").addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})()</script>
 
@@ -42,7 +42,7 @@
       <h1 class="neon">Лабораторія досвіду</h1>
       <p class="sub">Навчання, ігри та фасилітація для команд, організацій і громад</p>
       <p class="lead">Проєктую навчальні події, освітні ігри та стратегічні сесії, у яких люди проживають досвід, осмислюють його і переносять у свою роботу.</p>
-      <div class="btns"><a class="btn" href="#posluhy">Послуги</a><a class="btn ghost" href="#kontakt">Обговорити запит</a></div>
+      <div class="btns"><a class="btn" href="#posluhy">Послуги</a><a class="btn ghost" href="#kontakt" data-svc="">Обговорити запит</a></div>
     </div>
     <div class="hpic">
       <div class="photo">
@@ -111,47 +111,13 @@
       <div class="lab" style="color:#fff">Контакт</div>
       <h2 class="neon">Розкажіть про свій запит</h2>
       <p>Опишіть команду, мету і терміни, а я запропоную формат: від короткої сесії до програми на кілька місяців.</p>
-      <div class="btns"><a class="btn light" href="#ask">Описати запит</a></div>
+      <div class="btns"><a class="btn light" href="#kontakt" data-svc="">Обговорити запит</a></div>
     </div>
     <div class="cbox">
       <div class="row"><span>+380 67 671 20 20</span><button class="copy" data-c="+380676712020">Копіювати</button></div>
       <div class="row"><span>Ksenia.yemshyna@gmail.com</span><button class="copy" data-c="Ksenia.yemshyna@gmail.com">Копіювати</button></div>
       <div class="socs" id="socs"></div>
     </div>
-  </div>
-
-  <div class="ask" id="ask">
-    <h2 class="askh">Як обрати гру?</h2>
-    <p class="asksub">Опишіть подію своїми словами, надиктуйте голосом або оберіть підказку, і я покажу ігри, які для цього створені. Або перегляньте <a href="igroteka/">усю Ігротеку</a>.</p>
-    <div class="askbox hud">
-      <label class="vh" for="askt">Опишіть ваш запит</label>
-      <div class="askin"><textarea id="askt" rows="3" maxlength="1500" placeholder="Наприклад: стратсесія для 20 керівників, хочемо навчитися швидко ухвалювати рішення і пояснювати їх команді"></textarea>
-        <button type="button" class="mic" id="mic" aria-pressed="false" aria-label="Надиктувати голосом" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
-      <p class="asklab">З чим до мене приходять:</p>
-      <div class="askhints" id="askhints"></div>
-      <div class="askgo"><button type="button" class="btn" id="askbtn">Підібрати ігри</button><span class="asknote" id="asknote">Опишіть подію своїми словами або оберіть підказку.</span></div>
-      <div class="askres" id="askres" aria-live="polite"></div>
-    </div>
-
-    <form class="askform hud" id="askf" novalidate>
-      <h3>Коротка анкета</h3>
-      <div class="afgames"><span class="aflab">Обрані ігри</span><div id="afgames"></div></div>
-      <div class="afgrid">
-        <label>Ім’я та прізвище *<input name="name" autocomplete="name" maxlength="80" required></label>
-        <label>Організація <small>(необов’язково)</small><input name="org" autocomplete="organization" maxlength="120"></label>
-        <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@company.com"></label>
-        <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+380"></label>
-        <label>Кількість учасників <small>(необов’язково)</small><input name="ppl" inputmode="numeric" maxlength="40" placeholder="Напр. 24"></label>
-        <label>Орієнтовна дата <small>(необов’язково)</small><select name="date"><option value="">Ще не визначилися</option><option>Цього місяця</option><option>Наступного місяця</option><option>За 2–3 місяці</option><option>Пізніше</option></select></label>
-        <label class="w">Коментар<textarea name="note" rows="3" maxlength="1500" placeholder="Мета події, формат, побажання"></textarea></label>
-        <label class="hp" aria-hidden="true">Залиште порожнім<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="ck w"><input type="checkbox" name="consent" required><span>Погоджуюся, що Ксенія Ємшина-Гоцко використає ці дані лише для відповіді на мій запит і не передаватиме їх іншим.</span></label>
-      </div>
-      <p class="afmsg" id="afmsg" role="alert"></p>
-      <button class="btn afsend" type="submit">Надіслати запит</button>
-      <p class="afnote">Достатньо email або телефону. Опис запиту з поля вище додасться до анкети.</p>
-    </form>
-    <div class="askform afok hud" id="afok" hidden><h3>Дякую, запит надіслано</h3><p id="afokp">Я відповім на вказаний контакт і запропоную формат.</p><button type="button" class="btn ghost" id="afagain">Надіслати ще один</button></div>
   </div>
 </div></section>
 </main>
@@ -164,6 +130,7 @@
 <dialog id="sd" class="sdl" aria-labelledby="sdh">
   <form id="sdf" novalidate>
     <div class="sdhd"><div><span class="lab">Обговорити</span><h2 id="sdh">Ваш запит</h2></div><button type="button" class="sdx" data-sdx aria-label="Закрити">×</button></div>
+    <div class="afgames" id="sdgames" hidden></div>
     <label class="sdlab" for="sdt">Опишіть запит текстом або голосом *</label>
     <div class="askin"><textarea id="sdt" rows="3" maxlength="1500" placeholder="Для кого подія, що має змінитися, коли й скільки людей"></textarea>
       <button type="button" class="mic" id="sdmic" aria-pressed="false" aria-label="Надиктувати голосом" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
@@ -184,6 +151,6 @@
   </form>
   <div class="sdok" id="sdok" hidden><h2>Дякую, запит надіслано</h2><p id="sdokp"></p><button type="button" class="btn" data-sdx>Закрити</button></div>
 </dialog>
-<script src="assets/main.js?v=11"></script>
+<script src="assets/main.js?v=12"></script>
 </body>
 </html>

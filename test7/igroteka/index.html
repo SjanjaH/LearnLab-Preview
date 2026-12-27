@@ -14,7 +14,7 @@
 <link rel="preload" href="../assets/fonts/NeueMachina-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/main.css">
-<link rel="stylesheet" href="igroteka.css?v=9">
+<link rel="stylesheet" href="igroteka.css?v=10">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -27,7 +27,7 @@
 <nav class="top" id="nav"><div class="wrap">
   <a class="logo" href="../"><b>learnlab<i>.digital</i></b><small>Ігротека GamEduHacking</small></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Меню"><span></span><span></span><span></span></button>
-  <div class="links" id="navlinks"><a href="../#posluhy">Послуги</a><a href="../igroteka/" aria-current="page">Ігротека</a><a href="https://cyfrobox.learnlab.digital/">Цифробокс</a><a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ</a><a href="../blog/">Блог</a><a href="../#pro-mene">Про мене</a><a class="cta" href="../#kontakt">Обговорити запит</a></div>
+  <div class="links" id="navlinks"><a href="../#posluhy">Послуги</a><a href="../igroteka/" aria-current="page">Ігротека</a><a href="https://cyfrobox.learnlab.digital/">Цифробокс</a><a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ</a><a href="../blog/">Блог</a><a href="../#pro-mene">Про мене</a><a class="cta" href="../#zapyt" data-rq="">Обговорити запит</a></div>
 </div></nav>
 <script>(()=>{const n=document.getElementById("nav"),b=n.querySelector(".burger");b.onclick=()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)};n.querySelector(".links").addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})()</script>
 
@@ -87,7 +87,7 @@
       <label>Орієнтовна кількість учасників<input name="ppl" inputmode="numeric" maxlength="40"></label>
       <label>Бажаний формат<select name="fmt"><option value="">Ще не знаю</option><option value="offline">Офлайн</option><option value="online">Онлайн</option><option value="hybrid">Гібрид</option><option value="any">Будь-який</option></select></label>
       <label class="w">Орієнтовна дата<input name="date" maxlength="60" placeholder="наприклад, середина березня"></label>
-      <label class="w">Мета заходу<textarea name="goal" rows="3" maxlength="1500" placeholder="Що має змінитися після гри?"></textarea></label>
+      <label class="w">Мета заходу <small>текстом або голосом</small><span class="rqin"><textarea name="goal" rows="3" maxlength="1500" placeholder="Що має змінитися після гри?"></textarea><button type="button" class="mic8" id="rqmic" aria-pressed="false" aria-label="Надиктувати голосом" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></span></label>
       <label class="w">Додатковий коментар<textarea name="note" rows="2" maxlength="1500"></textarea></label>
       <label class="hp" aria-hidden="true">Залиште порожнім<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="ckl w"><input type="checkbox" name="consent" required><span>Погоджуюся, що Ксенія Ємшина-Гоцко використає ці дані лише для відповіді на мій запит і не передаватиме їх іншим.</span></label>
@@ -105,6 +105,6 @@
   <span class="flinks"><a href="../blog/">Блог</a> · <a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ ↗</a> · <a href="https://cyfrobox.learnlab.digital/">Цифробокс ↗</a></span>
 </footer>
 <script src="../assets/md.js"></script>
-<script src="igroteka.js?v=9"></script>
+<script src="igroteka.js?v=10"></script>
 </body>
 </html>

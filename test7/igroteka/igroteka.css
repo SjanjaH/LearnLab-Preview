@@ -302,3 +302,10 @@ body:has(#favpill:not([hidden])) footer{padding-bottom:84px}
   .favtools .btn{flex:1 1 100%;justify-content:center}}
 body:has(#favpill:not([hidden])) .toast8{bottom:84px}
 .rmore8{margin:12px 0 0;font:700 15px var(--fm)}#rm-f,#rm-m,#rm-a{margin-top:16px}
+.rqin{display:flex;gap:10px;align-items:flex-start}.rqin textarea{flex:1}
+.mic8{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--tealD);display:grid;place-items:center;cursor:pointer;position:relative}
+.mic8 svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.mic8[aria-pressed="true"]{background:var(--or)}.mic8[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--or);animation:micp8 1.2s ease-out infinite}
+@keyframes micp8{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+.mic8:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.mic8[aria-pressed="true"]::after{animation:none}}
