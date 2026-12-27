@@ -118,7 +118,7 @@ function renderGame(id){const g=PREVIEW&&PREVIEW.id===id?PREVIEW:ALL.find(x=>x.i
     vemb?`<div class="video wide"><iframe src="${vemb}" title="Відеопрезентація: ${esc(g.n)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:(okUrl(g.vpres)?`<a class="pres" href="${esc(g.vpres)}" target="_blank" rel="noopener"><b>Відеопрезентація</b><span>Дивитися ↗</span></a>`:"")].join("");
   const S=[
     sec("when","Коли варто обрати цю гру",(g.when||[]).filter(Boolean).length?`<ul class="whens">${g.when.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""),
-    sec("about","Про гру",[g.d?`<div class="txt">${md(g.d)}</div>`:"",g.goal?`<div class="goalbox"><b>Мета</b>${md(g.goal)}</div>`:"",sub("Особливості",g.feat?`<div class="txt">${md(g.feat)}</div>`:"")].join("")),
+    sec("about","Про гру",[g.d?(String(g.d).length>900?`<div class="txt clamp" id="dtxt">${md(g.d)}</div><button type="button" class="linkbtn more7" data-more="dtxt" aria-expanded="false">Читати повністю</button>`:`<div class="txt">${md(g.d)}</div>`):"",g.goal?`<div class="goalbox"><b>Мета</b>${md(g.goal)}</div>`:"",sub("Особливості",g.feat?`<div class="txt">${md(g.feat)}</div>`:"")].join("")),
     sec("world","Ігровий світ",world.length?`<div class="world">${world.map(([t,x])=>`<div><h3>${t}</h3><div class="txt">${md(x)}</div></div>`).join("")}</div>`:"","dark"),
     sec("out","Що отримають учасники",[sub("Компетентності, які розвиває",(g.comp||[]).length?`<div class="tagl">${g.comp.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""),sub("Навчальні результати",li(g.lr)),sub("Практичні результати",li(g.pr))].join("")),
     sec("how","Як відбувається гра",[sub("Основні етапи",g.stages?`<div class="txt">${md(g.stages)}</div>`:""),sub("Принципи взаємодії",g.inter?`<div class="txt">${md(g.inter)}</div>`:""),sub("Ключові механіки",g.mech?`<div class="txt">${md(g.mech)}</div>`:""),sub("Рефлексія та дебрифінг",g.debrief?`<div class="txt">${md(g.debrief)}</div>`:"")].join("")),
@@ -133,7 +133,7 @@ function renderGame(id){const g=PREVIEW&&PREVIEW.id===id?PREVIEW:ALL.find(x=>x.i
     ["Умови проведення",g.cond],["Авторство",g.author],["Моя роль",g.role],["Права й доступність",g.rights]].filter(x=>String(x[1]||"").trim());
   const toc=[["when","Коли обрати"],["about","Про гру"],["world","Ігровий світ"],["out","Результати"],["how","Як відбувається"],["use","Використання"],["who","Для кого"],["live","Наживо"],["pres","Презентація"],["org","Умови"]].filter(([k],i)=>k==="org"?org.length:S[i]);
   const rel=ALL.filter(x=>x.id!==g.id&&(x.th||[]).some(c=>(g.th||[]).includes(c))).concat(ALL.filter(x=>x.id!==g.id)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);
-  $("game").innerHTML=`${PREVIEW&&PREVIEW.id===id?`<div class="prevbar">Попередній перегляд: зміни ще не збережені. Закрийте вкладку, щоб повернутися до адмінки.</div>`:""}
+  $("game").innerHTML=`${g.demo?`<div class="prevbar">${esc(g.demo)}</div>`:""}${PREVIEW&&PREVIEW.id===id?`<div class="prevbar">Попередній перегляд: зміни ще не збережені. Закрийте вкладку, щоб повернутися до адмінки.</div>`:""}
   <header class="ghead grad ${GR[h%3]}"><svg class="circuit t"><use href="#circ"/></svg><div class="wrap">
     <div><div class="crumbs"><a href="#katalog">Ігротека</a><span>/</span><span>${esc(TYPES[g.type]||"Продукти")}</span></div>
       <div class="lab">${esc(g.k||TYPE1[g.type]||"")}${flags.length?` · ${flags.map(f=>esc(f[1])).join(" · ")}`:""}</div>
@@ -163,7 +163,8 @@ function route(){const h=decodeURIComponent(location.hash.slice(1)),isG=h.starts
 window.addEventListener("hashchange",route);
 
 const refilter=()=>renderList(true);
-document.addEventListener("click",e=>{const t=e.target.closest("[data-f],[data-rm],[data-goth],[data-ph],[data-lb],[data-lbx],#reset,#more");if(!t)return;
+document.addEventListener("click",e=>{const mo=e.target.closest("[data-more]");if(mo){const x=$(mo.dataset.more),open=x.classList.toggle("open");mo.setAttribute("aria-expanded",open);mo.textContent=open?"Згорнути":"Читати повністю";if(!open)x.scrollIntoView({block:"nearest"});return}
+  const t=e.target.closest("[data-f],[data-rm],[data-goth],[data-ph],[data-lb],[data-lbx],#reset,#more");if(!t)return;
   if(t.id==="reset"){F={...F0};$("q").value="";refilter();return}
   if(t.id==="more"){const o=$("fx").hidden;$("fx").hidden=!o;t.setAttribute("aria-expanded",o);return}
   if(t.dataset.f){const k=t.dataset.f,v=t.dataset.v;F[k]=F[k]===v?"":v;refilter();return}
