@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NeueMachina-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/brand.css">
-<link rel="stylesheet" href="assets/main.css?v=10">
+<link rel="stylesheet" href="assets/main.css?v=11">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -161,6 +161,29 @@
   <span class="flinks"><a href="igroteka/">Ігротека</a> · <a href="blog/">Блог</a> · <a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ ↗</a> · <a href="https://cyfrobox.learnlab.digital/">Цифробокс ↗</a></span>
 </footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/main.js?v=10"></script>
+<dialog id="sd" class="sdl" aria-labelledby="sdh">
+  <form id="sdf" novalidate>
+    <div class="sdhd"><div><span class="lab">Обговорити</span><h2 id="sdh">Ваш запит</h2></div><button type="button" class="sdx" data-sdx aria-label="Закрити">×</button></div>
+    <label class="sdlab" for="sdt">Опишіть запит текстом або голосом *</label>
+    <div class="askin"><textarea id="sdt" rows="3" maxlength="1500" placeholder="Для кого подія, що має змінитися, коли й скільки людей"></textarea>
+      <button type="button" class="mic" id="sdmic" aria-pressed="false" aria-label="Надиктувати голосом" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
+    <p class="asknote" id="sdnote"></p>
+    <div class="afgrid">
+      <label>Ім’я та прізвище *<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Організація <small>(необов’язково)</small><input name="org" autocomplete="organization" maxlength="120"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@company.com"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+380"></label>
+      <label>Кількість учасників <small>(необов’язково)</small><input name="ppl" inputmode="numeric" maxlength="40" placeholder="Напр. 24"></label>
+      <label>Орієнтовна дата <small>(необов’язково)</small><select name="date"><option value="">Ще не визначилися</option><option>Цього місяця</option><option>Наступного місяця</option><option>За 2–3 місяці</option><option>Пізніше</option></select></label>
+      <label class="hp" aria-hidden="true">Залиште порожнім<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="ck w"><input type="checkbox" name="consent" required><span>Погоджуюся, що Ксенія Ємшина-Гоцко використає ці дані лише для відповіді на мій запит і не передаватиме їх іншим.</span></label>
+    </div>
+    <p class="afmsg" id="sdmsg" role="alert"></p>
+    <button class="btn afsend" type="submit">Надіслати запит</button>
+    <p class="afnote">Достатньо email або телефону.</p>
+  </form>
+  <div class="sdok" id="sdok" hidden><h2>Дякую, запит надіслано</h2><p id="sdokp"></p><button type="button" class="btn" data-sdx>Закрити</button></div>
+</dialog>
+<script src="assets/main.js?v=11"></script>
 </body>
 </html>
