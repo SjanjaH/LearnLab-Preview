@@ -107,10 +107,10 @@ profil(){const p=D.profile||{};
 
 katalog(){
   if(editing!==null)return itemEditor();
-  const fl=[["all","Усі"],["main","На головній"],["nk","У (НЕ)КОРПОРАТИВ"],["game","Ігри"],["deck","Колоди"],["solution","Готові рішення"],["chk","Уточнити числа"],["hid","Приховані"]];
-  const list=sorted("items").filter(r=>(!q||(r.n+" "+r.k+" "+r.d).toLowerCase().includes(q))&&(filter==="all"||(filter==="main"&&r.main)||(filter==="nk"&&(r.f||[]).length)||(filter==="hid"&&r.hidden)||(filter==="chk"&&(r.nchk||[]).length)||r.type===filter));
+  const fl=[["all","Усі"],["main","На головній"],["nk","У (НЕ)КОРПОРАТИВ"],["game","Ігри"],["deck","Колоди"],["solution","Готові рішення"],["chk","Уточнити числа"],["todo","Є нотатки"],["hid","Приховані"]];
+  const list=sorted("items").filter(r=>(!q||(r.n+" "+r.k+" "+r.d).toLowerCase().includes(q))&&(filter==="all"||(filter==="main"&&r.main)||(filter==="nk"&&(r.f||[]).length)||(filter==="hid"&&r.hidden)||(filter==="chk"&&(r.nchk||[]).length)||(filter==="todo"&&r.todo)||r.type===filter));
   P(head("Каталог","Ігри, колоди, готові рішення та кейси. Усе, крім кейсів і прихованого, показується в Ігротеці GamEduHacking на learnlab.digital/igroteka. Тематики й аудиторії обираються з готового переліку: саме за ними працюють фільтри Ігротеки. Позначка «заповнити деталі» означає, що бракує мети чи аудиторії.",`<button class="btn" data-new>+ Додати</button>`)+
-  listTools("Пошук за назвою чи описом",fl)+`<div class="list">${list.map(r=>rowHtml("items",r,r.n,`<span class="badge">${TYPES[r.type]||"Гра"}</span>${(r.nchk||[]).length?`<span class="badge g">уточнити ${r.nchk.includes("dur")&&r.nchk.includes("ppl")?"тривалість і учасників":r.nchk.includes("dur")?"тривалість":"учасників"}</span>`:""}${r.main?`<span class="badge o">на головній</span>`:""}${(r.f||[]).length?`<span class="badge o">(НЕ)КОРПОРАТИВ: ${(r.f||[]).length}</span>`:""}${r.st==="dev"?`<span class="badge g">у розробці</span>`:""}${(r.th||[]).map(t=>`<span class="badge">${esc(TAX.th[t]||t)}</span>`).join("")}${r.type!=="case"&&!(r.th||[]).length?`<span class="badge g">обрати тематику</span>`:""}${r.type!=="case"&&!(r.goal&&(r.ag||[]).length)?`<span class="badge g">заповнити деталі</span>`:""}${r.hidden?`<span class="badge g">приховано</span>`:""}`)).join("")||`<div class="empty">Нічого не знайдено.</div>`}</div>`)},
+  listTools("Пошук за назвою чи описом",fl)+`<div class="list">${list.map(r=>rowHtml("items",r,r.n,`<span class="badge">${TYPES[r.type]||"Гра"}</span>${r.todo?`<span class="badge o">перевірити</span>`:""}${(r.nchk||[]).length?`<span class="badge g">уточнити ${r.nchk.includes("dur")&&r.nchk.includes("ppl")?"тривалість і учасників":r.nchk.includes("dur")?"тривалість":"учасників"}</span>`:""}${r.main?`<span class="badge o">на головній</span>`:""}${(r.f||[]).length?`<span class="badge o">(НЕ)КОРПОРАТИВ: ${(r.f||[]).length}</span>`:""}${r.st==="dev"?`<span class="badge g">у розробці</span>`:""}${(r.th||[]).map(t=>`<span class="badge">${esc(TAX.th[t]||t)}</span>`).join("")}${r.type!=="case"&&!(r.th||[]).length?`<span class="badge g">обрати тематику</span>`:""}${r.type!=="case"&&!(r.goal&&(r.ag||[]).length)?`<span class="badge g">заповнити деталі</span>`:""}${r.hidden?`<span class="badge g">приховано</span>`:""}`)).join("")||`<div class="empty">Нічого не знайдено.</div>`}</div>`)},
 
 cyfrobox(){
   if(editing!==null)return cyfroEditor();
@@ -147,10 +147,11 @@ halereya(){const items=sorted("items"),opts=g=>`<option value="">Без прив
 kopiya(){
   P(head("Резервна копія","Збережіть копію всіх даних сайту (тексти, каталог, Цифробокс, послуги, галерея). Самі фото лежать у папці api/uploads на хостингу: їх варто зберігати окремо через Файловий менеджер.")+
   `<div class="hud ed"><h2>Експорт</h2><div class="btns"><button class="btn" id="dl">Завантажити файл</button><button class="btn ghost" id="cp">Копіювати JSON</button></div>
-  <div class="sep"></div><h2>Відновлення</h2><p class="hint">Вставте JSON з експорту. Усі поточні дані буде замінено.</p>
+  <div class="sep"></div><h2>Відновлення</h2><p class="hint">Виберіть файл копії або вставте JSON. Усі поточні дані буде замінено.</p><label class="btn ghost mdfile" style="margin-bottom:10px">Вибрати файл копії<input type="file" id="rf" accept="application/json,.json"></label>
   <textarea id="rj" style="width:100%;min-height:160px;font:13px/1.4 monospace;padding:10px;border:1px solid var(--line)"></textarea>
   <div class="btns" style="margin-top:10px"><button class="btn" id="rs">Відновити з копії</button></div><div class="msg" id="msg"></div></div>`);
   const json=()=>JSON.stringify(D,null,1);
+  $("rf").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("rj").value=await f.text();$("msg").textContent=`Файл «${f.name}» вставлено. Натисніть «Відновити з копії».`};
   $("dl").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json()],{type:"application/json"}));a.download="learnlab-backup-"+new Date().toLocaleDateString("uk-UA").replace(/\./g,"-")+".json";document.body.append(a);a.click();a.remove()}catch(e){toast("Скористайтеся кнопкою «Копіювати JSON»")}};
   $("cp").onclick=()=>navigator.clipboard.writeText(json()).then(()=>toast("Скопійовано"),()=>toast("Не вдалося скопіювати"));
   let armed=false;$("rs").onclick=async()=>{const m=$("msg");let data;try{data=JSON.parse($("rj").value)}catch(e){m.textContent="Це не схоже на JSON з експорту.";return}
@@ -181,6 +182,7 @@ function itemEditor(){const blank={n:"",k:"",type:"game",st:"ready",flags:[],s:"
   <div class="itabs" role="tablist" aria-label="Розділи картки">${ISECS.map(([k,l],i)=>`<button type="button" role="tab" data-sec="${k}" aria-selected="${i===0}">${l}</button>`).join("")}</div>
 
   <div class="isec" data-pane="main">
+    <label class="todo7">Нотатки для себе <small>Видно лише в адмінці, на сайт не потрапляють. Коли все перевірено, очистіть поле.</small><textarea name="todo" maxlength="1500" style="min-height:${r.todo?110:56}px">${esc(r.todo||"")}</textarea></label>
     <label>Назва<input type="text" name="n" maxlength="120" value="${esc(r.n)}" placeholder="«Назва»"></label>
     <div class="two"><label>Тип<select name="type">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}"${r.type===k?" selected":""}>${l}</option>`).join("")}</select></label>
     <label>Підпис над назвою <small>Напр.: Бізнес-гра, Колода карток</small><input type="text" name="k" maxlength="80" value="${esc(r.k)}"></label></div>
@@ -297,7 +299,7 @@ function itemEditor(){const blank={n:"",k:"",type:"game",st:"ready",flags:[],s:"
       dur,ppl,dmin,dmax:Math.max(dmax,dmax?dmin:0),pmin,pmax,nchk,fmt,scale:f.scale.checked,custom:f.custom.checked,cond:f.cond.value.trim(),
       uses:[...f.querySelectorAll("[name=use]:checked")].map(x=>({u:x.value,c:(f.querySelector(`[data-usec="${x.value}"]`)||{}).value||""})),adapt:f.adapt.value.trim(),
       img:f.img.value,img_o:f.img_o.value,imgs:gal("imgs"),props:gal("props"),promo:gal("promo"),video:f.video.value.trim(),vpres:f.vpres.value.trim(),pres:f.pres.value.trim(),pdf:f.pdf.value,link:f.link.value.trim(),
-      author:f.author.value.trim(),role:f.role.value.trim(),rights:f.rights.value.trim(),
+      author:f.author.value.trim(),role:f.role.value.trim(),rights:f.rights.value.trim(),todo:f.todo.value.trim(),
       p:pp||r.p||"",main:f.main.checked,w:[...f.querySelectorAll("[name=w]:checked")].map(x=>x.value),f:[...f.querySelectorAll("[name=f]:checked")].map(x=>x.value),o:+f.o.value||999,hidden:f.hidden.checked}};
   const check=d=>["link","video","vpres","pres"].some(k=>d[k]&&!/^https:\/\//i.test(d[k]))?"Посилання мають починатися з https://":(d.dmin&&d.dmax&&d.dmin>d.dmax)||(d.pmin&&d.pmax&&d.pmin>d.pmax)?"«Від» не може бути більше за «до».":"";
   $("pview").onclick=()=>{const el=form.elements,f=new Proxy(form,{get:(t,k)=>k==="querySelectorAll"||k==="querySelector"?t[k].bind(t):el[k]});

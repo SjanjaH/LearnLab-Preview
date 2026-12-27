@@ -216,3 +216,4 @@
 .thdd{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px!important}
 .thdd .chip{font-size:13px;min-height:30px;padding:4px 10px;text-decoration:none}
 .facts2 .chk{display:block;font:500 11px var(--fm);color:var(--or)}
+.world>div:only-child{grid-column:1/-1}

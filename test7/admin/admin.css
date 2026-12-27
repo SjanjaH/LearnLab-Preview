@@ -108,3 +108,5 @@ body{background:var(--bg)}
 .taxr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px;align-items:center}
 .taxr .hint{font-size:12px;white-space:nowrap}
 @media(max-width:600px){.taxr{grid-template-columns:1fr auto auto auto}.taxr .hint{grid-column:1/-1;order:5}}
+
+.todo7 textarea{background:#FFF7E8;border-color:#E8B46A}
