@@ -51,10 +51,16 @@ function renderReviews(list,items){if(!list.length)return;$("vidhuky").hidden=fa
 function renderPosts(list){if(!list.length)return;$("blog").hidden=false;
   $("posts").innerHTML=list.slice(0,3).map(p=>{const h=hsh(p.id),ex=p.ex||(()=>{const t=String(p.body||"").replace(/!\[[^\]]*\]\([^)]*\)/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[#*>]/g,"").replace(/\s+/g," ").trim();return t.length>160?t.slice(0,160).replace(/\s\S*$/,"")+"…":t})();
     return`<a class="fcard hud" href="blog/#p-${encodeURIComponent(p.id)}">${okImg(p.img)?`<div class="fpic">${FR(IMG+p.img)}</div>`:`<div class="fpic grad ${GR[h%3]}"><img class="ch" src="assets/img/${CH[h%CH.length]}.webp" alt="" loading="lazy"></div>`}<div class="fbd"><span class="fdate">${fdate(p.date)}</span><b>${esc(p.t)}</b><p>${esc(ex)}</p><span class="fgo">Читати →</span></div></a>`}).join("")}
-const shortOf=t=>t.s||String(t.d||"").split(/(?<=[.!?])\s/)[0]||"";
+/* ті самі опис і умови, що й у каталозі Ігротеки */
+const shortOf=t=>t.s||String(t.d||"").replace(/[#*>]/g,"").split(/(?<=[.!?])\s/)[0]||"";
+const hrs=m=>{const h=m/60;return Number.isInteger(h)?h:h.toFixed(1).replace(".",",")};
+function durText(g){if(g.dur)return g.dur;if(!g.dmin&&!g.dmax)return "";const a=g.dmin||g.dmax,b=g.dmax||g.dmin,f=m=>m<60?`${m} хв`:`${hrs(m)} год`;
+  return a===b?f(a):(a<60&&b>=60?`${f(a)} – ${f(b)}`:(a<60?`${a}–${b} хв`:`${hrs(a)}–${hrs(b)} год`))}
+function pplText(g){if(g.ppl)return g.ppl;const a=g.pmin,b=g.pmax;if(!a&&!b)return "";if(a&&b)return a===b?`${a} учасників`:`${a}–${b} учасників`;return a?`від ${a} учасників`:`до ${b} учасників`}
+const FMTN={offline:"Офлайн",online:"Онлайн",hybrid:"Гібрид"},fmtText=g=>(g.fmt||[]).map(f=>FMTN[f]).filter(Boolean).join(" / ");
 function renderTools(list){$("tools").innerHTML=list.slice(0,6).map(t=>{const id=t.id||"",h=hsh(id||t.n);
   const pic=okImg(t.img)?`<div class="fpic">${FR(IMG+t.img)}</div>`:`<div class="fpic grad ${GR[h%3]}"><img class="ch" src="assets/img/${CH[h%CH.length]}.webp" alt="" loading="lazy"></div>`;
-  const meta=[t.dur,t.ppl].filter(Boolean).map(esc).join(" · ");
+  const meta=[durText(t),pplText(t),fmtText(t)].filter(Boolean).map(esc).join(" · ");
   return`<a class="fcard hud" href="igroteka/${id?"#g-"+encodeURIComponent(id):""}">${pic}<div class="fbd"><span class="ftype">${esc(t.k||TYPEN[t.type]||"")}</span><b>${esc(t.n)}</b><p>${esc(shortOf(t))}</p>${meta?`<span class="fmeta">${meta}</span>`:""}<span class="fgo">Детальніше →</span></div></a>`}).join("")}
 renderServices(SERVICES.map(s=>({...s,ic:s.img})));renderTools(TOOLS.map(t=>({...t,s:t.d})));
 $("whom").innerHTML=WHOM.map(w=>`<span>${w}</span>`).join("");

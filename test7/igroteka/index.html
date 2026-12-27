@@ -14,7 +14,7 @@
 <link rel="preload" href="../assets/fonts/NeueMachina-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/main.css">
-<link rel="stylesheet" href="igroteka.css">
+<link rel="stylesheet" href="igroteka.css?v=8">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -40,6 +40,7 @@
         <div class="lab">GamEduHacking · каталог продуктів</div>
         <h1 class="neon">Ігротека</h1>
         <p class="sub">Ігри, колоди та готові рішення для навчання, команд і змін</p>
+        <div class="btns ih8"><a class="btn" href="#pidbir">Підібрати гру</a><a class="btn ghost" href="#obrane">Моя добірка <b class="favn" hidden></b></a></div>
       </div>
       <div class="ichrome" aria-hidden="true"><img src="../assets/img/dice.webp" alt="" class="a"><img src="../assets/img/rubik.webp" alt="" class="b"><img src="../assets/img/sparkles.webp" alt="" class="c"></div>
     </div>
@@ -67,7 +68,35 @@
 </section>
 
 <section data-view="game"><div id="game"></div></section>
+<section data-view="fav"><div id="fav"></div></section>
+<section data-view="cmp"><div id="cmp"></div></section>
+<section data-view="pick"><div id="pick"></div></section>
 </main>
+
+<a class="favpill" id="favpill" href="#obrane" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.7-7.6-10.4A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.6 2.5c0 5.7-7.6 10.4-7.6 10.4z"/></svg>Моя добірка <b class="favn"></b></a>
+<div class="toast8" id="toast8" role="status" aria-live="polite"></div>
+
+<dialog id="rq" class="rqdl" aria-labelledby="rqh">
+  <form id="rqf" novalidate>
+    <div class="rqhd"><h2 id="rqh">Обговорити проведення</h2><button type="button" class="rqx" data-rqx aria-label="Закрити">×</button></div>
+    <div class="rqgames" id="rqgames"></div>
+    <div class="rqgrid">
+      <label>Ім’я *<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Організація <small>необов’язково</small><input name="org" autocomplete="organization" maxlength="120"></label>
+      <label class="w">Email або телефон *<input name="contact" autocomplete="email" maxlength="120" required></label>
+      <label>Орієнтовна кількість учасників<input name="ppl" inputmode="numeric" maxlength="40"></label>
+      <label>Бажаний формат<select name="fmt"><option value="">Ще не знаю</option><option value="offline">Офлайн</option><option value="online">Онлайн</option><option value="hybrid">Гібрид</option><option value="any">Будь-який</option></select></label>
+      <label class="w">Орієнтовна дата<input name="date" maxlength="60" placeholder="наприклад, середина березня"></label>
+      <label class="w">Мета заходу<textarea name="goal" rows="3" maxlength="1500" placeholder="Що має змінитися після гри?"></textarea></label>
+      <label class="w">Додатковий коментар<textarea name="note" rows="2" maxlength="1500"></textarea></label>
+      <label class="hp" aria-hidden="true">Залиште порожнім<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="ckl w"><input type="checkbox" name="consent" required><span>Погоджуюся, що Ксенія Ємшина-Гоцко використає ці дані лише для відповіді на мій запит і не передаватиме їх іншим.</span></label>
+    </div>
+    <p class="rqmsg" id="rqmsg" role="alert"></p>
+    <div class="rqbtns"><button class="btn" type="submit">Надіслати запит</button><a class="linkbtn" id="rqmail" href="mailto:ksenia.yemshyna@gmail.com,info@learnlab.digital">або напишіть на пошту</a></div>
+  </form>
+  <div class="rqok" id="rqok" hidden><h2>Дякую, запит надіслано</h2><p id="rqokp"></p><button type="button" class="btn" data-rqx>Закрити</button></div>
+</dialog>
 
 <dialog id="lb" aria-label="Перегляд фото"><img id="lbimg" alt=""><div class="lbb"><button class="eb" data-lb="-1">← Попереднє</button><span id="lbn"></span><button class="eb" data-lb="1">Наступне →</button><button class="eb" data-lbx>Закрити</button></div></dialog>
 
@@ -76,6 +105,6 @@
   <span class="flinks"><a href="../blog/">Блог</a> · <a href="https://nekorporatyv.learnlab.digital/">(НЕ)КОРПОРАТИВ ↗</a> · <a href="https://cyfrobox.learnlab.digital/">Цифробокс ↗</a></span>
 </footer>
 <script src="../assets/md.js"></script>
-<script src="igroteka.js"></script>
+<script src="igroteka.js?v=8"></script>
 </body>
 </html>

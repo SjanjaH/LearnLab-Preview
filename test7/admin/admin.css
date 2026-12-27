@@ -110,3 +110,11 @@ body{background:var(--bg)}
 @media(max-width:600px){.taxr{grid-template-columns:1fr auto auto auto}.taxr .hint{grid-column:1/-1;order:5}}
 
 .todo7 textarea{background:#FFF7E8;border-color:#E8B46A}
+/* запити (оновлення 8) */
+.rqn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--or);color:#fff;font:700 12px var(--fm);vertical-align:2px}
+.rqn[hidden]{display:none}
+.rqi{background:var(--card);padding:18px 20px;margin:0 0 14px;border:1px solid var(--line)}.rqi.done{opacity:.7}
+.rqt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.rqt b{font:800 18px var(--fd)}.rqt span{margin-left:auto;color:var(--mute);font-size:13px}
+.rqc{margin:6px 0 10px;font-size:15px}.rqi dl{display:grid;gap:6px;margin:0 0 12px}.rqi dl div{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.rqi dt{font:700 12px var(--fm);text-transform:uppercase;color:var(--teal);padding-top:3px}.rqi dd{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:600px){.rqi dl div{grid-template-columns:1fr;gap:2px}.rqt span{margin-left:0;width:100%}}

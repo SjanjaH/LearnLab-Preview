@@ -18,6 +18,7 @@ const fmtName=Object.fromEntries(FMTS.flatMap(d=>d.f));
 const ERR={auth:"Сеанс завершився, увійдіть знову.",csrf:"Сеанс завершився, оновіть сторінку.",bad_image:"Такий файл не підходить: потрібні JPG, PNG, WebP або PDF.",too_large:"Файл завеликий (до 10 МБ).",required_n:"Вкажіть назву.",required_t:"Вкажіть назву послуги.",bad_password:"Невірний пароль.",locked:"Забагато спроб. Спробуйте за 15 хвилин.",weak_password:"Пароль має містити щонайменше 10 символів.",already_setup:"Пароль уже задано.",quota:"Забагато записів у розділі.",required_text:"Впишіть текст відгуку.",bad_zip:"Не вдалося розпакувати архів."};
 const errText=e=>ERR[e&&e.code]||"Не вдалося зберегти. Спробуйте ще раз.";
 
+let RQ=[];
 let D={profile:{},items:{},cyfro:{},services:{},gallery:{},reviews:{},posts:{}},csrf="",demo=false,tab="profil",newKind="article",draft=null,editing=null,q="",filter="all";
 
 /* ---------- data layer ---------- */
@@ -26,7 +27,7 @@ async function post(a,body){
   const r=await fetch(API+"?a="+a,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF":csrf},body:JSON.stringify(body||{})});
   const j=await r.json().catch(()=>({ok:false,error:"bad_response"}));
   if(!j.ok)throw Object.assign(new Error(j.error),{code:j.error});
-  if(j.data){D=norm(j.data);csrf=j.csrf||csrf}if(j.tax)TAX=j.tax;return j}
+  if(j.data){D=norm(j.data);csrf=j.csrf||csrf}if(j.tax)TAX=j.tax;if(Array.isArray(j.requests)){RQ=j.requests;rqBadge()}return j}
 async function upload(file){
   const isPdf=file.type==="application/pdf",b=isPdf?file:await shrink(file);
   if(demo)return URL.createObjectURL(b);
@@ -39,6 +40,8 @@ function demoPost(a,{col,id,data}={}){
   if(a==="delete"){delete D[col][id];return{ok:true}}
   if(a==="profile"){D.profile={...data};return{ok:true}}
   if(a==="restore"){D=norm(data);return{ok:true}}
+  if(a==="rq_set"){RQ=RQ.map(r=>r.id===id?{...r,st:arguments[1].st}:r);rqBadge();return{ok:true}}
+  if(a==="rq_del"){RQ=RQ.filter(r=>r.id!==id);rqBadge();return{ok:true}}
   return{ok:true}}
 const norm=d=>{const o={profile:{},items:{},cyfro:{},services:{},gallery:{},reviews:{},posts:{}};for(const k in o)if(d&&d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))o[k]=d[k];return o};
 async function shrink(file,max=1800){
@@ -63,7 +66,7 @@ const nextO=col=>Object.values(D[col]).reduce((m,r)=>Math.max(m,r.o||0),0)+10;
 /* ---------- start ---------- */
 async function start(){
   try{const r=await fetch(API+"?a=admin",{credentials:"same-origin",cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;
-    D=norm(j.data);if(j.tax)TAX=j.tax;csrf=j.csrf||"";if(j.auth)return showApp();showLogin(j.needsSetup)}
+    D=norm(j.data);if(j.tax)TAX=j.tax;RQ=Array.isArray(j.requests)?j.requests:[];csrf=j.csrf||"";if(j.auth)return showApp();showLogin(j.needsSetup)}
   catch(e){demo=true;$("demo").hidden=false;
     for(const u of["../api/state-admin.json","defaults.json"]){try{const r=await fetch(u);if(r.ok){const x=await r.json();D=norm(x);if(x.tax)TAX=x.tax;break}}catch(e){}}
     showApp()}}
@@ -76,7 +79,8 @@ function showLogin(setup){$("app").hidden=true;$("logout").hidden=true;const L=$
   $("lform").onsubmit=async e=>{e.preventDefault();const f=e.target,pw=f.elements.pw.value,m=$("lmsg");
     if(setup){if(pw.length<10){m.textContent=ERR.weak_password;return}if(pw!==f.elements.pw2.value){m.textContent="Паролі не збігаються.";return}}
     try{await post(setup?"setup":"login",{password:pw});await start()}catch(er){m.textContent=ERR[er.code]||"Не вдалося увійти."}}}
-function showApp(){$("login").hidden=true;$("app").hidden=false;$("logout").hidden=demo;route()}
+function showApp(){$("login").hidden=true;$("app").hidden=false;$("logout").hidden=demo;rqBadge();route()}
+function rqBadge(){const n=RQ.filter(r=>r.st!=="done").length,b=$("rqn");if(b){b.textContent=n;b.hidden=!n}}
 $("logout").onclick=async()=>{try{await post("logout")}catch(e){}location.reload()};
 
 /* ---------- views ---------- */
@@ -92,6 +96,21 @@ function listTools(placeholder,filters){return`<div class="tools"><input type="s
 
 const VIEWS={
 kategorii(){taxView()},
+zapyty(){const FM={offline:"Офлайн",online:"Онлайн",hybrid:"Гібрид",any:"Будь-який"},n=RQ.filter(r=>r.st!=="done").length;
+  const dt=ts=>new Date(ts*1000).toLocaleString("uk-UA",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+  const link=c=>/@/.test(c)?`<a href="mailto:${esc(c)}">${esc(c)}</a>`:`<a href="tel:${esc(c.replace(/[^\d+]/g,""))}">${esc(c)}</a>`;
+  const list=RQ.filter(r=>filter==="all"||(filter==="new"?r.st!=="done":r.st==="done"));
+  P(head("Запити","Заявки з форми «Обговорити проведення» в Ігротеці. Кожна заявка також приходить листом на ksenia.yemshyna@gmail.com та info@learnlab.digital. Перший лист перевірте в папці «Спам» і позначте «Не спам».")+
+  `<div class="tools">${[["all","Усі"],["new","Нові"],["done","Опрацьовані"]].map(([k,l])=>`<button class="chip${filter===k?" on":""}" data-filter="${k}">${l}</button>`).join("")}</div>
+  ${list.length?list.map(r=>`<div class="rqi hud${r.st==="done"?" done":""}"><div class="rqt"><b>${esc(r.name)}</b>${r.org?` · ${esc(r.org)}`:""}<span>${dt(r.ts)}</span></div>
+    <div class="rqc">${link(r.contact||"")}${r.st!=="done"?` <span class="badge o">новий</span>`:""}${r.nomail?` <span class="badge o">лист не відправився, лише тут</span>`:""}</div>
+    <dl>${[["Ігри",Object.values(r.games||{}).join(", ")],["Учасників",r.ppl],["Формат",FM[r.fmt]||""],["Дата",r.date],["Мета",r.goal],["Коментар",r.note]].filter(x=>x[1]).map(([t,v])=>`<div><dt>${t}</dt><dd>${esc(v).replace(/\n/g,"<br>")}</dd></div>`).join("")}</dl>
+    <div class="btns"><button class="eb" data-rqst="${esc(r.id)}" data-v="${r.st==="done"?"new":"done"}">${r.st==="done"?"Повернути в нові":"Позначити опрацьованим"}</button><button class="eb del" data-rqdel="${esc(r.id)}">Видалити</button></div></div>`).join("")
+    :`<div class="empty">${RQ.length?"У цьому фільтрі запитів немає.":"Запитів поки немає. Щойно хтось заповнить форму в Ігротеці, заявка з’явиться тут."}</div>`}`);
+  document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;VIEWS.zapyty()});
+  document.querySelectorAll("[data-rqst]").forEach(b=>b.onclick=async()=>{try{await post("rq_set",{id:b.dataset.rqst,st:b.dataset.v});VIEWS.zapyty()}catch(e){toast(errText(e))}});
+  document.querySelectorAll("[data-rqdel]").forEach(b=>b.onclick=async()=>{if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Точно видалити?";return}
+    try{await post("rq_del",{id:b.dataset.rqdel});VIEWS.zapyty();toast("Запит видалено")}catch(e){toast(errText(e))}})},
 profil(){const p=D.profile||{};
   P(head("Профіль","Фото, біографія та соцмережі показуються на головній learnlab.digital і в розділі «Контакт» на (НЕ)КОРПОРАТИВ.")+
   `<form class="form hud ed" id="pf" novalidate>${imgField("photo",p.photo,"Портретне фото для головної. JPG, PNG або WebP.")}
