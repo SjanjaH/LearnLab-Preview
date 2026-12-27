@@ -110,18 +110,17 @@ function renderGame(id){const g=PREVIEW&&PREVIEW.id===id?PREVIEW:ALL.find(x=>x.i
   const revs=REV.filter(r=>r.g===g.id),emb=vidEmbed(g.video),vemb=vidEmbed(g.vpres);
   const subject=encodeURIComponent("Запит: "+g.n),body=encodeURIComponent(`Вітаю! Хочу обговорити проведення «${g.n}».\n\nОрієнтовна кількість учасників:\nБажаний формат:\nОрієнтовна дата:\nМета заходу:\n`);
   const mail=`mailto:${MAIL}?subject=${subject}&body=${body}`;
-  const world=[["Сюжет",g.wplot],["Легенда",g.wleg],["Сетинг",g.wset],["Ролі учасників",g.wrole],["Атмосфера",g.watmo]].filter(x=>String(x[1]||"").trim());
+  const world=[["Легенда",g.wleg],["Сетинг",g.wset]].filter(x=>String(x[1]||"").trim());
   const uses=(g.uses||[]).filter(u=>TAX.use&&TAX.use[u.u]);
   const auds=(g.aud||[]).length?g.aud:(g.ag||[]).map(agName).filter(Boolean);
   const presItems=[okPdf(g.pdf)?`<a class="pres" href="${IMG+g.pdf}" target="_blank" rel="noopener" download><b>PDF-презентація</b><span>Завантажити</span></a>`:"",
     okUrl(g.pres)?`<a class="pres" href="${esc(g.pres)}" target="_blank" rel="noopener"><b>Презентація</b><span>Відкрити ↗</span></a>`:"",
     vemb?`<div class="video wide"><iframe src="${vemb}" title="Відеопрезентація: ${esc(g.n)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:(okUrl(g.vpres)?`<a class="pres" href="${esc(g.vpres)}" target="_blank" rel="noopener"><b>Відеопрезентація</b><span>Дивитися ↗</span></a>`:"")].join("");
   const S=[
-    sec("when","Коли варто обрати цю гру",(g.when||[]).filter(Boolean).length?`<ul class="whens">${g.when.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""),
+    sec("when","Коли варто обрати цю гру",(g.when||[]).filter(Boolean).length?`<ul class="whens7">${g.when.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""),
     sec("about","Про гру",[g.d?(String(g.d).length>900?`<div class="txt clamp" id="dtxt">${md(g.d)}</div><button type="button" class="linkbtn more7" data-more="dtxt" aria-expanded="false">Читати повністю</button>`:`<div class="txt">${md(g.d)}</div>`):"",g.goal?`<div class="goalbox"><b>Мета</b>${md(g.goal)}</div>`:"",sub("Особливості",g.feat?`<div class="txt">${md(g.feat)}</div>`:"")].join("")),
     sec("world","Ігровий світ",world.length?`<div class="world">${world.map(([t,x])=>`<div><h3>${t}</h3><div class="txt">${md(x)}</div></div>`).join("")}</div>`:"","dark"),
     sec("out","Що отримають учасники",[sub("Компетентності, які розвиває",(g.comp||[]).length?`<div class="tagl">${g.comp.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""),sub("Навчальні результати",li(g.lr)),sub("Практичні результати",li(g.pr))].join("")),
-    sec("how","Як відбувається гра",[sub("Основні етапи",g.stages?`<div class="txt">${md(g.stages)}</div>`:""),sub("Принципи взаємодії",g.inter?`<div class="txt">${md(g.inter)}</div>`:""),sub("Ключові механіки",g.mech?`<div class="txt">${md(g.mech)}</div>`:""),sub("Рефлексія та дебрифінг",g.debrief?`<div class="txt">${md(g.debrief)}</div>`:"")].join("")),
     sec("use","Варіанти використання",(uses.length?`<div class="uses">${uses.map(u=>`<div class="use"><b>${esc(TAX.use[u.u])}</b>${u.c?`<p>${esc(u.c)}</p>`:""}</div>`).join("")}</div>`:"")+(g.adapt?sub("Адаптація",`<div class="txt">${md(g.adapt)}</div>`):"")),
     sec("who","Для кого",auds.length?`<div class="tagl big">${auds.map(a=>`<span>${esc(a)}</span>`).join("")}</div>`:""),
     sec("live","Гра наживо",[emb?`<div class="video"><iframe src="${emb}" title="Відео: ${esc(g.n)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:(okUrl(g.video)?`<p><a class="btn ghost" href="${esc(g.video)}" target="_blank" rel="noopener">▶ Дивитися відео</a></p>`:""),
@@ -129,23 +128,21 @@ function renderGame(id){const g=PREVIEW&&PREVIEW.id===id?PREVIEW:ALL.find(x=>x.i
       revs.length?`<div class="subb"><h3>Відгуки</h3><div class="revs">${revs.map(revCard).join("")}</div></div>`:""].join("")),
     sec("pres","Презентація гри",presItems?`<div class="presg">${presItems}</div>`:""),
   ];
-  const org=[["Тривалість",durText(g)],["Кількість учасників",pplText(g)],["Формат",fmtText(g)],["Масштабування",g.scale?"Можна провести для великої групи":""],["Кастомізація",g.custom?"Можна адаптувати під запит":""],
-    ["Умови проведення",g.cond],["Авторство",g.author],["Моя роль",g.role],["Права й доступність",g.rights]].filter(x=>String(x[1]||"").trim());
-  const toc=[["when","Коли обрати"],["about","Про гру"],["world","Ігровий світ"],["out","Результати"],["how","Як відбувається"],["use","Використання"],["who","Для кого"],["live","Наживо"],["pres","Презентація"],["org","Умови"]].filter(([k],i)=>k==="org"?org.length:S[i]);
+  const org=[["Тривалість",durText(g)],["Кількість учасників",pplText(g)],["Формат",fmtText(g)],["__th",""],["Масштабування",g.scale?"Можна провести для великої групи":""],["Кастомізація",g.custom?"Можна адаптувати під запит":""],
+    ["Умови проведення",g.cond],["Авторство",g.author],["Моя роль",g.role],["Права й доступність",g.rights]].filter(x=>x[0]==="__th"?ths.length:String(x[1]||"").trim());
+  const toc=[["when","Коли обрати"],["about","Про гру"],["world","Ігровий світ"],["out","Результати"],["use","Використання"],["who","Для кого"],["live","Наживо"],["pres","Презентація"],["org","Умови"]].filter(([k],i)=>k==="org"?org.length:S[i]);
   const rel=ALL.filter(x=>x.id!==g.id&&(x.th||[]).some(c=>(g.th||[]).includes(c))).concat(ALL.filter(x=>x.id!==g.id)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);
   $("game").innerHTML=`${g.demo?`<div class="prevbar">${esc(g.demo)}</div>`:""}${PREVIEW&&PREVIEW.id===id?`<div class="prevbar">Попередній перегляд: зміни ще не збережені. Закрийте вкладку, щоб повернутися до адмінки.</div>`:""}
   <header class="ghead grad ${GR[h%3]}"><svg class="circuit t"><use href="#circ"/></svg><div class="wrap">
     <div><div class="crumbs"><a href="#katalog">Ігротека</a><span>/</span><span>${esc(TYPES[g.type]||"Продукти")}</span></div>
       <div class="lab">${esc(g.k||TYPE1[g.type]||"")}${flags.length?` · ${flags.map(f=>esc(f[1])).join(" · ")}`:""}</div>
       <h1 class="neon">${esc(g.n)}</h1>${shortOf(g)?`<p class="lead2">${esc(shortOf(g))}</p>`:""}
-      ${facts.length?`<dl class="hfacts">${facts.map(([t,v,c])=>`<div><dt>${t}</dt><dd>${esc(v)}${c?` <small>уточнюється</small>`:""}</dd></div>`).join("")}</dl>`:""}
-      ${ths.length?`<div class="chips hth">${ths.map(t=>`<a class="chip" href="#katalog" data-goth="${t}">${esc(thName(t))}</a>`).join("")}</div>`:""}
       <div class="btns"><a class="btn" href="${mail}">Обговорити проведення</a>${okUrl(g.link)?`<a class="btn ghost" href="${esc(g.link)}" target="_blank" rel="noopener">Детальніше ↗</a>`:""}</div></div>
     <div class="gimg${okImg(g.img)?"":" noimg"}">${cover(g,true)}</div></div></header>
   ${toc.length>2?`<nav class="gtoc" aria-label="Розділи сторінки"><div class="wrap">${toc.map(([k,t])=>`<a href="#s-${k}" data-toc="${k}">${t}</a>`).join("")}</div></nav>`:""}
   <div class="band gband"><div class="wrap"><div class="gbody7">
     <div class="gmain">${S.join("")||`<p class="empty">Детальний опис з’явиться згодом. Напишіть, щоб дізнатися більше.</p>`}</div>
-    <aside class="gside">${org.length?`<section class="facts2 hud" id="s-org" aria-labelledby="h-org"><h2 id="h-org">Організаційні умови</h2><dl>${org.map(([t,v])=>`<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:"<section class=\"facts2 hud\">"}
+    <aside class="gside">${org.length?`<section class="facts2 hud" id="s-org" aria-labelledby="h-org"><h2 id="h-org">Організаційні умови</h2><dl>${org.map(([t,v])=>t==="__th"?`<div><dt>Тематика</dt><dd class="thdd">${ths.map(x=>`<a class="chip" href="#katalog" data-goth="${x}">${esc(thName(x))}</a>`).join("")}</dd></div>`:`<div><dt>${t}</dt><dd>${esc(v)}${(t==="Тривалість"&&(g.nchk||[]).includes("dur"))||(t==="Кількість учасників"&&(g.nchk||[]).includes("ppl"))?` <small class="chk">уточнюється</small>`:""}</dd></div>`).join("")}</dl>`:"<section class=\"facts2 hud\">"}
       <a class="btn" href="${mail}">Обговорити проведення</a>${(g.f||[]).length?`<a class="btn ghost" href="https://nekorporatyv.learnlab.digital/#g-${encodeURIComponent(g.id)}">Як командна подія ↗</a>`:""}</section></aside>
   </div>
   ${rel.length?`<div class="related"><div class="lab">Схожі продукти</div><div class="ggrid" style="margin-top:14px">${rel.map(x=>card(x)).join("")}</div></div>`:""}
@@ -163,7 +160,8 @@ function route(){const h=decodeURIComponent(location.hash.slice(1)),isG=h.starts
 window.addEventListener("hashchange",route);
 
 const refilter=()=>renderList(true);
-document.addEventListener("click",e=>{const mo=e.target.closest("[data-more]");if(mo){const x=$(mo.dataset.more),open=x.classList.toggle("open");mo.setAttribute("aria-expanded",open);mo.textContent=open?"Згорнути":"Читати повністю";if(!open)x.scrollIntoView({block:"nearest"});return}
+document.addEventListener("click",e=>{const tc=e.target.closest("[data-toc]");if(tc){e.preventDefault();const el=$("s-"+tc.dataset.toc);if(el){const y=el.getBoundingClientRect().top+scrollY-(document.querySelector(".gtoc")?.offsetHeight||0)-(document.getElementById("nav")?.offsetHeight||0)-12;window.scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}
+  const mo=e.target.closest("[data-more]");if(mo){const x=$(mo.dataset.more),open=x.classList.toggle("open");mo.setAttribute("aria-expanded",open);mo.textContent=open?"Згорнути":"Читати повністю";if(!open)x.scrollIntoView({block:"nearest"});return}
   const t=e.target.closest("[data-f],[data-rm],[data-goth],[data-ph],[data-lb],[data-lbx],#reset,#more");if(!t)return;
   if(t.id==="reset"){F={...F0};$("q").value="";refilter();return}
   if(t.id==="more"){const o=$("fx").hidden;$("fx").hidden=!o;t.setAttribute("aria-expanded",o);return}

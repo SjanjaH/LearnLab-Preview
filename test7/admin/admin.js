@@ -164,7 +164,7 @@ const AUTHORS=["Авторська розробка","Спільна розро�
 const ROLES=["Авторка","Авторка й ведуча","Співавторка","Авторка адаптації","Ведуча","Фасилітаторка","Авторка концепції"];
 /* ---------- редактор гри (оновлення 7): розділи, обкладинка з кадруванням, медіа, перегляд ---------- */
 const FLAGS={new:"Новинка",own:"Авторська гра",big:"Для великих груп"};
-const ISECS=[["main","Основне"],["about","Про гру"],["when","Запити"],["value","Навчальна цінність"],["play","Ігровий процес"],["aud","Аудиторія"],["org","Організація"],["use","Застосування"],["media","Медіа"],["auth","Авторство"],["pub","Публікація"]];
+const ISECS=[["main","Основне"],["about","Про гру"],["when","Запити"],["value","Навчальна цінність"],["aud","Аудиторія"],["org","Організація"],["use","Застосування"],["media","Медіа"],["auth","Авторство"],["pub","Публікація"]];
 const linesOf=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
 const galItem=p=>`<div class="gi" data-path="${esc(p)}"><div class="im" style="background-image:url('${imgUrl(p)}')"></div><div class="c gmv"><button type="button" class="eb" data-mv="-1" aria-label="Перемістити ліворуч">←</button><button type="button" class="eb" data-mv="1" aria-label="Перемістити праворуч">→</button><button type="button" class="eb warn" data-rmimg>Прибрати</button></div></div>`;
 const galBox=(id,list,title,hint)=>`<div class="galw"><b>${title} <span class="hint">${hint}</span></b><div class="gal" id="${id}">${(list||[]).map(galItem).join("")}<label class="upl" style="min-height:120px">＋ Додати фото<span class="hint">можна кілька</span><input type="file" data-galup="${id}" accept="image/jpeg,image/png,image/webp" multiple></label></div></div>`;
@@ -198,9 +198,7 @@ function itemEditor(){const blank={n:"",k:"",type:"game",st:"ready",flags:[],s:"
     ${ta("goal","Мета","Що змінюється для учасників після гри",r.goal,90)}
     ${ta("feat","Специфіка й особливості гри","Чим цей досвід відрізняється",r.feat,110)}
     <div class="sep"></div><h2>Ігровий світ <span class="hint">необов’язково, показується окремим темним блоком</span></h2>
-    ${ta("wplot","Сюжет","",r.wplot,90)}${ta("wleg","Легенда","",r.wleg,90)}
-    <div class="two">${ta("wset","Сетинг","",r.wset,80)}${ta("wrole","Ролі учасників","",r.wrole,80)}</div>
-    ${ta("watmo","Атмосфера","",r.watmo,70)}
+    ${ta("wleg","Легенда","Історія, у яку потрапляють учасники",r.wleg,110)}${ta("wset","Сетинг","Світ і метафора гри",r.wset,100)}
   </div>
 
   <div class="isec" data-pane="when" hidden>
@@ -211,12 +209,6 @@ function itemEditor(){const blank={n:"",k:"",type:"game",st:"ready",flags:[],s:"
     <label>Компетентності, які розвиває <small>Через кому</small><input type="text" name="comp" list="dl_comp" value="${esc((r.comp||[]).join(", "))}"><datalist id="dl_comp">${allTags("comp").map(t=>`<option value="${esc(t)}">`).join("")}</datalist></label>
     ${ta("lr","Навчальні результати","Кожен з нового рядка: що учасники зрозуміють, усвідомлять, навчаться робити",(r.lr||[]).join("\n"),130)}
     ${ta("pr","Практичні результати","Кожен з нового рядка: з якими рішеннями чи домовленостями завершать гру",(r.pr||[]).join("\n"),130)}
-  </div>
-
-  <div class="isec" data-pane="play" hidden>
-    <p class="hint">Опишіть загально. Повні правила й авторські матеріали публікувати не потрібно.</p>
-    ${ta("stages","Основні етапи","",r.stages,110)}${ta("inter","Принципи взаємодії","",r.inter,90)}
-    ${ta("mech","Ключові ігрові механіки","",r.mech,90)}${ta("debrief","Рефлексія та дебрифінг","",r.debrief,90)}
   </div>
 
   <div class="isec" data-pane="aud" hidden>
@@ -298,9 +290,9 @@ function itemEditor(){const blank={n:"",k:"",type:"game",st:"ready",flags:[],s:"
     const n=k=>Math.max(0,parseInt(f[k].value,10)||0),dmin=n("dmin"),dmax=n("dmax"),pmin=n("pmin"),pmax=n("pmax");
     const nchk=(r.nchk||[]).filter(k=>k==="dur"?!(dmin||dmax):!(pmin||pmax));
     return{n:f.n.value.trim(),k:f.k.value.trim(),type:f.type.value,st:f.st.value,flags:[...f.querySelectorAll("[name=flags]:checked")].map(x=>x.value),s:f.s.value.trim(),
-      d:f.d.value.trim(),goal:f.goal.value.trim(),feat:f.feat.value.trim(),wplot:f.wplot.value.trim(),wleg:f.wleg.value.trim(),wset:f.wset.value.trim(),wrole:f.wrole.value.trim(),watmo:f.watmo.value.trim(),
+      d:f.d.value.trim(),goal:f.goal.value.trim(),feat:f.feat.value.trim(),wplot:r.wplot||"",wleg:f.wleg.value.trim(),wset:f.wset.value.trim(),wrole:r.wrole||"",watmo:r.watmo||"",
       when:linesOf(f.when.value),comp:tl(f.comp.value),lr:linesOf(f.lr.value),pr:linesOf(f.pr.value),
-      stages:f.stages.value.trim(),inter:f.inter.value.trim(),mech:f.mech.value.trim(),debrief:f.debrief.value.trim(),
+      stages:r.stages||"",inter:r.inter||"",mech:r.mech||"",debrief:r.debrief||"",
       th:[...f.querySelectorAll("[name=th]:checked")].map(x=>x.value),ag:[...f.querySelectorAll("[name=ag]:checked")].map(x=>x.value),aud:tl(f.aud.value),
       dur,ppl,dmin,dmax:Math.max(dmax,dmax?dmin:0),pmin,pmax,nchk,fmt,scale:f.scale.checked,custom:f.custom.checked,cond:f.cond.value.trim(),
       uses:[...f.querySelectorAll("[name=use]:checked")].map(x=>({u:x.value,c:(f.querySelector(`[data-usec="${x.value}"]`)||{}).value||""})),adapt:f.adapt.value.trim(),

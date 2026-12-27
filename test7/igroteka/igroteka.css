@@ -201,3 +201,18 @@
 .txt.clamp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(rgba(236,228,216,0),var(--bg,#ECE4D8))}
 .txt.clamp.open{max-height:none}.txt.clamp.open::after{display:none}
 .more7{margin-top:6px}
+
+/* правки 27.12 */
+.whens7{list-style:none;margin:0;padding:0;display:grid;gap:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);max-width:66ch}
+.whens7 li{position:relative;padding:12px 16px 12px 44px;font-size:16px;line-height:1.45;border-top:1px solid var(--line)}
+.whens7 li:first-child{border-top:0}
+.whens7 li::before{content:"";position:absolute;left:18px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--cy,#05BFD4);box-shadow:0 0 0 4px rgba(5,191,212,.18)}
+.world>div:first-child{grid-column:auto}
+@media(min-width:700px){.world{grid-template-columns:1fr 1fr}}
+.ghead .circuit,.ihero .circuit{opacity:.22;height:34px;top:6px}
+.ghead .wrap,.ihero .wrap{position:relative;z-index:1}
+.ghead{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(28px,3.4vw,48px)}
+.ghead .lead2{margin-bottom:22px}
+.thdd{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px!important}
+.thdd .chip{font-size:13px;min-height:30px;padding:4px 10px;text-decoration:none}
+.facts2 .chk{display:block;font:500 11px var(--fm);color:var(--or)}
