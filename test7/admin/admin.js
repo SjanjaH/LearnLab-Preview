@@ -506,13 +506,14 @@ function postEditor(){const today=new Date(Date.now()-new Date().getTimezoneOffs
   <div class="two"><label>Посилання на довідку <small>https://…</small><input type="url" name="src" value="${esc(r.src||"")}"></label><label>Назва довідки <small>Напр.: Miro: Private mode</small><input type="text" name="srct" maxlength="160" value="${esc(r.srct||"")}"></label></div>`:bodyBox}
   <div class="two"><label>Дата публікації<input type="date" name="date" value="${esc(r.date||today)}"></label>
   <label>Теми <small>Через кому: гейміфікація, молодіжна робота</small><input type="text" name="tags" list="dl_tags" value="${esc((r.tags||[]).join(", "))}"><datalist id="dl_tags">${allTags.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></label></div>
+  ${isT?"":`<label>Автор <small>Порожньо: Ксенія Ємшина-Гоцко. Для гостьової статті впишіть ім’я автора.</small><input type="text" name="au" maxlength="80" value="${esc(r.au||"")}"></label>`}
   <fieldset><legend>Публікація</legend>
   <label class="ck"><input type="checkbox" name="pub"${r.hidden?"":" checked"}> Опублікувати на сайті <span class="hint">(без позначки це чернетка)</span></label>
   <label class="ck"><input type="checkbox" name="pin"${r.pin?" checked":""}> Закріпити першою</label></fieldset>
   <div class="msg" id="msg" role="status"></div><div class="btns"><button class="btn" type="submit">Зберегти</button><a class="btn ghost" href="#blog" data-back>Скасувати</a>${editing&&!r.hidden?`<a class="btn ghost" href="../blog/#p-${encodeURIComponent(editing)}" target="_blank" rel="noopener">Відкрити на сайті ↗</a>`:""}</div></form>`);
   bindImg();
   const ta=$("body"),form=$("ef"),id=editing;
-  const read=f=>{const o={kind:f.kind.value,t:f.t.value.trim(),date:f.date.value||today,img:f.img.value,ex:f.ex.value.trim(),body:f.body.value,tags:f.tags.value.split(",").map(x=>x.trim()).filter(Boolean),pin:f.pin.checked,hidden:!f.pub.checked};
+  const read=f=>{const o={kind:f.kind.value,t:f.t.value.trim(),date:f.date.value||today,img:f.img.value,ex:f.ex.value.trim(),body:f.body.value,tags:f.tags.value.split(",").map(x=>x.trim()).filter(Boolean),pin:f.pin.checked,hidden:!f.pub.checked,au:f.au?f.au.value.trim():(r.au||"")};
     return isT?{...o,tool:f.tool.value.trim(),min:+f.min.value||0,price:f.price.value,need:f.need.value.trim(),task:[...form.querySelectorAll("[name=task]:checked")].map(x=>x.value),steps:readSteps(),warn:f.warn.value.split("\n").map(x=>x.trim()).filter(Boolean),pdf:f.pdf.value,src:f.src.value.trim(),srct:f.srct.value.trim()}:o};
   /* незбережене тримаємо в цьому браузері, щоб довгий текст не зник */
   let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(form.isConnected&&!demo)setD(id,{...read(form.elements),at:new Date().toLocaleString("uk-UA",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})})},700)};
@@ -527,7 +528,7 @@ function postEditor(){const today=new Date(Date.now()-new Date().getTimezoneOffs
     if(k==="link"){const u=prompt("Адреса посилання (https://…)","https://");if(u&&/^https:\/\/\S+$/.test(u))ins("[","]("+u+")","текст посилання")}
     if(k==="video"){const u=prompt("Посилання на відео YouTube або Vimeo","https://");if(u&&/^https:\/\/\S+$/.test(u))ins("\n\n"+u+"\n\n","")}});
   $("mdimg").onchange=async e=>{const f=e.target.files[0];if(!f)return;toast("Завантажую фото…");
-    try{const path=await upload(f);const cap=prompt("Підпис до фото (можна лишити порожнім)","")||"";ins("\n\n!["+cap.replace(/[\[\]]/g,"")+"]("+path+")\n\n","");toast("Фото вставлено. Не забудьте зберегти.")}catch(er){toast(errText(er))}e.target.value=""};
+    try{const path=await upload(f);const alt=(prompt("Опис фото: що на ньому зображено. Його читають програми для незрячих і пошуковики.","")||"").replace(/[\[\]]/g,""),cap=(prompt("Підпис під фото (можна лишити порожнім)","")||"").replace(/"/g,"«");ins("\n\n!["+alt+"]("+path+" \""+cap+"\")\n\n","");toast("Фото вставлено. Не забудьте зберегти.")}catch(er){toast(errText(er))}e.target.value=""};
   $("mdsl").onchange=async e=>{const o=[];try{const fs=await slideFiles([...e.target.files]);if(fs.length<2)throw Object.assign(new Error(),{code:"few"});
       for(const f of fs){toast(`Завантажую слайд ${o.length+1} з ${fs.length}…`);o.push("![]("+await upload(f)+")")}toast("Карусель вставлено. Не забудьте зберегти.")}catch(er){toast(er.code==="few"?"Для каруселі виберіть щонайменше два зображення або архів .zip":errText(er))}
     if(o.length)ins("\n\n"+o.join("\n")+"\n\n","");e.target.value=""};

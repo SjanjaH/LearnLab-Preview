@@ -22,7 +22,8 @@ let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem("ll-nabir"
 const keep=()=>{try{localStorage.setItem("ll-nabir",JSON.stringify([...saved]))}catch(e){}};
 const isTip=p=>p.kind==="tip",by=id=>ALL.find(p=>p.id===id);
 
-const pic=(p,cls)=>{const h=hsh(p.id);return okImg(p.img)?`<div class="${cls}">${FR(IMG+p.img)}</div>`:`<div class="${cls} grad ${GR[h%3]}"><img class="ch" src="../assets/img/${CH[h%CH.length]}.webp" alt=""></div>`};
+const BASE=p=>p._b||IMG;
+const pic=(p,cls)=>{const h=hsh(p.id);return okImg(p.img)?`<div class="${cls}">${FR(BASE(p)+p.img)}</div>`:`<div class="${cls} grad ${GR[h%3]}"><img class="ch" src="../assets/img/${CH[h%CH.length]}.webp" alt=""></div>`};
 const saveBtn=p=>`<button class="save" type="button" data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}">${saved.has(p.id)?"У наборі":"У мій набір"}</button>`;
 const tipMeta=p=>[p.min?`${p.min} хв`:"",PRICE[p.price]?PRICE[p.price].toLowerCase():""].filter(Boolean).join(" · ");
 const card=(p,wide)=>`<article class="pcard${wide?" wide":""}">${pic(p,"pic")}<div class="bd"><div class="top1"><span>${isTip(p)?esc(p.tool||"Підказка"):"Стаття"}</span>${p.pin?`<span class="pin">важливе</span>`:""}</div>
@@ -63,8 +64,13 @@ function tip(p){const fx=[["Інструмент",p.tool],["Підготовка
   <div class="more">${okPdf(p.pdf)?`<a class="btn" href="${IMG+p.pdf}" download="${esc(p.id)}.pdf">Інструкція PDF</a>`:""}<button class="btn ghost" type="button" data-copy="${esc(p.id)}">Скопіювати посилання</button>${p.src?`<a href="${esc(p.src)}" target="_blank" rel="noopener">Офіційна довідка${p.srct?": "+esc(p.srct):""}</a>`:""}</div>
   ${tagsHtml(p)}${more(p)}</div></div>`}
 
-const article=p=>head(p,`<span>${fdate(p.date)}</span>`)+`<div class="band"><div class="wrap"><div class="prose">${LLmd.render(p.body,IMG,embed)}</div>
-  ${tagsHtml(p)}<div class="more" style="margin-top:26px"><button class="btn ghost" type="button" data-copy="${esc(p.id)}">Скопіювати посилання</button><a href="mailto:Ksenia.yemshyna@gmail.com?subject=${encodeURIComponent("Блог: "+p.t)}">Написати авторці</a></div>${more(p)}</div></div>`;
+/* стаття (оновлення 11): градієнтна шапка з датою й автором, темне тло, помаранчеві цитати й маркери */
+const article=p=>{const b=BASE(p),h=hsh(p.id);
+  const cov=okImg(p.img)?`<img class="acov" src="${b+p.img}" alt="" width="1600" height="900" fetchpriority="high">`:`<div class="acov grad ${GR[h%3]}"><img class="ch" src="../assets/img/${CH[h%CH.length]}.webp" alt=""></div>`;
+  return`<header class="ah"><div class="ahw"><div class="aht"><a class="bk" href="#statti">← До блогу</a><h1>${esc(p.t)}</h1>
+    <p class="ameta">${[fdate(p.date),esc(p.au||"Ксенія Ємшина-Гоцко")].filter(Boolean).join(" · ")}</p></div>${cov}</div></header>
+  <div class="adark"><article class="prose aprose">${LLmd.render(p.body,b,embed)}</article>
+  <div class="aft">${tagsHtml(p)}<div class="more"><button class="btn" type="button" data-copy="${esc(p.id)}">Скопіювати посилання</button><a href="mailto:Ksenia.yemshyna@gmail.com?subject=${encodeURIComponent("Блог: "+p.t)}">Написати авторці</a></div>${more(p)}</div></div>`};
 
 let pos=0,was="";
 function route(){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}

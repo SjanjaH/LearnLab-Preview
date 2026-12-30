@@ -12,17 +12,20 @@ function inline(t){t=esc(t);
   t=t.replace(/\[([^\]]+)\]\(((?:https:\/\/|mailto:|#)[^\s)]+)\)/g,(_,a,u)=>`<a href="${u}"${u.startsWith("https")?' target="_blank" rel="noopener"':""}>${a}</a>`);
   t=t.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>");
   return t}
-const IM=/^!\[([^\]]*)\]\((uploads\/[a-f0-9]{16}\.(?:jpg|png|webp))\)$/;
+const IM=/^!\[([^\]]*)\]\((uploads\/[a-f0-9]{16}\.(?:jpg|png|webp))(?:\s+"([^"]*)")?\)$/;
+/* ![опис](фото) — опис і видно під фото, і читає програма для незрячих;
+   ![опис](фото "підпис") — опис лише для незрячих, під фото підпис; "" — без підпису */
+const cap=m=>m[3]!==undefined?m[3]:m[1];
 function render(src,imgBase,embed){const L=String(src||"").replace(/\r/g,"").split("\n"),o=[];let i=0;
   while(i<L.length){const l=L[i],t=l.trim();
     if(!t){i++;continue}
     let m;
     if((m=t.match(/^(#{2,3})\s+(.+)$/))){o.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`);i++;continue}
     if(IM.test(t)&&IM.test((L[i+1]||"").trim())){const it=[];while(i<L.length&&(m=L[i].trim().match(IM))){it.push(m);i++}
-      o.push(`<div class="slides" role="group" aria-label="Карусель"><div class="sltr" tabindex="0">${it.map((s,n)=>`<figure><img src="${imgBase+s[2]}" alt="${esc(s[1]||"Слайд "+(n+1))}" loading="lazy">${s[1]?`<figcaption>${esc(s[1])}</figcaption>`:""}</figure>`).join("")}</div><div class="slnav"><button type="button" data-sl="-1" aria-label="Попередній слайд">←</button><span>Слайдів: ${it.length}, гортайте</span><button type="button" data-sl="1" aria-label="Наступний слайд">→</button></div></div>`);continue}
+      o.push(`<div class="slides" role="group" aria-label="Карусель"><div class="sltr" tabindex="0">${it.map((s,n)=>`<figure><img src="${imgBase+s[2]}" alt="${esc(s[1]||"Слайд "+(n+1))}" loading="lazy">${cap(s)?`<figcaption>${esc(cap(s))}</figcaption>`:""}</figure>`).join("")}</div><div class="slnav"><button type="button" data-sl="-1" aria-label="Попередній слайд">←</button><span>Слайдів: ${it.length}, гортайте</span><button type="button" data-sl="1" aria-label="Наступний слайд">→</button></div></div>`);continue}
     if((m=t.match(/^\[\[([a-z0-9_-]{1,40})\]\]$/i))){o.push(embed?embed(m[1]):"");i++;continue}
-    if((m=t.match(/^!\[([^\]]*)\]\((uploads\/[a-f0-9]{16}\.(?:jpg|png|webp))\)$/))&&okImg(m[2])){
-      o.push(`<figure><img src="${imgBase+m[2]}" alt="${esc(m[1])}" loading="lazy">${m[1]?`<figcaption>${esc(m[1])}</figcaption>`:""}</figure>`);i++;continue}
+    if((m=t.match(IM))&&okImg(m[2])){
+      o.push(`<figure><img src="${imgBase+m[2]}" alt="${esc(m[1])}" loading="lazy">${cap(m)?`<figcaption>${esc(cap(m))}</figcaption>`:""}</figure>`);i++;continue}
     if(vid(t)){o.push(`<div class="video"><iframe src="${vid(t)}" title="Відео" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`);i++;continue}
     if(/^[-•]\s+/.test(t)){const it=[];while(i<L.length&&/^[-•]\s+/.test(L[i].trim())){it.push(L[i].trim().replace(/^[-•]\s+/,""));i++}o.push(`<ul>${it.map(x=>`<li>${inline(x)}</li>`).join("")}</ul>`);continue}
     if(/^\d+[.)]\s+/.test(t)){const it=[];while(i<L.length&&/^\d+[.)]\s+/.test(L[i].trim())){it.push(L[i].trim().replace(/^\d+[.)]\s+/,""));i++}o.push(`<ol>${it.map(x=>`<li>${inline(x)}</li>`).join("")}</ol>`);continue}

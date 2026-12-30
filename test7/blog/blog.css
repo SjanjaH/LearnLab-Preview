@@ -98,3 +98,27 @@
 @media(max-width:760px){.steps li.noimg{grid-template-columns:40px minmax(0,1fr)}}
 .emb .im .fr img.fm{object-fit:cover}
 @media(max-width:600px){.bbar select{flex:1 1 40%;width:0}}
+/* стаття (оновлення 11): за пропозицією «Домовик в офісі» */
+.ah{background:linear-gradient(120deg,#0a7f8a,#10676e 38%,#7b3411 78%,#d86310);color:#fff}
+.ahw{max-width:1180px;margin:auto;padding:clamp(24px,4vw,44px) 16px clamp(30px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+.ah .bk{color:#d8fbff;font-size:15px;display:inline-block;padding:8px 0}
+.ah h1{font:800 clamp(30px,3.6vw,46px)/1.12 var(--fd);margin:6px 0 14px;text-wrap:balance;color:#fff}
+.ameta{margin:0;font-size:17px;color:#fff}
+.acov{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+div.acov{display:grid;place-items:center}div.acov img.ch{width:34%;height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
+.adark{background:#06282d;color:#eefafa;color-scheme:dark}
+.aprose{max-width:720px;margin:auto;padding:clamp(30px,5vw,44px) 16px 20px;font-size:17px;line-height:1.65}
+.aprose h2{color:#fff;font-size:clamp(25px,3.4vw,32px);line-height:1.12;margin:46px 0 12px;text-wrap:balance}
+.aprose h3{color:#5fe9f5}.aprose a{color:#5fe9f5}.aprose strong{color:#fff}
+.aprose figure{margin:28px 0}.aprose figcaption{color:#9fc7c9}
+.aprose li{margin:9px 0}.aprose li::marker,.aprose ul li::marker{color:#ffa24a}
+.aprose blockquote{margin:26px 0;padding:22px 26px;background:#a8430a;color:#fff;font:inherit;clip-path:polygon(0 18px,18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.aprose .emb{background:#0b3c42}.aprose .emb a{color:#fff}.aprose .emb p{color:#9fc7c9}
+.aprose .slnav button{color:#fff}.aprose .slnav span{color:#9fc7c9}
+.aft{max-width:720px;margin:auto;padding:6px 16px clamp(40px,6vw,64px)}
+.aft .gtags span{background:rgba(255,255,255,.08);color:#d8fbff;border-color:rgba(255,255,255,.25)}
+.aft .more{margin-top:22px}.aft .more a{color:#5fe9f5}
+.aft .nx h2{color:#fff}.aft .nx{max-width:none}
+.adark :focus-visible{outline:3px solid #ffa24a;outline-offset:3px}
+@media(min-width:1100px){.aft{max-width:1180px}.aft .gtags,.aft .more{max-width:720px;margin-left:auto;margin-right:auto}}
+@media(max-width:760px){.ahw{grid-template-columns:1fr;gap:20px;padding-top:18px}.acov{order:-1}.aht{order:0}}
