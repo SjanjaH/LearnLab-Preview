@@ -309,3 +309,21 @@ body:has(#favpill:not([hidden])) .toast8{bottom:84px}
 @keyframes micp8{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
 .mic8:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mic8[aria-pressed="true"]::after{animation:none}}
+/* підбір за допомогою ШІ (оновлення 10) */
+.aibx .rqin textarea{min-height:120px;padding:14px 16px;border:1px solid var(--line);background:#fff;font:16px/1.5 var(--ft);color:var(--ink);resize:vertical}
+.aibx .rqin textarea:focus{outline:2px solid var(--cy);outline-offset:1px}
+.aiex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}.aiex .lab{width:100%;margin:0 0 2px}
+.aiex .chip{text-align:left;white-space:normal;line-height:1.35}
+.ainote{font:600 14px var(--fm);color:var(--teal)}
+.aiprv{margin:12px 0 0;font:13px/1.45 var(--ft);color:var(--mute)}
+.aires{max-width:980px;margin:26px auto 0}.aires:empty{display:none}
+.ailead{font:700 clamp(18px,2vw,22px)/1.35 var(--ft);margin:0 0 16px}
+.aidemo{margin:0 0 14px;padding:10px 14px;background:#f6e3c6;color:#6b3a05;font:600 14px/1.45 var(--fm)}
+.aiwhy{margin:4px 0 10px;font:16px/1.5 var(--ft);color:var(--ink)}
+.aitag{display:block;font:700 11px var(--fm);text-transform:uppercase;letter-spacing:.05em;color:var(--or);margin:0 0 4px}
+.aiwait{display:flex;gap:8px;justify-content:center;padding:30px}.aiwait span{width:12px;height:12px;border-radius:50%;background:var(--teal);animation:aiw 1s ease-in-out infinite}
+.aiwait span:nth-child(2){animation-delay:.15s}.aiwait span:nth-child(3){animation-delay:.3s}
+@keyframes aiw{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+.aires .pkfoot{margin-top:18px}
+@media(prefers-reduced-motion:reduce){.aiwait span{animation:none;opacity:.7}}
+.aiex .chip{max-width:100%;white-space:normal!important;height:auto;min-height:40px;padding-top:8px;padding-bottom:8px}

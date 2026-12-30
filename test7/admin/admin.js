@@ -18,7 +18,7 @@ const fmtName=Object.fromEntries(FMTS.flatMap(d=>d.f));
 const ERR={auth:"Сеанс завершився, увійдіть знову.",csrf:"Сеанс завершився, оновіть сторінку.",bad_image:"Такий файл не підходить: потрібні JPG, PNG, WebP або PDF.",too_large:"Файл завеликий (до 10 МБ).",required_n:"Вкажіть назву.",required_t:"Вкажіть назву послуги.",bad_password:"Невірний пароль.",locked:"Забагато спроб. Спробуйте за 15 хвилин.",weak_password:"Пароль має містити щонайменше 10 символів.",already_setup:"Пароль уже задано.",quota:"Забагато записів у розділі.",required_text:"Впишіть текст відгуку.",bad_zip:"Не вдалося розпакувати архів."};
 const errText=e=>ERR[e&&e.code]||"Не вдалося зберегти. Спробуйте ще раз.";
 
-let RQ=[],HINTS=[];
+let RQ=[],HINTS=[],AI={};
 let D={profile:{},items:{},cyfro:{},services:{},gallery:{},reviews:{},posts:{}},csrf="",demo=false,tab="profil",newKind="article",draft=null,editing=null,q="",filter="all";
 
 /* ---------- data layer ---------- */
@@ -27,7 +27,7 @@ async function post(a,body){
   const r=await fetch(API+"?a="+a,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF":csrf},body:JSON.stringify(body||{})});
   const j=await r.json().catch(()=>({ok:false,error:"bad_response"}));
   if(!j.ok)throw Object.assign(new Error(j.error),{code:j.error});
-  if(j.data){D=norm(j.data);csrf=j.csrf||csrf}if(j.tax)TAX=j.tax;if(Array.isArray(j.requests)){RQ=j.requests;rqBadge()}if(Array.isArray(j.hints))HINTS=j.hints;return j}
+  if(j.data){D=norm(j.data);csrf=j.csrf||csrf}if(j.tax)TAX=j.tax;if(Array.isArray(j.requests)){RQ=j.requests;rqBadge()}if(Array.isArray(j.hints))HINTS=j.hints;if(j.ai)AI=j.ai;return j}
 async function upload(file){
   const isPdf=file.type==="application/pdf",b=isPdf?file:await shrink(file);
   if(demo)return URL.createObjectURL(b);
@@ -42,6 +42,8 @@ function demoPost(a,{col,id,data}={}){
   if(a==="restore"){D=norm(data);return{ok:true}}
   if(a==="rq_set"){RQ=RQ.map(r=>r.id===id?{...r,st:arguments[1].st}:r);rqBadge();return{ok:true}}
   if(a==="hints"){HINTS=arguments[1].data;return{ok:true}}
+  if(a==="aikey"){const k=arguments[1].key;AI=k?{set:true,tail:k.slice(-4)}:{set:false};return{ok:true}}
+  if(a==="aitest")return{ok:true,test:{items:[{id:"x0a085eae5c"}]}};
   if(a==="rq_del"){RQ=RQ.filter(r=>r.id!==id);rqBadge();return{ok:true}}
   return{ok:true}}
 const norm=d=>{const o={profile:{},items:{},cyfro:{},services:{},gallery:{},reviews:{},posts:{}};for(const k in o)if(d&&d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))o[k]=d[k];return o};
@@ -67,7 +69,7 @@ const nextO=col=>Object.values(D[col]).reduce((m,r)=>Math.max(m,r.o||0),0)+10;
 /* ---------- start ---------- */
 async function start(){
   try{const r=await fetch(API+"?a=admin",{credentials:"same-origin",cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;
-    D=norm(j.data);if(j.tax)TAX=j.tax;RQ=Array.isArray(j.requests)?j.requests:[];HINTS=Array.isArray(j.hints)?j.hints:[];csrf=j.csrf||"";if(j.auth)return showApp();showLogin(j.needsSetup)}
+    D=norm(j.data);if(j.tax)TAX=j.tax;RQ=Array.isArray(j.requests)?j.requests:[];HINTS=Array.isArray(j.hints)?j.hints:[];AI=j.ai||{};csrf=j.csrf||"";if(j.auth)return showApp();showLogin(j.needsSetup)}
   catch(e){demo=true;$("demo").hidden=false;
     for(const u of["../api/state-admin.json","defaults.json"]){try{const r=await fetch(u);if(r.ok){const x=await r.json();D=norm(x);if(x.tax)TAX=x.tax;break}}catch(e){}}
     showApp()}}
@@ -97,6 +99,22 @@ function listTools(placeholder,filters){return`<div class="tools"><input type="s
 
 const VIEWS={
 kategorii(){taxView()},
+shi(){const ERR={nokey:"Ключ не збережено.",badkey:"Сервіс ШІ не прийняв ключ. Перевірте, чи скопійовано його повністю.",nocredit:"На рахунку ШІ закінчилися кошти. Поповніть баланс на platform.claude.com.",busy:"Сервіс ШІ зараз перевантажений. Спробуйте за хвилину.",net:"Хостинг не зміг з’єднатися із сервісом ШІ. Напишіть у підтримку HOSTiQ, що потрібен вихідний доступ до api.anthropic.com.",api:"Сервіс ШІ повернув помилку.",format:"ШІ відповів у неочікуваному форматі. Спробуйте ще раз."};
+  P(head("ШІ-підбір ігор","У «Підібрати гру» в Ігротеці відвідувач описує запит своїми словами, а ШІ обирає до 3 ігор з вашого каталогу й пояснює чому. Без ключа там працює звичайний підбір за словами.")+
+  `<div class="card hud aibox"><h3>Ключ доступу</h3>
+   <p>${AI.set?`Ключ збережено: <b>…${esc(AI.tail)}</b>`:"Ключ ще не додано."}</p>
+   <label>Новий ключ <input type="password" id="aik" autocomplete="off" placeholder="sk-ant-..."></label>
+   <div class="btns"><button class="btn" id="aisave">Зберегти ключ</button>${AI.set?`<button class="btn ghost" id="aitest">Перевірити зв’язок</button><button class="eb del" id="aidel">Видалити ключ</button>`:""}</div>
+   <p class="hint" id="aimsg"></p></div>
+  <div class="card hud aibox"><h3>Як отримати ключ</h3><ol>
+   <li>Зареєструйтеся на <a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a>.</li>
+   <li>У розділі Billing поповніть баланс (достатньо $5) і поставте місячну межу витрат.</li>
+   <li>У розділі API Keys створіть ключ і вставте його вище. Ключ зберігається лише на хостингу, у браузер відвідувачів він не потрапляє.</li></ol>
+   <p class="hint">Один підбір коштує приблизно 0,1 цента. Сайт обмежує 6 запитів на годину з однієї адреси й 300 на добу загалом.</p></div>`);
+  const msg=t=>$("aimsg").textContent=t;
+  $("aisave").onclick=async()=>{const k=$("aik").value.trim();if(!/^sk-ant-/.test(k)){msg("Ключ має починатися з sk-ant-");return}try{await post("aikey",{key:k});toast("Ключ збережено");VIEWS.shi()}catch(e){msg(errText(e))}};
+  const t=$("aitest");if(t)t.onclick=async()=>{msg("Перевіряю…");try{const j=await post("aitest",{});msg(!j.test.err?`Працює. Тестовий запит «корпоратив для 20 людей» → ${(j.test.items||[]).map(x=>(D.items[x.id]||{}).n).filter(Boolean).join(", ")||"нічого не обрано"}.`:(ERR[j.test.err]||"Помилка.")+(j.test.detail?` (${j.test.detail})`:""))}catch(e){msg(errText(e))}};
+  const dl=$("aidel");if(dl)dl.onclick=async()=>{if(dl.dataset.arm!=="1"){dl.dataset.arm="1";dl.textContent="Точно видалити?";return}try{await post("aikey",{key:""});toast("Ключ видалено");VIEWS.shi()}catch(e){msg(errText(e))}}},
 pidkazky(){let H=HINTS.map(h=>({t:h.t,g:[...(h.g||[])]}));
   const games=Object.entries(D.items).filter(([,r])=>r.n&&r.type!=="case").sort((a,b)=>(a[1].o??999)-(b[1].o??999));
   const draw=()=>{P(head("Підказки на головній","Фрази «З чим до мене приходять» у блоці запиту на головній сторінці. До кожної фрази позначте ігри, які вона пропонує: саме вони з’являться першими, коли людина обере підказку або напише щось схоже. Перші 8 підказок видно одразу, решта ховається під «Ще підказки».",`<button class="btn" id="hsave">Зберегти</button>`)+

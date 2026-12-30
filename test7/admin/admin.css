@@ -126,3 +126,5 @@ body{background:var(--bg)}
 .hgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:8px 0 0 34px}
 .hgames label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px}.hgames label.hid{opacity:.6}
 @media(max-width:600px){.hhead{flex-wrap:wrap}.hhead input{flex-basis:100%;order:-1}.hrow summary,.hgames{margin-left:0}}
+.aibox{background:var(--card);padding:20px 22px;margin:0 0 16px;max-width:720px}.aibox h3{margin:0 0 8px}
+.aibox label{display:grid;gap:6px;margin:12px 0;font-weight:600}.aibox input{padding:11px 12px;font-size:16px}.aibox ol{padding-left:20px;line-height:1.6}

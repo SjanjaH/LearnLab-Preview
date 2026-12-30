@@ -264,7 +264,7 @@ function renderCmp(raw){const list=raw.split(",").map(x=>decodeURIComponent(x.tr
   </div></section>`}
 
 /* ---------- помічник «Підібрати гру» ---------- */
-const PK0={th:[],use:[],ag:[],ppl:"",dur:0,fmt:"",step:0};
+const PK0={th:[],use:[],ag:[],ppl:"",dur:0,fmt:"",step:-1};
 let PK={...PK0};try{const v=JSON.parse(sessionStorage.getItem("igr-pick")||"null");if(v&&typeof v==="object")PK={...PK0,...v}}catch(e){}
 const pkKeep=()=>{try{sessionStorage.setItem("igr-pick",JSON.stringify(PK))}catch(e){}};
 const TIMES=[[60,"До 1 год"],[90,"1,5 год"],[120,"2 год"],[180,"3 год"],[240,"4 год"],[300,"5 год"],[480,"Цілий день"]];
@@ -321,13 +321,13 @@ function resCard(r){const g=r.g,meta=[[ICO.dur,durText(g)],[ICO.ppl,pplText(g)],
   ${r.why.length?`<ul class="why">${r.why.map(([k,t])=>`<li class="w-${k}"><span aria-hidden="true">${WI[k]}</span>${esc(t)}</li>`).join("")}</ul>`:""}
   ${meta.length?`<div class="gmeta">${meta.map(([i,t])=>`<span>${i}${esc(t)}</span>`).join("")}</div>`:""}
   <div class="btns"><a class="btn ghost" href="#g-${encodeURIComponent(g.id)}">Детальніше</a><button type="button" class="btn" data-rq="${esc(g.id)}">Обговорити</button>${favBtn(g,true)}</div></div></article>`}
-function renderPick(){const st=PK.step,head=miniHead("Підібрати гру","Підібрати гру","П’ять коротких запитань, і я покажу ігри, які підходять під вашу подію.");
+function renderPick(){const st=PK.step;if(st<0){renderAi();return}const head=miniHead("Підібрати гру","Підібрати гру","П’ять коротких запитань, і я покажу ігри, які підходять під вашу подію.");
   if(st<STEPS.length){const [q,hint,body]=STEPS[st];
     $("pick").innerHTML=head+`<section class="band"><div class="wrap"><div class="pkbox hud">
       <div class="pkprog" aria-hidden="true">${STEPS.map((_,i)=>`<span class="${i<st?"done":i===st?"cur":""}"></span>`).join("")}</div>
       <p class="lab">Крок ${st+1} з ${STEPS.length}</p><h2 id="pkq" tabindex="-1">${q}</h2>${hint?`<p class="hint8">${hint}</p>`:""}
       <div class="pkbody" role="group" aria-labelledby="pkq">${body()}</div>
-      <div class="pknav">${st?`<button type="button" class="btn ghost" data-pkgo="back">← Назад</button>`:"<span></span>"}<span class="sp"></span>
+      <div class="pknav"><button type="button" class="btn ghost" data-pkgo="back">← ${st?"Назад":"Описати своїми словами"}</button><span class="sp"></span>
         <button type="button" class="linkbtn" data-pkgo="res">Одразу до результатів</button><button type="button" class="btn" data-pkgo="next">${st===STEPS.length-1?"Показати ігри":"Далі →"}</button></div>
     </div></div></section>`;return}
   const R=ALL.map(fit),by=(a,b)=>b.soft-a.soft||(a.g.o??999)-(b.g.o??999);
@@ -346,6 +346,71 @@ function renderPick(){const st=PK.step,head=miniHead("Підібрати гру"
     <div class="pkfoot hud"><p>Не знайшли потрібного або хочете порадитися? Опишіть подію, і я запропоную варіанти.</p><button type="button" class="btn" data-rq="">Описати подію</button></div>
   </div></section>`}
 function pkFocus(){const q=$("pkq")||document.querySelector("#pick .pksum");if(q)q.focus({preventScroll:false})}
+
+/* ---------- підбір за допомогою ШІ (оновлення 10) ---------- */
+const AI_API=RQ_API.replace("a=request","a=ai");
+const AI_EX=[ /* приклади запитів; у тестовій версії для них показано заздалегідь підготовлену відповідь */
+  {q:"Після реорганізації два відділи погано співпрацюють, 25 людей, є пів дня офлайн",lead:"Вам потрібна офлайн-подія на пів дня для 25 людей, щоб два відділи після реорганізації почали співпрацювати.",
+   items:[{id:"xe26278dd5e",why:"Гра моделює саме вашу ситуацію: підрозділи ділять спільний ресурс і вчаться домовлятися. Розрахована до 60 учасників і триває до 2 годин, тож у пів дня лишиться час на обговорення."},
+     {id:"x0a085eae5c",why:"Метод створений для команд після організаційних змін і з напругою між відділами. Допоможе назвати, що саме руйнує довіру, і домовитися, як її відновити."},
+     {id:"aisberhy",why:"Підійде, якщо причина в тому, як ставлять завдання й передають інформацію. Гра розрахована до 24 учасників, тож для 25 варто уточнити формат."}]},
+  {q:"Люди втомилися, хочемо онлайн-сесію про енергію на 2 години",lead:"Вам потрібна онлайн-сесія на 2 години для втомленої команди, про ресурс і енергію.",
+   items:[{id:"energyme",why:"Гра саме про джерела енергії, відновлення й вигорання, і її можна провести онлайн. Повна версія триває від 3,5 години, тож для 2 годин варто обговорити скорочений формат."}]},
+  {q:"Хочемо зробити внутрішні навчання цікавішими, у нас 15 тренерів",lead:"Ви хочете, щоб внутрішні навчання захоплювали, і працюватимете з 15 тренерами.",
+   items:[{id:"xddd705670e",why:"Гра створена для тих, хто проєктує навчання: тренери випробують чотири виміри досвіду й одразу застосують їх до власних програм. 15 учасників добре вписуються в групу від 4 до 100."}]}];
+let AIQ="",AIR=null;try{const v=JSON.parse(sessionStorage.getItem("igr-ai")||"null");if(v){AIQ=v.q||"";AIR=v.r||null}}catch(e){}
+const aiKeep=()=>{try{sessionStorage.setItem("igr-ai",JSON.stringify({q:AIQ,r:AIR}))}catch(e){}};
+function aiCard(g,why){const meta=[[ICO.dur,durText(g)],[ICO.ppl,pplText(g)],[ICO.fmt,fmtText(g)]].filter(x=>x[1]);
+  return`<article class="rcard hud"><a class="rpic${okImg(g.img)?"":" grad "+GR[hsh(g.id)%3]}" href="#g-${encodeURIComponent(g.id)}" tabindex="-1" aria-hidden="true">${cover(g)}</a>
+  <div class="rbd"><span class="gtype">${esc(g.k||TYPE1[g.type]||"")}</span><h3><a href="#g-${encodeURIComponent(g.id)}">${esc(g.n)}</a></h3>
+  ${why?`<p class="aiwhy"><span class="aitag">Чому ця гра</span>${esc(why)}</p>`:`<p>${esc(shortOf(g))}</p>`}
+  ${meta.length?`<div class="gmeta">${meta.map(([i,t])=>`<span>${i}${esc(t)}</span>`).join("")}</div>`:""}
+  <div class="btns"><a class="btn ghost" href="#g-${encodeURIComponent(g.id)}">Детальніше</a><button type="button" class="btn" data-rq="${esc(g.id)}">Обговорити</button>${favBtn(g,true)}</div></div></article>`}
+/* запасний підбір за словами: коли ШІ не підключено або недоступний */
+function aiLocal(q){const st=[...new Set(String(q).toLowerCase().replace(/[’'ʼ`]/g,"").split(/[^a-zа-щьюяґєії0-9]+/i).filter(w=>w.length>=5).map(w=>w.length>6?w.slice(0,w.length-2):w.slice(0,w.length-1)))];
+  const tk=t=>String(t||"").toLowerCase().replace(/[’'ʼ`]/g,"").split(/[^a-zа-щьюяґєії0-9]+/i);
+  return ALL.map(g=>{const F=[[3,tk(g.n)],[2,tk([g.s,(g.when||[]).join(" "),(g.comp||[]).join(" "),(g.th||[]).map(thName).join(" ")].join(" "))],[1,tk(g.d)]];let sc=0;
+    st.forEach(x=>{let b=0;F.forEach(([w,ws])=>{if(w>b&&ws.some(y=>y.startsWith(x)))b=w});sc+=b});return{g,sc}}).filter(r=>r.sc>=3).sort((a,b)=>b.sc-a.sc).slice(0,3)}
+function aiResults(){const box=$("aires");if(!box)return;if(!AIR){box.innerHTML="";return}
+  const list=(AIR.items||[]).map(it=>({g:ALL.find(x=>x.id===it.id),why:it.why})).filter(x=>x.g);
+  box.innerHTML=`${AIR.demo?`<p class="aidemo">Це приклад відповіді ШІ. У тестовій версії ШІ не підключено, на сайті відповідь формуватиметься під кожен запит.</p>`:""}
+    ${AIR.local?`<p class="aidemo">${AIR.local}</p>`:""}
+    ${AIR.lead?`<p class="ailead">${esc(AIR.lead)}</p>`:""}
+    ${list.length?`<div class="rlist">${list.map(x=>aiCard(x.g,x.why)).join("")}</div>`:`<div class="empty">${AIR.lead?"":"Під цей опис у каталозі не знайшлося відповідної гри. "}Опишіть подію у формі, і я запропоную, що можна зробити.<p class="emptybtns"><button type="button" class="btn" data-rq="">Описати подію</button></p></div>`}
+    ${list.length?`<div class="pkfoot hud"><p>Хочете обговорити ці ігри або інший формат?</p><button type="button" class="btn" data-rq="${esc(list.map(x=>x.g.id).join(","))}">Обговорити проведення</button></div>`:""}`}
+function renderAi(){const head=miniHead("Підібрати гру","Підібрати гру","Опишіть подію своїми словами, і ШІ підбере ігри з каталогу та пояснить свій вибір.");
+  $("pick").innerHTML=head+`<section class="band"><div class="wrap"><div class="pkbox hud aibx">
+    <h2 id="pkq" tabindex="-1">Що вам потрібно?</h2>
+    <p class="hint8">Для кого подія, що має змінитися після неї, скільки буде людей і часу. Можна надиктувати голосом.</p>
+    <div class="rqin"><label class="vh" for="aiq">Опишіть ваш запит</label><textarea id="aiq" rows="4" maxlength="1000" placeholder="Наприклад: після реорганізації два відділи погано співпрацюють, 25 людей, є пів дня офлайн">${esc(AIQ)}</textarea>
+      <button type="button" class="mic8" id="aimic" aria-pressed="false" aria-label="Надиктувати голосом" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
+    <div class="aiex"><span class="lab">Приклади</span>${AI_EX.map((x,i)=>`<button type="button" class="chip" data-aiex="${i}">${esc(x.q)}</button>`).join("")}</div>
+    <div class="pknav"><button type="button" class="btn" id="aigo">Підібрати ігри</button><span class="ainote" id="ainote" role="status"></span><span class="sp"></span><button type="button" class="linkbtn" data-pkgo="quiz">Або дайте відповідь на 5 запитань</button></div>
+    <p class="aiprv">Запит обробляє ШІ. Не вписуйте імен, телефонів та інших персональних даних.</p>
+  </div><div id="aires" class="aires" aria-live="polite"></div></div></section>`;
+  aiResults();aiMic()}
+function aiMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=$("aimic");if(!SR||!btn)return;btn.hidden=false;let rec=null,on=false;
+  btn.onclick=()=>{if(on){rec.stop();return}const ta=$("aiq"),base=ta.value.trim();let fin="";rec=new SR();rec.lang="uk-UA";rec.interimResults=true;rec.continuous=true;
+    rec.onresult=e=>{let tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];x.isFinal?fin+=x[0].transcript+" ":tmp+=x[0].transcript}ta.value=(base?base+" ":"")+fin+tmp};
+    rec.onstart=()=>{on=true;btn.setAttribute("aria-pressed","true");btn.setAttribute("aria-label","Зупинити диктування");$("ainote").textContent="Слухаю…"};
+    rec.onend=()=>{on=false;btn.setAttribute("aria-pressed","false");btn.setAttribute("aria-label","Надиктувати голосом");$("ainote").textContent=""};
+    rec.onerror=e=>{$("ainote").textContent=e.error==="not-allowed"||e.error==="service-not-allowed"?"Браузер не дав доступу до мікрофона.":"Не вдалося розпізнати голос."};
+    try{rec.start()}catch(e){}}}
+async function runAi(){const ta=$("aiq"),q=ta.value.trim().replace(/\s+/g," "),note=$("ainote"),btn=$("aigo");
+  if(q.length<5){note.textContent="Опишіть подію хоча б одним реченням.";ta.focus();return}
+  AIQ=q;const ex=AI_EX.find(x=>x.q===q),local=m=>{const r=aiLocal(q);AIR={local:m,items:r.map(x=>({id:x.g.id,why:""}))};};
+  if(AI_API.includes("__no_server__")){if(ex)AIR={demo:true,lead:ex.lead,items:ex.items};else local("У тестовій версії ШІ не підключено, тому тут показано підбір за словами. Щоб побачити відповідь ШІ, оберіть один із прикладів.");aiKeep();aiResults();return}
+  btn.disabled=true;note.textContent="ШІ підбирає ігри…";$("aires").innerHTML=`<div class="aiwait"><span></span><span></span><span></span></div>`;
+  try{const r=await fetch(AI_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q})}),j=await r.json().catch(()=>({}));
+    if(j.ok)AIR={lead:j.lead,items:j.items||[]};
+    else if(j.error==="rate")local("Забагато запитів поспіль, тому зараз показано підбір за словами. За годину ШІ знову буде доступний.");
+    else local(j.error==="nokey"?"":"ШІ зараз недоступний, тому показано підбір за словами.")}
+  catch(e){local("Немає з’єднання з ШІ, тому показано підбір за словами.")}
+  finally{btn.disabled=false;note.textContent=""}
+  aiKeep();aiResults();$("aires").scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"})}
+document.addEventListener("click",e=>{if(e.target.closest("#aigo")){runAi();return}
+  const x=e.target.closest("[data-aiex]");if(x){$("aiq").value=AI_EX[+x.dataset.aiex].q;runAi()}});
+document.addEventListener("keydown",e=>{if(e.target.id==="aiq"&&e.key==="Enter"&&(e.metaKey||e.ctrlKey))runAi()});
 
 /* ---------- форма запиту ---------- */
 let RQ_IDS=[],RQ_T=0;
@@ -392,8 +457,8 @@ document.addEventListener("click",e=>{
   const pc=e.target.closest("[data-pkclr]");if(pc){PK[pc.dataset.pkclr]=[];pkKeep();renderPick();return}
   const pv=e.target.closest("[data-pkv]");if(pv){const k=pv.dataset.pkv;PK[k]=k==="dur"?+pv.dataset.v:pv.dataset.v;pkKeep();renderPick();if(k==="ppl"&&$("pkn"))$("pkn").value=PK.ppl;return}
   const pg=e.target.closest("[data-pkgo]");if(pg){const a=pg.dataset.pkgo;
-    if(a==="next")PK.step=Math.min(PK.step+1,STEPS.length);if(a==="back")PK.step=Math.max(PK.step-1,0);if(a==="res")PK.step=STEPS.length;
-    if(a==="edit")PK.step=0;if(a==="restart")PK={...PK0,th:[],use:[],ag:[]};
+    if(a==="next")PK.step=Math.min(PK.step+1,STEPS.length);if(a==="back")PK.step=Math.max(PK.step-1,-1);if(a==="quiz")PK.step=0;if(a==="ai")PK.step=-1;if(a==="res")PK.step=STEPS.length;
+    if(a==="edit")PK.step=0;if(a==="restart")PK={...PK0,th:[],use:[],ag:[],step:0};
     pkKeep();vt(renderPick);window.scrollTo(0,$("pick").offsetTop);pkFocus();return}
 });
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rmore]");if(b){$("rm-"+b.dataset.rmore).hidden=false;b.remove()}});
